@@ -584,3 +584,13 @@ img, video, canvas, iframe { max-width: 100%; }
 .job-card__body { margin-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); padding-top: 1rem; }
 .job-card[open] summary .job-card__title { color: var(--lime); }
 .form-status a { color: inherit; text-decoration: underline; font-weight: 800; }
+
+/* partner strip */
+.partner-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.partner-strip > div { display: flex; gap: .9rem; align-items: flex-start; background: var(--panel); border: 2px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+.partner-strip i { font-size: 1.6rem; color: var(--lime); flex: none; margin-top: .1rem; }
+.partner-strip strong { display: block; font-family: var(--font-heading); font-size: 1rem; }
+.partner-strip span { display: block; font-size: .88rem; color: var(--text-soft); margin-top: .2rem; }
+.footer-partners { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .88rem; color: var(--text-soft); }
+.footer-partners i { color: var(--lime); margin-right: .35rem; }
+@media (max-width: 760px) { .partner-strip { grid-template-columns: 1fr; } }

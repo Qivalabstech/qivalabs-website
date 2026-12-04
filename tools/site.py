@@ -14,7 +14,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261130a'
+CSS_V = '20261205a'
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -101,6 +101,7 @@ def footer(cta=True):
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+917231873730">{PHONE}</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
         </ul></div>
       </div>
+      <div class="footer-partners"><span><i class="ph-bold ph-credit-card" aria-hidden="true"></i>Razorpay Reseller Partner</span><span><i class="ph-bold ph-megaphone" aria-hidden="true"></i>Enrolled in Meta's Partner Program (Agency)</span><span><i class="ph-bold ph-seal-check" aria-hidden="true"></i>DPIIT-recognised startup</span></div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> QivaLabs LLP. All rights reserved.</span>
         <span><a href="/privacy-policy">Privacy policy</a> &nbsp;·&nbsp; <a href="/terms-of-service">Terms of service</a> &nbsp;·&nbsp; <span style="font-size:.8rem;opacity:.7;" title="Konami code">Try ↑ ↑ ↓ ↓ ← → ← → B A</span></span>
@@ -318,6 +319,17 @@ def home(posts):
         </div>
       </div>
     </section>
+
+    <section class="section section--tight" aria-label="Partnerships and recognition">
+      <div class="container">
+        <div class="partner-strip" data-reveal-group>
+          <div data-reveal><i class="ph-bold ph-credit-card" aria-hidden="true"></i><p><strong>Razorpay Reseller Partner</strong><span>We onboard businesses to Razorpay payments as a registered reseller partner.</span></p></div>
+          <div data-reveal><i class="ph-bold ph-megaphone" aria-hidden="true"></i><p><strong>Enrolled in Meta's Partner Program</strong><span>Registered agency in Meta's partner program for advertising and business messaging.</span></p></div>
+          <div data-reveal><i class="ph-bold ph-seal-check" aria-hidden="true"></i><p><strong>DPIIT-recognised startup</strong><span>QivaLabs LLP is recognised by the Government of India's DPIIT.</span></p></div>
+        </div>
+      </div>
+    </section>
+
 
 {regions_section()}
     <section class="section">
