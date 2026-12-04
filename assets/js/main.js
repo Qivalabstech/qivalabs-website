@@ -344,7 +344,7 @@
     if (Object.keys(utmSeen).length) sessionStorage.setItem('qv_utm', JSON.stringify(utmSeen));
   } catch (err) {}
 
-  var ADMIN_API = window.QIVA_ADMIN_API || '/admin/api/public';
+  var ADMIN_API = window.QIVA_ADMIN_API || '/api/public';
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* ---- Site settings from the admin (announcement, hiring badge, contact) */

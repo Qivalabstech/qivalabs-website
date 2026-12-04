@@ -1,8 +1,8 @@
 ---
 title: Outsourcing software development to India in 2026: a straight guide for US, UK and Australian companies
-seo_title: Outsourcing Software Development to India (2026): Costs, Risks and How to Choose | QivaLabs
+seo_title: Outsourcing Software Development to India (2026) | QivaLabs
 slug: outsourcing-software-development-to-india-guide
-description: An honest guide to outsourcing software development to India in 2026: real hourly rates against the US, UK and Europe, time zones, contracts, IP, data protection and how to vet a team.
+description: An honest guide to outsourcing software development to India: real rates against the US, UK and Europe, time zones, contracts, IP and vetting a team.
 excerpt: India can cut your development cost by half or more, or it can cost you a year. Here is what the rates really are, where projects go wrong, and how to pick a team that delivers.
 category: Outsourcing
 date: 2026-11-23

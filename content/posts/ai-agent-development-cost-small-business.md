@@ -1,8 +1,8 @@
 ---
 title: AI agent development cost in 2026: what small and mid-sized businesses really pay
-seo_title: AI Agent Development Cost in 2026: Real Prices for Small Businesses | QivaLabs
+seo_title: AI Agent Development Cost in 2026: Real Prices | QivaLabs
 slug: ai-agent-development-cost-small-business
-description: What it costs to build an AI agent or AI chatbot in 2026, from off-the-shelf tools to custom workflow agents, plus monthly running costs and how to start with a low-risk pilot.
+description: What an AI agent or chatbot costs to build in 2026, from off-the-shelf tools to custom agents, plus monthly running costs and how to start with a pilot.
 excerpt: AI agents can cost $500 or $500,000. Here is what you get at each level, what it costs to run every month, and how to test the idea before you commit.
 category: AI and automation
 date: 2026-11-23

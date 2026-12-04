@@ -1,8 +1,8 @@
 ---
 title: CRM vs ERP: which one does a small business in India actually need?
-seo_title: CRM vs ERP for Small Business in India: Which Do You Need? | QivaLabs
+seo_title: CRM vs ERP for Small Business: Which Do You Need? | QivaLabs
 slug: crm-vs-erp-which-does-your-business-need
-description: CRM vs ERP explained for small businesses in India: what each system does, signs you need one, typical ERP software prices and when a custom system beats an off-the-shelf tool.
+description: CRM vs ERP for small businesses in India: what each does, signs you need one, typical ERP prices and when custom software beats an off-the-shelf tool.
 excerpt: A CRM helps you win and keep customers. An ERP runs what happens after the sale. Here is how to tell which problem you have, and what each one costs.
 category: ERP and CRM
 date: 2026-07-01

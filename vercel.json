@@ -5,6 +5,10 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/api/public/:path*",
+      "destination": "https://qivalabs-admin-kappa.vercel.app/admin/api/public/:path*"
+    },
+    {
       "source": "/admin",
       "destination": "https://qivalabs-admin-kappa.vercel.app/admin"
     },
@@ -22,6 +26,24 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/admin/:path*",
       "headers": [
@@ -53,6 +75,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/services/business-process-automation",
+      "destination": "/services/business-automation",
+      "permanent": true
+    },
+    {
+      "source": "/services/customer-support-services",
+      "destination": "/services/24-7-technical-support",
+      "permanent": true
+    },
     {
       "source": "/services/ai-crm-automation",
       "destination": "/portfolio/ai-crm-automation",
