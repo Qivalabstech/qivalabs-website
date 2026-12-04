@@ -1,8 +1,8 @@
 ---
 title: Billing software for restaurants and shops in India: what to look for before you buy
-seo_title: Billing Software for Restaurants and Retail Shops in India (2026 Guide) | QivaLabs
+seo_title: Restaurant and Shop Billing Software in India | QivaLabs
 slug: billing-software-restaurants-shops-india
-description: How to choose GST billing and POS software for a restaurant or retail shop in India: must-have features, inventory, cloud vs offline, real costs and mistakes to avoid.
+description: How to choose GST billing and POS software for a restaurant or shop in India: must-have features, inventory, cloud vs offline, costs and mistakes.
 excerpt: Billing software decides how fast your counter moves and whether your stock numbers are true. Here is what matters for Indian restaurants and shops, and what doesn't.
 category: Billing and POS
 date: 2026-11-21

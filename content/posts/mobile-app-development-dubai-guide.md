@@ -1,8 +1,8 @@
 ---
 title: Mobile app development in Dubai: costs, timelines and what UAE businesses should check
-seo_title: Mobile App Development in Dubai: Cost, Timeline and UAE Rules (2026) | QivaLabs
+seo_title: Mobile App Development in Dubai: Cost and Rules | QivaLabs
 slug: mobile-app-development-dubai-guide
-description: A practical guide to mobile app development in Dubai and the UAE: costs in AED and USD, timelines, Arabic and RTL design, payments, the UAE PDPL and how to choose an app development company.
+description: App development in Dubai and the UAE: costs in AED and USD, timelines, Arabic and RTL design, payments, the PDPL and how to choose a developer.
 excerpt: Building an app for the UAE market means Arabic and English, WhatsApp, local payments and a data law with its own quirks. Here is what to plan for and what it costs.
 category: Mobile apps
 date: 2026-11-23

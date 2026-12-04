@@ -1,8 +1,8 @@
 ---
 title: Cloud migration for small businesses in India: when it's worth it and what it costs
-seo_title: Cloud Migration for Small Business in India: Cost and Guide | QivaLabs
+seo_title: Cloud Migration for Small Business in India | QivaLabs
 slug: cloud-migration-guide-small-indian-businesses
-description: A practical cloud migration guide for small businesses in India: when moving to AWS, Azure or Google Cloud makes sense, monthly costs, a step-by-step plan and the traps to avoid.
+description: When moving to AWS, Azure or Google Cloud makes sense for a small Indian business, what it costs each month, a step-by-step plan and traps to avoid.
 excerpt: Cloud migration isn't automatically right for every small business. Here is when it pays off, what it costs each month in India, and how to move without downtime.
 category: Cloud
 date: 2026-07-10

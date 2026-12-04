@@ -1,8 +1,8 @@
 ---
 title: Custom software development cost in India (2026): real price ranges and red flags
-seo_title: Custom Software Development Cost in India 2026: Price Ranges | QivaLabs
+seo_title: Custom Software Development Cost in India (2026) | QivaLabs
 slug: custom-software-development-cost-india-2026
-description: How much custom software development costs in India in 2026, from websites and internal tools to ERP and SaaS platforms, plus the red flags to watch for in a quote.
+description: What custom software costs in India in 2026, from websites and internal tools to ERP and SaaS platforms, plus the red flags to watch for in a quote.
 excerpt: The same brief can get quotes from ₹1 lakh to ₹15 lakh. These are the price ranges we see, what drives them, and the warning signs in a cheap quote.
 category: Software development
 date: 2026-06-10

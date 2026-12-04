@@ -1,8 +1,8 @@
 ---
 title: Mobile app development in Udaipur: what it costs, how long it takes and how to pick a company
-seo_title: Mobile App Development Company in Udaipur: Cost and Timeline (2026) | QivaLabs
+seo_title: App Development in Udaipur: Cost and Timeline | QivaLabs
 slug: mobile-app-development-cost-timeline-rajasthan
-description: What a mobile app costs in Udaipur and Rajasthan in 2026, how long Android and iOS apps take to build, and the questions to ask before you hire an app development company.
+description: What a mobile app costs in Udaipur and Rajasthan in 2026, how long Android and iOS apps take, and what to ask before you hire an app developer.
 excerpt: Quotes for the same app idea can range from ₹2 lakh to ₹20 lakh. Here is what actually moves the price, a realistic timeline, and how to choose who builds it.
 category: Mobile apps
 date: 2026-07-08

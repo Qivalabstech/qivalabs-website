@@ -14,7 +14,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261202a'
+CSS_V = '20261205a'
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -95,7 +95,7 @@ def footer(cta=True):
           {sv}
         </ul></div>
         <div><h4>Company</h4><ul class="footer-links">
-          <li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 31 services</a></li><li><a href="/contact">Contact</a></li>
+          <li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 29 services</a></li><li><a href="/contact">Contact</a></li>
         </ul></div>
         <div><h4>Contact</h4><ul class="footer-links">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+917231873730">{PHONE}</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
@@ -121,7 +121,7 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
     ogi = og_image or SITE + '/assets/img/og-image.png'
     lds = '\n  '.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld)
     return f'''<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -137,12 +137,13 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
   <link rel="preload" href="/assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={CSS_V}">
+  <link rel="stylesheet" href="/assets/vendor/phosphor/bold.css?v=2.1.1">
   <meta property="og:type" content="{og_type}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{canon}">
   <meta property="og:site_name" content="QivaLabs">
-  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="{ogi}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
@@ -150,7 +151,6 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
   <meta name="twitter:image" content="{ogi}">
   {lds}
   {extra_head}
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2123400382455908" crossorigin="anonymous"></script>
 </head>
 <body>
 {header(url)}
@@ -158,11 +158,10 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
 {main}
   </main>
 {footer('section--amber' not in main)}
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="/assets/js/main.js?v={CSS_V}"></script>
-  <script src="/assets/js/arcade.js?v={CSS_V}"></script>
+  <script defer src="/assets/vendor/gsap/gsap.min.js?v=3.12.5"></script>
+  <script defer src="/assets/vendor/gsap/ScrollTrigger.min.js?v=3.12.5"></script>
+  <script defer src="/assets/js/main.js?v={CSS_V}"></script>
+  <script defer src="/assets/js/arcade.js?v={CSS_V}"></script>
 </body>
 </html>
 '''
@@ -251,13 +250,13 @@ LEVELS = [
     ('01', 'Software development', 'ph-code', '#C6FF3D', 92, 'Custom systems built around how your business already works.',
      [('custom-software-development', 'Custom software'), ('crm-erp-solutions', 'CRM and ERP'), ('enterprise-web-applications', 'Web apps'), ('saas-product-development', 'SaaS products'), ('mobile-app-development', 'Mobile apps'), ('loan-origination-software', 'Loan origination (LOS)'), ('api-development-integration', 'APIs')]),
     ('02', 'AI and automation', 'ph-robot', '#FF3D9A', 88, 'Bots and workflows that take repeat work off your team.',
-     [('ai-integrated-automation', 'AI chatbots'), ('business-automation', 'WhatsApp automation'), ('business-process-automation', 'Process automation')]),
+     [('ai-integrated-automation', 'AI chatbots'), ('business-automation', 'Process and WhatsApp automation')]),
     ('03', 'Websites and marketing', 'ph-browser', '#3DE8FF', 95, 'Websites, stores and brand work that bring customers in.',
      [('website-design-development', 'Website design'), ('ecommerce-solutions', 'E-commerce'), ('ui-ux-design', 'UI/UX'), ('branding-identity', 'Branding'), ('digital-marketing', 'Digital marketing'), ('seo-performance-optimization', 'SEO')]),
     ('04', 'Cloud and security', 'ph-cloud', '#FFE14D', 80, 'Cloud, data and security that keep things running.',
      [('cloud-solutions-migration', 'Cloud migration'), ('devops-infrastructure', 'DevOps'), ('cybersecurity-solutions', 'Cyber security'), ('data-analytics-bi', 'Data and BI'), ('database-design-management', 'Databases'), ('hosting-domain-management', 'Hosting')]),
     ('05', 'Support and growth', 'ph-lifebuoy', '#8B5CFF', 85, 'Help after launch, from people who know your system.',
-     [('maintenance-amc', 'Maintenance and AMC'), ('24-7-technical-support', '24/7 support'), ('it-consulting', 'IT consulting'), ('dedicated-account-management', 'Account management'), ('quality-assurance-testing', 'QA and testing')]),
+     [('maintenance-amc', 'Maintenance and AMC'), ('24-7-technical-support', '24/7 support'), ('it-consulting', 'IT consulting'), ('dedicated-account-management', 'Account management'), ('quality-assurance-testing', 'QA and testing'), ('technical-documentation-training', 'Docs and training')]),
 ]
 
 FAQ = [
@@ -288,14 +287,14 @@ def home(posts):
       <div class="container split">
         <div class="hero__content">
           <span class="eyebrow" data-reveal>Player 1: your business</span>
-          <h1 data-text-reveal>Software that levels up your business.</h1>
+          <h1 data-text-reveal>Software, app and AI development that levels up your business.</h1>
           <p class="lede" data-reveal>We build custom software, mobile apps, websites and AI agents for startups and growing businesses in the USA, UK, Australia, Europe and the UAE. One senior team from first call to launch, and a fixed quote within 48 hours.</p>
           <div class="cluster mt-4" data-reveal>
             <a href="/contact" class="btn btn--primary" data-magnetic>Start a project <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
             <a href="/portfolio" class="btn btn--ghost">See the work</a>
           </div>
           <div class="float-badges" data-reveal>
-            <span class="tag tag--lime">60+ projects</span><span class="tag">31 services</span><span class="tag">USA · UK · AU · EU · UAE</span><span class="tag tag--pink">48h quote</span>
+            <span class="tag tag--lime">60+ projects</span><span class="tag">29 services</span><span class="tag">USA · UK · AU · EU · UAE</span><span class="tag tag--pink">48h quote</span>
           </div>
         </div>
         <div data-reveal>
@@ -314,7 +313,7 @@ def home(posts):
       <div class="container">
         <div class="stats" data-reveal-group>
           <div data-reveal><div class="stat__value"><span data-count-to="60" data-count-suffix="+">0</span></div><div class="stat__label">Projects delivered</div></div>
-          <div data-reveal><div class="stat__value"><span data-count-to="31">0</span></div><div class="stat__label">Services under one roof</div></div>
+          <div data-reveal><div class="stat__value"><span data-count-to="29">0</span></div><div class="stat__label">Services under one roof</div></div>
           <div data-reveal><div class="stat__value"><span data-count-to="6">0</span></div><div class="stat__label">Products we built ourselves</div></div>
           <div data-reveal><div class="stat__value"><span data-count-to="48" data-count-suffix="h">0</span></div><div class="stat__label">To a written quote</div></div>
         </div>
@@ -342,7 +341,7 @@ def home(posts):
         </div>
         <div class="levels">
 {lv}        </div>
-        <div class="cluster mt-4"><a href="/services" class="btn btn--ghost">All 31 services <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="cluster mt-4"><a href="/services" class="btn btn--ghost">All 29 services <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
       </div>
     </section>
 
@@ -503,6 +502,15 @@ def blog_index(posts):
     </section>
 '''
 
+def related_posts(p, posts, n=3):
+    """Pick related posts: same service, then same category, then the nearest posts by date.
+    Spreads internal links across all posts instead of always pointing at the newest three."""
+    i = next(k for k, q in enumerate(posts) if q['slug'] == p['slug'])
+    def score(item):
+        k, q = item
+        return (-(2 * (q.get('service') == p.get('service')) + (q.get('category') == p.get('category'))), abs(k - i))
+    return [q for k, q in sorted(((k, q) for k, q in enumerate(posts) if q['slug'] != p['slug']), key=score)[:n]]
+
 def render_post(p, posts):
     md = markdown.Markdown(extensions=['tables', 'sane_lists', 'toc'], extension_configs={'toc': {'toc_depth': '2'}})
     body = md.convert(p['body'])
@@ -510,7 +518,7 @@ def render_post(p, posts):
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (t['id'], t['name']) for t in md.toc_tokens)
     mins = max(3, round(p['words'] / 220))
     others = ''.join(post_card(q) for q in posts if q['slug'] != p['slug'])[:0]
-    rel = [q for q in posts if q['slug'] != p['slug']][:3]
+    rel = related_posts(p, posts)
     relh = ''.join(post_card(q) for q in rel)
     svc = p.get('service', '/services')
     svcname = p.get('service_name', 'our services')
@@ -598,6 +606,9 @@ GLOBAL_SWAPS = [
     ('Trusted across India.', 'Shipped for clients worldwide.'),
     ('businesses in India need reliable, high-quality technology partners', 'growing businesses everywhere need reliable, high-quality technology partners'),
     ('helping businesses in Udaipur and Rajasthan automate', 'helping businesses automate'),
+    # Clean up leftovers from earlier swaps (an earlier swap ate "in Udaipur" and left "and across India").
+    ('Development Company and across India', 'Development Company'),
+    ('in the US, India and other parts of India', 'in the US, UK, Australia, Europe, the UAE and India'),
 ]
 GLOBAL_HEADING = re.compile(r'([A-Z][^<>\n]{2,60}?) in Udaipur and across India')
 
@@ -613,7 +624,18 @@ def globalize_meta(t):
     t = re.sub(r',? in Udaipur(,? (Rajasthan|India))*', '', t)
     t = re.sub(r'(across|in|throughout) India', 'in the US, UK, Australia, Europe and the UAE', t)
     t = t.replace('for Indian businesses', 'for growing businesses').replace('Indian businesses', 'growing businesses')
+    t = re.sub(r' (in|for)(?= \| QivaLabs)', '', t)  # never leave "... in | QivaLabs"
     return t
+
+# Structured-data descriptions on service pages still carried "in Udaipur" phrasing.
+LD_PLACE = [(r' in Udaipur, India\.', '.'), (r' in Udaipur, India', ''), (r' in Udaipur\.', '.'), (r' in Udaipur', '')]
+
+def globalize_ld(s):
+    def fix(m):
+        v = m.group(2)
+        for a, b in LD_PLACE: v = re.sub(a, b, v)
+        return m.group(1) + v + '"'
+    return re.sub(r'("description": ?")((?:[^"\\]|\\.)*)"', fix, s)
 
 # Global titles for the money pages (title, description).
 GLOBAL_TITLES = {
@@ -632,6 +654,7 @@ GLOBAL_TITLES = {
     '/services/digital-marketing': ('Digital Marketing Agency | SEO, Paid Ads and Content | QivaLabs', 'Digital marketing for growing businesses: SEO, Google and Meta ads, content and email, tied to leads and revenue you can measure.'),
     '/services/cybersecurity-solutions': ('Cyber Security Services for Small Businesses | Audits and Hardening | QivaLabs', 'Cyber security audits, vulnerability scans, website hardening and incident support for small and mid-sized businesses in the US, UK, Australia, Europe and the UAE.'),
     '/services/dedicated-account-management': ('Dedicated Development Team and Account Manager | QivaLabs', 'Hire a dedicated development team with a named account manager: developers, designers and QA who work as an extension of your company.'),
+    '/services/loan-origination-software': ('Loan Origination Software for NBFCs and Lenders in India | QivaLabs', 'Loan origination software for NBFCs and lenders in India: digital onboarding, KYC, credit rules, approvals and disbursal workflows, including auto and car loan LOS.'),
     '/services/maintenance-amc': ('Website and App Maintenance Plans | QivaLabs', 'Monthly maintenance plans for websites, apps and software: updates, backups, security patches, monitoring and small changes from the team that knows your code.'),
     '/services': ('31 Software, App, Web and AI Development Services | QivaLabs', 'All QivaLabs services: software, mobile apps, websites, AI agents and automation, ERP and CRM, cloud, security and support for businesses in the USA, UK, Australia, Europe and the UAE.'),
     '/about': ('About QivaLabs | Software, App and AI Development Company', 'QivaLabs LLP is a software, app and AI development company based in India, working with startups and businesses in the USA, UK, Australia, Europe and the UAE.'),
@@ -665,8 +688,8 @@ INTL_WORK = ['wee-care-solutions-kitchen-appliances', 'stashfin-kitchen-applianc
 
 MARKETS = [
   dict(url='/software-development-company-usa', code='US', country='United States', short='USA', flag='US',
-       title='Software Development Company for US Businesses | Apps, Web and AI | QivaLabs',
-       desc='Software, mobile app, website and AI development for US startups and small businesses. Senior team, live US client sites, calls in your morning and a fixed quote in 48 hours.',
+       title='Software Development Company for US Businesses | QivaLabs',
+       desc='Software, mobile apps, websites and AI for US startups and small businesses. Live US client sites, calls in your morning, fixed quote in 48 hours.',
        h1='Software, app and AI development for US businesses.',
        lede='We build custom software, mobile apps, websites and AI agents for American startups and small businesses. You get one senior team, calls in your morning, and a fixed quote within 48 hours of your first message.',
        why=[('ph-flag', 'We already ship for US brands', 'Wee Care Solutions in Pottsboro, Texas and the Stashfin kitchenware brand both run on sites we designed and built. You can open them and click around.'),
@@ -685,8 +708,8 @@ MARKETS = [
                 ('How do payments work?', 'Usually a deposit to start, then milestone payments as each part is delivered and approved. We invoice in US dollars.'),
                 ('Do you sign NDAs and assign IP?', 'Yes. We sign your NDA before the first detailed call, and the contract assigns all code, designs and content to you.')]),
   dict(url='/software-development-company-uk', code='GB', country='United Kingdom', short='UK', flag='GB',
-       title='Software and App Development Company for UK Businesses | QivaLabs',
-       desc='Software, app, website and AI development for UK startups and SMEs. UK GDPR-aware contracts, 4 to 5 hours of working-day overlap and a fixed quote in 48 hours.',
+       title='Software and App Development for UK Businesses | QivaLabs',
+       desc='Software, apps, websites and AI for UK startups and SMEs. UK GDPR-aware contracts, 4 to 5 hours of daily overlap and a fixed quote in pounds.',
        h1='Software and app development for UK businesses.',
        lede='We design and build web platforms, mobile apps, websites and AI automation for UK startups, agencies and SMEs. Our working day overlaps yours by four to five hours, and every project starts with a fixed quote.',
        why=[('ph-clock', 'A real overlap with your day', 'We are 4.5 hours ahead of the UK in summer and 5.5 in winter. Your morning and lunchtime are our afternoon, so stand-ups and reviews happen live.'),
@@ -705,8 +728,8 @@ MARKETS = [
                 ('How much cheaper is this than a UK agency?', 'Rate surveys for 2026 put UK and Western European developers at roughly $60 to $120 an hour, and Indian teams at about $18 to $45. Your saving depends on the project, so we give you a fixed quote you can compare like for like.'),
                 ('Will we have the same people throughout?', 'Yes. The team on your discovery call stays on the project.')]),
   dict(url='/software-development-company-australia', code='AU', country='Australia', short='Australia', flag='AU',
-       title='App and Software Development Company for Australian Businesses | QivaLabs',
-       desc='Mobile apps, websites, custom software and AI automation for Australian startups and SMEs. Your afternoon is our morning, Privacy Act-aware builds and a fixed quote in 48 hours.',
+       title='Software and App Development for Australia | QivaLabs',
+       desc='Apps, websites, custom software and AI automation for Australian startups and SMEs. Calls in your afternoon, Privacy Act-aware, fixed quote in AUD.',
        h1='App and software development for Australian businesses.',
        lede='We build mobile apps, websites, custom software and AI automation for Australian startups and small businesses. Your afternoon is our morning, and every project starts with a written scope and a fixed price in AUD.',
        why=[('ph-sun-horizon', 'Your afternoon, our morning', 'Sydney is 4.5 to 5.5 hours ahead of us. We start our day while you are still at work, so afternoon calls and same-day changes are normal.'),
@@ -725,8 +748,8 @@ MARKETS = [
                 ('How do meetings work across the time difference?', 'We hold calls in your afternoon, which is our morning. Written updates and demo links arrive before you start your next day.'),
                 ('How do payments work?', 'A deposit to start, then milestone payments as each part is approved. We invoice in AUD.')]),
   dict(url='/software-development-company-europe', code='EU', country='Europe', short='Europe', flag='EU',
-       title='Software Development Partner for European Businesses | GDPR-Aware | QivaLabs',
-       desc='Software, app, website and AI development for European startups and SMEs in Germany, the Netherlands, Ireland, France and beyond. GDPR-aware, EU hosting, fixed quotes in EUR.',
+       title='Software Development Company for Europe | QivaLabs',
+       desc='Software, apps, online stores and AI automation for European startups and SMEs. GDPR-aware, EU hosting, five hours of overlap, fixed quotes in EUR.',
        h1='Software development for European businesses.',
        lede='We build web platforms, mobile apps, online stores and AI automation for startups and SMEs across Europe. Our day overlaps yours by five hours or more, data stays in EU regions, and every project starts with a fixed quote in euros.',
        why=[('ph-clock', 'Five or more hours of overlap', 'Central European Time is 3.5 to 4.5 hours behind us. Your whole morning and early afternoon are live working time together.'),
@@ -745,8 +768,8 @@ MARKETS = [
                 ('Can you build multilingual sites and stores?', 'Yes. We set up language and currency handling from the start, with translations you or your agency supply.'),
                 ('How is this different from a nearshore team in Eastern Europe?', 'Eastern European rates in 2026 run roughly $45 to $90 an hour for senior developers, India about $18 to $45. You lose an hour or two of overlap. We suggest comparing fixed quotes for the same scope.')]),
   dict(url='/app-development-company-dubai', code='AE', country='United Arab Emirates', short='Dubai and UAE', flag='AE',
-       title='Mobile App and Website Development Company for Dubai and the UAE | QivaLabs',
-       desc='Mobile app, website, ecommerce and AI development for businesses in Dubai, Abu Dhabi and across the UAE. Arabic and English, near-full working-day overlap, fixed quote in 48 hours.',
+       title='App and Website Development Company in Dubai | QivaLabs',
+       desc='Mobile apps, websites, online stores and AI chatbots for businesses in Dubai and the UAE. Arabic and English, same working week, fixed quote in AED.',
        h1='Mobile app, website and AI development for Dubai and the UAE.',
        lede='We build mobile apps, websites, online stores and AI chatbots for businesses in Dubai, Abu Dhabi and Sharjah. We are only 1.5 hours ahead of you, we build in Arabic and English, and every project starts with a fixed quote in AED.',
        why=[('ph-clock', 'Almost the same working day', 'The UAE is 1.5 hours behind India, with no daylight saving. Your whole Monday to Friday is our working day too.'),
@@ -871,8 +894,126 @@ TITLES = {
     '/portfolio/qivalabs-school-connect': ('School Management Software in India | QivaLabs School Connect', 'School Connect is school management software for India: attendance, online fee payment, notices, homework, results and parent updates on WhatsApp.'),
     '/about': ('About QivaLabs | Software Development Company in Udaipur', 'QivaLabs LLP is a DPIIT-recognised software and digital solutions company in Udaipur, Rajasthan, building websites, apps, ERP and AI automation for businesses in India and abroad.'),
     '/contact': ('Contact QivaLabs | Get a Software or Website Quote in 48 Hours', 'Contact QivaLabs in Udaipur for website, app, ERP or AI automation projects. Call +91 72318 73730 or email sales@qivalabs.com. Written quote within 48 hours.'),
-    '/services': ('31 Software, App and Website Development Services | QivaLabs Udaipur', 'All QivaLabs services: website design, mobile apps, custom software, ERP and CRM, AI automation, cloud, cyber security, SEO and support, from one team in Udaipur.'),
+    '/services': ('29 Software, App and Website Development Services | QivaLabs Udaipur', 'All QivaLabs services: website design, mobile apps, custom software, ERP and CRM, AI automation, cloud, cyber security, SEO and support, from one team in Udaipur.'),
 }
+
+# ---------------------------------------------------------------- SEO fixes (Dec 2026)
+# Pages merged into a stronger page. The old URL 301-redirects (vercel.json); links to it are repointed.
+MERGED = {
+    '/services/business-process-automation': '/services/business-automation',
+    '/services/customer-support-services': '/services/24-7-technical-support',
+}
+
+# What each merged page brought with it, added to the page it was merged into.
+MERGED_SECTIONS = {
+    '/services/business-automation': ('Whole-process automation', 'Automate the whole process, not just one task.',
+        'Some jobs are bigger than a single bot. We map how work moves through your team today, redesign it, and automate it end to end, with people stepping in only where judgement matters.',
+        ['Map how the process runs today and where it stalls', 'Redesign the process before automating it', 'Workflows that span your CRM, ERP, email and WhatsApp',
+         'Approval and escalation rules', 'Human checkpoints for exceptions', 'Dashboards that track volumes, delays and errors', 'Training so your team trusts the new flow']),
+    '/services/24-7-technical-support': ('Support for your customers', 'We can also set up the support your customers see.',
+        'Beyond keeping your systems running, we set up and run the helpdesk your customers use, so questions reach the right person and nothing gets lost.',
+        ['Helpdesk setup on Freshdesk, Zoho Desk or Zendesk', 'Live chat with chatbot flows', 'Email ticketing with SLAs', 'WhatsApp Business API support',
+         'Phone support and call routing', 'Knowledge base and FAQ structure', 'Escalation workflows', 'Agent training and quality checks']),
+}
+
+# Case studies to show on service pages (some case studies had only one link pointing at them).
+SERVICE_WORK = {
+    '/services/ai-integrated-automation': ['ai-crm-automation', 'qiva-bot-mandi-whatsapp-automation'],
+    '/services/crm-erp-solutions': ['ai-crm-automation', 'qiva-pos-demo'],
+    '/services/business-automation': ['qiva-bot-mandi-whatsapp-automation', 'ai-crm-automation'],
+    '/services/24-7-technical-support': ['print-support-platform'],
+    '/services/enterprise-web-applications': ['print-support-platform', 'surbhi-ed-tech-platform'],
+    '/services/custom-software-development': ['qiva-pos-demo', 'print-support-platform', 'qivalabs-school-connect'],
+    '/services/website-design-development': ['wee-care-solutions-kitchen-appliances', 'sm-trades-interior-decor', 'jharokha-haveli'],
+    '/services/ecommerce-solutions': ['storaazi-beauty-catalogue', 'stashfin-kitchen-appliances'],
+    '/services/saas-product-development': ['waitji-ai', 'surbhi-ed-tech-platform'],
+    '/services/mobile-app-development': ['qivalabs-school-connect', 'qiva-pos-demo'],
+}
+
+# Titles (about 60 chars max) and descriptions (about 160 max) for pages built from their own HTML.
+# None keeps what the page already has.
+SEO_META = {
+    '/services/24-7-technical-support': ('24/7 Technical and Customer Support Services | QivaLabs', 'Round-the-clock monitoring, incident response and fixes for your systems, plus helpdesk, live chat and WhatsApp support set up for your customers.'),
+    '/services/ai-integrated-automation': ('AI Development Company | AI Agents and Chatbots | QivaLabs', 'AI agents, chatbots and workflow automation for businesses in the US, UK, Australia, Europe and Dubai, starting with a two-week pilot before you commit.'),
+    '/services/api-development-integration': (None, 'Custom REST and GraphQL APIs, third-party integrations and middleware that connect your systems, so data moves between them without copy and paste.'),
+    '/services/business-automation': ('Business Process Automation and WhatsApp Bots | QivaLabs', 'Automate whole workflows, not just tasks: n8n, Make and custom builds, approvals, WhatsApp order bots, reminders, reports and CRM sync.'),
+    '/services/cloud-solutions-migration': ('Cloud Migration: AWS, Azure and Google Cloud | QivaLabs', None),
+    '/services/custom-software-development': ('Custom Software Development Company | QivaLabs', 'Custom web apps, portals, internal tools and platforms for startups and growing businesses in the US, UK, Australia, Europe and UAE, by one senior team.'),
+    '/services/cybersecurity-solutions': ('Cyber Security Services for Small Businesses | QivaLabs', 'Security audits, vulnerability scans, website hardening and incident support for small and mid-sized businesses in the US, UK, Australia, Europe and UAE.'),
+    '/services/data-analytics-bi': (None, 'Custom BI dashboards, data pipelines and automated reports that turn the numbers scattered across your tools into decisions you can act on.'),
+    '/services/database-design-management': (None, 'Database design, tuning and management for PostgreSQL, MySQL, MongoDB and cloud databases, so your app stays fast and your data stays safe.'),
+    '/services/devops-infrastructure': (None, 'CI/CD pipelines, Docker, Kubernetes, infrastructure as code and managed Linux servers, so your team ships faster and releases stop being scary.'),
+    '/services/digital-marketing': ('Digital Marketing Agency: SEO, Ads and Content | QivaLabs', 'Digital marketing for growing businesses: SEO, Google and Meta ads, content and email, measured against the leads and revenue they bring in.'),
+    '/services/ecommerce-solutions': ('Ecommerce Development: Shopify and Custom Stores | QivaLabs', 'Shopify and custom online stores with payments, inventory, shipping and multi-currency checkout for brands in the US, UK, Europe, Australia and UAE.'),
+    '/services/hosting-domain-management': (None, 'Managed hosting, VPS setup, domains, SSL certificates and server monitoring, handled by the team that built your site so it stays fast and online.'),
+    '/services': ('29 Software, App, Web and AI Development Services | QivaLabs', 'Every QivaLabs service: custom software, mobile apps, websites, AI agents, automation, ERP and CRM, cloud, security and support, from one team.'),
+    '/services/it-consulting': ('IT Consulting Services for Growing Businesses | QivaLabs', 'Independent IT consulting: technology strategy, digital transformation roadmaps, vendor selection and architecture advice for better tech decisions.'),
+    '/services/loan-origination-software': ('Loan Origination Software for NBFCs in India | QivaLabs', 'Loan origination software for NBFCs and lenders in India: digital onboarding, KYC, credit rules, approvals and disbursal, including auto loan LOS.'),
+    '/services/mobile-app-development': ('Mobile App Development Company | iOS and Android | QivaLabs', 'iOS, Android and Flutter apps for startups and businesses in the US, UK, Australia, Europe and Dubai. One senior team and a fixed quote in 48 hours.'),
+    '/services/payment-gateway-integration': (None, 'Stripe, PayPal, Razorpay, PayU, Cashfree and UPI integrated into your website or app, with secure checkout, webhooks, refunds and reconciliation.'),
+    '/services/quality-assurance-testing': (None, 'Manual, automated and performance testing with a QA plan that fits your release cycle, so bugs get caught before your users ever see them.'),
+    '/services/saas-product-development': ('SaaS Development Company: MVP to Launch | QivaLabs', 'SaaS product development for founders in the US, UK, Australia and Europe: MVP scope, multi-tenant setup, subscriptions and a fixed-price first version.'),
+    '/services/technical-documentation-training': (None, 'User manuals, API documentation, SOPs, knowledge bases and hands-on training, so your team and customers can actually use the software you paid for.'),
+    '/services/third-party-system-integration': (None, 'Connect your CRM, ERP, ecommerce store and business tools so data flows between them automatically, with custom integrations where no connector exists.'),
+    '/services/website-design-development': ('Website Design and Development Company | QivaLabs', 'Fast, mobile-first websites built to rank and convert, for businesses in the US, UK, Australia, Europe and UAE. Fixed quote within 48 hours.'),
+    '/career': (None, 'Open software engineering, design, AI and sales roles at QivaLabs in Udaipur, India, working on projects for clients in the US, UK, Australia and UAE.'),
+    '/contact': ('Contact QivaLabs | Software, App or AI Quote in 48 Hours', None),
+    '/portfolio/ai-crm-automation': (None, 'Case study: an AI triage layer for Zoho, HubSpot and Freshdesk that answers routine queries, drafts replies for agents and escalates the rest.'),
+    '/portfolio/qiva-bot-mandi-whatsapp-automation': ('QIVA Bot: WhatsApp Automation for Mandi Traders | QivaLabs', 'Case study: three WhatsApp bots on one backend that take customer orders, collect supplier stock updates and send the owner daily numbers, 24/7.'),
+    '/portfolio/qiva-pos-demo': ('Billing Software for Restaurants and Shops | Qiva POS Demo', None),
+    '/portfolio/qivalabs-school-connect': ('School Management Software in India | School Connect', None),
+    '/portfolio/sm-trades-interior-decor': ('SM Trades Interior Decor Website Case Study | QivaLabs', None),
+    '/portfolio/stashfin-kitchen-appliances': ('Stashfin Kitchen Appliance Website Case Study | QivaLabs', None),
+    '/portfolio/storaazi-beauty-catalogue': ('Storaazi Beauty Catalogue Website Case Study | QivaLabs', 'Case study: an editorial beauty catalogue for Storaazi with makeup, skincare and personal care brands, search, filters and a brand directory.'),
+    '/portfolio/waitji-ai': (None, 'Case study: WaitJI AI, our ad marketplace that pays developers when sponsored lines show while their AI coding tools work. SDK and advertiser dashboard.'),
+    '/portfolio/wee-care-solutions-kitchen-appliances': ('Wee Care Solutions Appliance Website Case Study | QivaLabs', 'Case study: a 16-page website for Wee Care Solutions, a kitchen appliance brand in Pottsboro, Texas, with catalogue, filters, product pages and journal.'),
+}
+
+def repoint_merged(main):
+    # Drop cards that link to a merged page (the kept page has its own card) and repoint any other links.
+    for old, new in MERGED.items():
+        main = re.sub(r'\s*<a href="%s" class="card[^"]*"[^>]*>.*?</a>' % re.escape(old), '', main, flags=re.S)
+        main = main.replace('href="%s"' % old, 'href="%s"' % new)
+    return main
+
+def service_extras(url, posts):
+    # Merged-in section, guides and case studies for a service page. Wrapped in markers so rebuilds replace it.
+    parts = []
+    if url in MERGED_SECTIONS:
+        eyebrow, h2, intro, items = MERGED_SECTIONS[url]
+        lis = ''.join('<li>%s</li>' % esc(x) for x in items)
+        parts.append(f'''    <section class="section section--alt">
+      <div class="container" style="max-width:56rem;">
+        <div class="section-head" data-reveal><span class="eyebrow">{esc(eyebrow)}</span><h2 class="mt-3">{esc(h2)}</h2><p>{esc(intro)}</p></div>
+        <div class="card prose" data-reveal><ul>{lis}</ul></div>
+      </div>
+    </section>''')
+    guides = [p for p in posts if p.get('service') == url]
+    work = [x for s in SERVICE_WORK.get(url, []) for x in PROJECTS if x['slug'] == s]
+    if guides or work:
+        g = ''.join(f'<li><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></li>' for p in guides)
+        w = ''.join(f'<li><a href="/portfolio/{x["slug"]}">{esc(x["name"])}</a>: {esc(x["desc"])}</li>' for x in work)
+        cols = ''
+        if work: cols += f'<div class="card prose" data-reveal><h3>Work we have shipped</h3><ul>{w}</ul></div>'
+        if guides: cols += f'<div class="card prose" data-reveal><h3>Guides on this topic</h3><ul>{g}</ul></div>'
+        parts.append(f'''    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal><span class="eyebrow">Proof and reading</span><h2 class="mt-3">See it in practice.</h2></div>
+        <div class="grid grid--2" data-reveal-group>{cols}</div>
+      </div>
+    </section>''')
+    if not parts: return ''
+    return '\n    <!-- seo-extras -->\n' + '\n'.join(parts) + '\n    <!-- /seo-extras -->'
+
+def add_service_extras(main, url, posts):
+    main = re.sub(r'\s*<!-- seo-extras -->.*?<!-- /seo-extras -->', '', main, flags=re.S)
+    extra = service_extras(url, posts)
+    if not extra: return main
+    # before the closing call-to-action band if there is one, otherwise at the end
+    i = main.rfind('<section class="section section--amber"')
+    if i == -1: return main + extra
+    j = main.rfind('\n', 0, i)
+    return main[:j] + extra + main[j:]
 
 # ---------------------------------------------------------------- build
 def extract(s, pat, flags=re.S):
@@ -885,6 +1026,8 @@ def build():
     for f in sorted(ROOT.rglob('*.html')):
         rel = f.relative_to(ROOT).as_posix()
         if rel.startswith(('node_modules/', 'tools/', 'blog/', 'server/', 'content/')) or rel in skip or '/' + rel[:-5] in [m['url'] for m in MARKETS]: continue
+        if clean_url('/' + rel) in MERGED:
+            f.unlink(); continue  # merged into another page; vercel.json redirects the old URL
         s = f.read_text()
         main = extract(s, r'<main id="main">\n?(.*?)\n?\s*</main>')
         if not main: print('no main', rel); continue
@@ -894,13 +1037,18 @@ def build():
         if url in TITLES: title, desc = TITLES[url]
         if url in GLOBAL_TITLES: title, desc = GLOBAL_TITLES[url]
         elif rel.startswith('services/') or rel in ('about.html', 'contact.html'): title, desc = globalize_meta(title), globalize_meta(desc)
+        if url in SEO_META:
+            t2, d2 = SEO_META[url]
+            title, desc = t2 or title, d2 or desc
         lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
         lds = [fix_links(x) for x in lds]
         robots = extract(s, r'<meta name="robots" content="(.*?)"') or 'index, follow'
-        main = fix_links(main)
+        main = repoint_merged(fix_links(main))
+        if rel.startswith('services/') and url != '/services':
+            main = add_service_extras(main, url, posts)
         if rel.startswith('services/') or rel in ('about.html', 'contact.html'):
             main = globalize(main)
-            lds = [globalize(x).replace('"areaServed":"IN"', '"areaServed":' + json.dumps(AREA_SERVED)) for x in lds]
+            lds = [globalize_ld(globalize(x)).replace('"areaServed":"IN"', '"areaServed":' + json.dumps(AREA_SERVED)) for x in lds]
         if rel == 'contact.html':
             main = re.sub(r'\s*<section class="section section--alt">\s*<div class="container" style="max-width:62rem;">\s*<div class="section-head" data-reveal><span class="eyebrow">Time zones</span>.*?</section>', '', main, flags=re.S) + CONTACT_TZ
         # animated preview on case-study pages
@@ -925,20 +1073,20 @@ def build():
     # home
     ld_home = [ORG, {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "QivaLabs", "publisher": {"@id": SITE + "/#org"}},
                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
-    (ROOT / 'index.html').write_text(page('/', 'QivaLabs | Software, App and AI Development Company for US, UK and UAE Businesses',
-        'QivaLabs builds custom software, mobile apps, websites and AI agents for startups and businesses in the USA, UK, Australia, Europe and Dubai. Senior team, live overseas client work, fixed quote in 48 hours.', home(posts), ld_home))
+    (ROOT / 'index.html').write_text(page('/', 'Software, App and AI Development Company | QivaLabs',
+        'Custom software, mobile apps, websites and AI agents for startups and businesses in the US, UK, Australia, Europe and UAE. Fixed quote in 48 hours.', home(posts), ld_home))
     written.insert(0, '/')
     # portfolio index
     ld_pf = [breadcrumbs([('Home', '/'), ('Portfolio', '/portfolio')]), {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/portfolio/' + p['slug'], "name": p['name']} for i, p in enumerate(PROJECTS)]}]
     (ROOT / 'portfolio' / 'index.html').write_text(page('/portfolio', 'Portfolio | Websites, Apps and Software We Built | QivaLabs',
-        'QivaLabs portfolio: live websites, mobile apps, billing software, school software and AI automation built for clients in the USA and India. Every project shown with an animated preview.', portfolio_index(), ld_pf))
+        'Live websites, mobile apps, billing and school software and AI automation built by QivaLabs for clients in the USA and India, each with a live preview.', portfolio_index(), ld_pf))
     written.append('/portfolio')
     # blog
     bdir = ROOT / 'blog'; bdir.mkdir(exist_ok=True)
     for old in bdir.glob('*.html'): old.unlink()
     ld_b = [breadcrumbs([('Home', '/'), ('Blog', '/blog')]), {"@context": "https://schema.org", "@type": "Blog", "name": "QivaLabs Blog", "url": SITE + "/blog", "publisher": {"@id": SITE + "/#org"}}]
     (bdir / 'index.html').write_text(page('/blog', 'Blog | Software, App and AI Development Guides | QivaLabs',
-        'Guides from QivaLabs on app and software development cost, AI agents, outsourcing to India, ERP vs CRM, cloud migration and automation, for businesses in the US, UK, Australia, Europe and the UAE.', blog_index(posts), ld_b))
+        'Guides on what software, apps and AI agents cost, outsourcing to India, ERP vs CRM, cloud migration and automation, from the team that builds them.', blog_index(posts), ld_b))
     written.append('/blog')
     for p in posts:
         url = '/blog/' + p['slug']

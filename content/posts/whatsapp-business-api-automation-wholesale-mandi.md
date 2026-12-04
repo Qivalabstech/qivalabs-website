@@ -1,8 +1,8 @@
 ---
 title: WhatsApp Business API automation for wholesale and mandi businesses: a practical guide
-seo_title: WhatsApp Business API Automation for Mandi and Wholesale Businesses | QivaLabs
+seo_title: WhatsApp Business API for Mandi and Wholesale | QivaLabs
 slug: whatsapp-business-api-automation-wholesale-mandi
-description: How wholesale and mandi businesses in India can automate orders, supplier updates, payment reminders and owner reports with the WhatsApp Business API, including 2026 per-message costs.
+description: How mandi and wholesale businesses in India automate orders, supplier updates, payment reminders and owner reports on WhatsApp, with 2026 costs.
 excerpt: Most mandi businesses already run on WhatsApp. Here is what the WhatsApp Business API can automate, what it costs per message in 2026, and what should stay human.
 category: Automation
 date: 2026-06-20
