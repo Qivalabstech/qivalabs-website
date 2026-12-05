@@ -150,6 +150,8 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
   <meta name="twitter:image" content="{ogi}">
   {lds}
   {extra_head}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GGY1YX63Q"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2123400382455908" crossorigin="anonymous"></script>
 </head>
 <body>
