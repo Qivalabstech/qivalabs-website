@@ -1,0 +1,64 @@
+@font-face{font-family:"Phosphor-Bold";src:url("/assets/fonts/Phosphor-Bold.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+
+.ph-bold {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor-Bold" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-bold.ph-arrow-right:before{content:"\e06c"}
+.ph-bold.ph-arrow-square-out:before{content:"\e5de"}
+.ph-bold.ph-browser:before{content:"\e0f4"}
+.ph-bold.ph-chat-circle-dots:before{content:"\e16c"}
+.ph-bold.ph-check:before{content:"\e182"}
+.ph-bold.ph-clock:before{content:"\e19a"}
+.ph-bold.ph-cloud:before{content:"\e1aa"}
+.ph-bold.ph-code:before{content:"\e1bc"}
+.ph-bold.ph-credit-card:before{content:"\e1d2"}
+.ph-bold.ph-currency-circle-dollar:before{content:"\e54c"}
+.ph-bold.ph-currency-dollar:before{content:"\e550"}
+.ph-bold.ph-currency-eur:before{content:"\e554"}
+.ph-bold.ph-currency-gbp:before{content:"\e556"}
+.ph-bold.ph-device-mobile:before{content:"\e1e0"}
+.ph-bold.ph-envelope:before{content:"\e214"}
+.ph-bold.ph-flag:before{content:"\e244"}
+.ph-bold.ph-game-controller:before{content:"\e26e"}
+.ph-bold.ph-git-branch:before{content:"\e278"}
+.ph-bold.ph-handshake:before{content:"\e582"}
+.ph-bold.ph-instagram-logo:before{content:"\e2d0"}
+.ph-bold.ph-lifebuoy:before{content:"\e63a"}
+.ph-bold.ph-linkedin-logo:before{content:"\e2ee"}
+.ph-bold.ph-list:before{content:"\e2f0"}
+.ph-bold.ph-lock-simple:before{content:"\e308"}
+.ph-bold.ph-map-pin:before{content:"\e316"}
+.ph-bold.ph-megaphone:before{content:"\e324"}
+.ph-bold.ph-mouse-scroll:before{content:"\e332"}
+.ph-bold.ph-phone:before{content:"\e3b8"}
+.ph-bold.ph-robot:before{content:"\e762"}
+.ph-bold.ph-seal-check:before{content:"\e606"}
+.ph-bold.ph-shield-check:before{content:"\e40c"}
+.ph-bold.ph-storefront:before{content:"\e470"}
+.ph-bold.ph-sun-horizon:before{content:"\e5b6"}
+.ph-bold.ph-translate:before{content:"\e4a2"}
+.ph-bold.ph-whatsapp-logo:before{content:"\e5d0"}
+.ph-bold.ph-wheelchair:before{content:"\e4e8"}
+.ph-bold.ph-x-logo:before{content:"\e4bc"}
