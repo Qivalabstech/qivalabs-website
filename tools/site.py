@@ -116,7 +116,7 @@ ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": 
        "sameAs": ["https://www.linkedin.com/company/qivalabs", "https://www.instagram.com/qivalabs.ai/", "https://twitter.com/qivalabs"],
        "knowsAbout": ["Website design", "Mobile app development", "Custom software development", "ERP software", "CRM software", "AI automation", "WhatsApp Business API", "Cloud migration", "SEO"]}
 
-def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', og_type='website', extra_head=''):
+def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', og_type='website', extra_head=''):
     canon = SITE + ('/' if url == '/' else url)
     ogi = og_image or SITE + '/assets/img/og-image.png'
     lds = '\n  '.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld)
@@ -136,6 +136,8 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Phosphor-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/phosphor-bold.css?v=20261208">
   <link rel="stylesheet" href="/assets/css/style.css?v={CSS_V}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:title" content="{esc(title)}">
@@ -152,7 +154,6 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
   {extra_head}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GGY1YX63Q"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2123400382455908" crossorigin="anonymous"></script>
 </head>
 <body>
 {header(url)}
@@ -160,14 +161,235 @@ def page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', o
 {main}
   </main>
 {footer('section--amber' not in main)}
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="/assets/js/main.js?v={CSS_V}"></script>
-  <script src="/assets/js/arcade.js?v={CSS_V}"></script>
+  <script defer src="/assets/js/vendor/gsap.min.js"></script>
+  <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/js/main.js?v={CSS_V}"></script>
+  <script defer src="/assets/js/arcade.js?v={CSS_V}"></script>
 </body>
 </html>
 '''
+
+
+# SXO overrides: tuned titles/descriptions (None keeps the generated value)
+SXO_META = {
+ "/": [
+  "Software, App and AI Development Company | QivaLabs",
+  "QivaLabs builds custom software, mobile apps, websites and AI agents for businesses in the USA, UK, Australia, Europe and Dubai. Fixed quote in 48 hours."
+ ],
+ "/app-development-company-dubai": [
+  "App and Website Development Company in Dubai | QivaLabs",
+  "Mobile app, website, ecommerce and AI development for businesses in Dubai, Abu Dhabi and the UAE. Arabic and English support, fixed quote in 48 hours."
+ ],
+ "/software-development-company-australia": [
+  "App and Software Development for Australian Businesses",
+  "Mobile apps, websites, custom software and AI for Australian startups and SMEs. Privacy Act-aware builds, working-day overlap, fixed quote in 48 hours."
+ ],
+ "/software-development-company-europe": [
+  "Software Development Partner for European Businesses | QivaLabs",
+  "Software, app, website and AI development for European startups and SMEs. GDPR-aware builds, EU hosting and fixed quotes in EUR."
+ ],
+ "/software-development-company-uk": [
+  "Software and App Development for UK Businesses | QivaLabs",
+  "Software, app, website and AI development for UK startups and SMEs. UK GDPR-aware contracts, 4 to 5 hours overlap, fixed quote in 48 hours."
+ ],
+ "/software-development-company-usa": [
+  "Software Development Company for US Businesses | QivaLabs",
+  "Software, mobile app, website and AI development for US startups and small businesses. Senior team, calls in your morning, fixed quote in 48 hours."
+ ],
+ "/privacy-policy": [
+  None,
+  "QivaLabs LLP privacy policy: how we collect, use and protect your personal data when you use our website or contact us, and the choices you have."
+ ],
+ "/terms-of-service": [
+  None,
+  "QivaLabs LLP terms of service: the rules for using our website and engaging our software, app and AI development services, in plain language."
+ ],
+ "/career": [
+  "Careers: Engineering, Design and Sales Roles | QivaLabs",
+  "Open roles at QivaLabs in software engineering, design, AI and sales. Remote-friendly from Udaipur, India, working with clients in five regions."
+ ],
+ "/blog": [
+  "Blog: Software, App and AI Development Guides | QivaLabs",
+  "Guides on app and software development cost, AI agents, outsourcing to India, ERP vs CRM, cloud migration and automation from the QivaLabs team."
+ ],
+ "/blog/ai-agent-development-cost-small-business": [
+  "AI Agent Development Cost in 2026 for Small Business | QivaLabs",
+  "What an AI agent or chatbot costs to build in 2026, from off-the-shelf tools to custom workflow agents, plus monthly running costs and a low-risk pilot."
+ ],
+ "/blog/app-development-cost-2026": [
+  "App Development Cost in 2026: US, UK and Dubai Prices | QivaLabs",
+  "What a mobile app costs to build in 2026: USD price ranges, what drives the cost, how US, UK and offshore rates compare and how to get a trusted quote."
+ ],
+ "/blog/billing-software-restaurants-shops-india": [
+  "Billing Software for Restaurants and Shops in India | QivaLabs",
+  "How to choose GST billing and POS software for a restaurant or shop in India: key features, inventory, cloud vs offline, costs and mistakes to avoid."
+ ],
+ "/blog/cloud-migration-guide-small-indian-businesses": [
+  "Cloud Migration for Small Business in India: Cost Guide",
+  "A practical cloud migration guide for small businesses in India: when AWS, Azure or Google Cloud makes sense, monthly costs and a step-by-step plan."
+ ],
+ "/blog/crm-vs-erp-which-does-your-business-need": [
+  "CRM vs ERP for Small Business in India: Which One? | QivaLabs",
+  "CRM vs ERP for small businesses in India: what each does, signs you need one, typical ERP prices and when a custom system beats off-the-shelf tools."
+ ],
+ "/blog/custom-software-development-cost-india-2026": [
+  "Custom Software Development Cost in India (2026) | QivaLabs",
+  "What custom software costs in India in 2026, from websites and internal tools to ERP and SaaS, plus the red flags to watch for in any quote."
+ ],
+ "/blog/mobile-app-development-cost-timeline-rajasthan": [
+  "Mobile App Development Cost in Udaipur (2026 Guide) | QivaLabs",
+  "What a mobile app costs in Udaipur and Rajasthan in 2026, how long Android and iOS builds take, and what to ask before hiring an app development company."
+ ],
+ "/blog/mobile-app-development-dubai-guide": [
+  "Mobile App Development in Dubai: Cost and Timeline | QivaLabs",
+  "Mobile app development in Dubai and the UAE: costs in AED and USD, timelines, Arabic and RTL design, payments, UAE PDPL and how to choose a partner."
+ ],
+ "/blog/outsourcing-software-development-to-india-guide": [
+  "Outsourcing Software Development to India (2026 Guide)",
+  "An honest guide to outsourcing software development to India in 2026: real hourly rates, time zones, contracts, IP, data protection and how to vet a team."
+ ],
+ "/blog/whatsapp-business-api-automation-wholesale-mandi": [
+  "WhatsApp Business API Automation for Mandi Businesses | QivaLabs",
+  "How wholesale and mandi businesses in India can automate orders, supplier updates, payment reminders and reports with the WhatsApp Business API."
+ ],
+ "/portfolio": [
+  "Portfolio: Websites, Apps and Software We Built | QivaLabs",
+  "QivaLabs portfolio: live websites, mobile apps, billing software, school software and AI automation built for clients in the USA and India."
+ ],
+ "/portfolio/ai-crm-automation": [
+  None,
+  "AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths."
+ ],
+ "/portfolio/qiva-bot-mandi-whatsapp-automation": [
+  "Mandi WhatsApp Automation Bots Case Study | QivaLabs",
+  "Multi-bot WhatsApp automation for wholesale mandi businesses: three AI bots handle customer orders, supplier management and owner analytics 24/7."
+ ],
+ "/portfolio/qiva-pos-demo": [
+  "Qiva POS: Free Billing Software Demo for India | QivaLabs",
+  None
+ ],
+ "/portfolio/sm-trades-interior-decor": [
+  "SM Trades Interior Decor Website Case Study | QivaLabs",
+  None
+ ],
+ "/portfolio/stashfin-kitchen-appliances": [
+  "Stashfin Kitchen Appliance Website Case Study | QivaLabs",
+  None
+ ],
+ "/portfolio/storaazi-beauty-catalogue": [
+  "Storaazi Beauty Catalogue Website Case Study | QivaLabs",
+  "Editorial beauty catalogue website for Storaazi: makeup, skincare and personal care from global brands, with search, filters and a brand directory."
+ ],
+ "/portfolio/waitji-ai": [
+  None,
+  "WaitJI AI is an ad marketplace that monetises idle wait time in developer tools: publisher SDK, advertiser dashboard and real-time impression delivery."
+ ],
+ "/portfolio/wee-care-solutions-kitchen-appliances": [
+  "Wee Care Kitchen Appliance Website Case Study | QivaLabs",
+  "A 16-page website for Wee Care Solutions, a Texas kitchen appliance brand, with product catalogue, filters, product pages, journal and policy pages."
+ ],
+ "/services": [
+  None,
+  "All 31 QivaLabs services: software, mobile apps, websites, AI agents, automation, ERP and CRM, cloud, security and support for global businesses."
+ ],
+ "/services/24-7-technical-support": [
+  None,
+  "24/7 technical support for businesses in the US, UK, Australia, Europe and the UAE: round-the-clock monitoring, incident response and fast fixes."
+ ],
+ "/services/ai-integrated-automation": [
+  "AI Development Company: AI Agents and Automation | QivaLabs",
+  "AI development company building AI agents, chatbots and workflow automation for the USA, UK, Australia, Europe and Dubai. Start with a two-week pilot."
+ ],
+ "/services/api-development-integration": [
+  None,
+  "Custom REST and GraphQL API development and third-party integrations. QivaLabs connects your systems and builds reliable integration middleware."
+ ],
+ "/services/business-automation": [
+  "Business Automation and WhatsApp Bots | QivaLabs",
+  None
+ ],
+ "/services/business-process-automation": [
+  None,
+  "Business process automation for procurement, HR, finance and operations. QivaLabs automates end-to-end workflows to cut cost and speed up delivery."
+ ],
+ "/services/cloud-solutions-migration": [
+  "Cloud Migration Services: AWS, Azure, Google Cloud | QivaLabs",
+  None
+ ],
+ "/services/custom-software-development": [
+  "Custom Software Development Company | QivaLabs",
+  "Custom software development for startups and growing businesses in the US, UK, Australia, Europe and the UAE: web apps, portals and internal tools."
+ ],
+ "/services/customer-support-services": [
+  None,
+  "Set up customer support: chat, email and phone support, helpdesk implementation and team training. QivaLabs builds your support function end to end."
+ ],
+ "/services/cybersecurity-solutions": [
+  "Cyber Security Services for Small Businesses | QivaLabs",
+  "Cyber security audits, vulnerability scans, website hardening and incident support for small and mid-sized businesses worldwide."
+ ],
+ "/services/data-analytics-bi": [
+  None,
+  "Data analytics and BI services: custom dashboards, data pipelines and reporting automation. QivaLabs turns your data into decisions."
+ ],
+ "/services/database-design-management": [
+  None,
+  "Database design, optimisation and management on PostgreSQL, MySQL, MongoDB and cloud databases, built to perform at scale."
+ ],
+ "/services/devops-infrastructure": [
+  None,
+  "DevOps and infrastructure services: CI/CD pipelines, Docker, Kubernetes, infrastructure as code and managed Linux server setup."
+ ],
+ "/services/ecommerce-solutions": [
+  "Ecommerce Development: Shopify and Custom Stores | QivaLabs",
+  "Ecommerce development on Shopify and custom stores, with payments, inventory, shipping and multi-currency checkout for brands in five regions."
+ ],
+ "/services/hosting-domain-management": [
+  None,
+  "Managed hosting, VPS setup, domain registration, SSL certificates and server monitoring. QivaLabs keeps your sites fast and online."
+ ],
+ "/services/it-consulting": [
+  "IT Consulting: Strategy and Architecture | QivaLabs",
+  "IT consulting: technology strategy, digital transformation roadmaps, vendor selection and architecture advice from a senior QivaLabs team."
+ ],
+ "/services/loan-origination-software": [
+  "Loan Origination Software (LOS) Development | QivaLabs",
+  "Loan origination software (LOS) for NBFCs and lenders: digital onboarding, KYC, credit rules, approvals and disbursal workflows, including auto loans."
+ ],
+ "/services/mobile-app-development": [
+  "Mobile App Development: iOS, Android and Flutter | QivaLabs",
+  "Mobile app development company building iOS, Android and Flutter apps for businesses in the USA, UK, Australia, Europe and Dubai. Fixed quote in 48 hours."
+ ],
+ "/services/payment-gateway-integration": [
+  None,
+  "Payment gateway integration: Razorpay, PayU, Cashfree, Stripe and UPI for websites and mobile apps, built secure and seamless."
+ ],
+ "/services/quality-assurance-testing": [
+  None,
+  "Quality assurance and software testing: manual, automated and performance testing plus QA strategy so your software ships reliably."
+ ],
+ "/services/saas-product-development": [
+  None,
+  "SaaS product development for founders: MVP scoping, multi-tenant architecture, subscriptions and launch, with a fixed-price first version."
+ ],
+ "/services/technical-documentation-training": [
+  None,
+  "Technical documentation and training: user manuals, API docs, SOPs, knowledge bases and team training programmes for your software."
+ ],
+ "/services/third-party-system-integration": [
+  None,
+  "Third-party system integration: connect your CRM, ERP, ecommerce and business tools, and remove data silos with custom integrations."
+ ],
+ "/services/website-design-development": [
+  "Website Design and Development Company | QivaLabs",
+  "Website design and development for businesses in the USA, UK, Australia, Europe and the UAE. Fast, mobile-first sites built to rank and convert."
+ ]
+}
+
+def page(url, title, desc, main, *a, **k):
+    t, d = SXO_META.get(url, (None, None))
+    out = _page(url, t or title, d or desc, main, *a, **k)
+    return re.sub(r'<img\b(?![^>]*(?:loading=|logo))', '<img loading="lazy" decoding="async"', out)
 
 def breadcrumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
