@@ -10,11 +10,14 @@ Run from the repo root:  python3 tools/site.py
 """
 import html, json, re, pathlib, datetime
 import markdown
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import products
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261202a'
+CSS_V = '20261209a'
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -41,12 +44,25 @@ def fix_links(s):
 
 def esc(s): return html.escape(s, quote=True)
 
-NAV = [('/', 'Home'), ('/services', 'Services'), ('/portfolio', 'Portfolio'), ('/blog', 'Blog'), ('/about', 'About'), ('/career', 'Career'), ('/contact', 'Contact')]
+NAV = [('/', 'Home', None), ('/services', 'Services', None),
+       ('/qivapos', 'QivaPOS', [('/qivapos/online', 'QivaPOS Online', 'Software, Rs 35,000 once'), ('/qivapos/devices', 'QivaPOS Devices', 'Terminals from Rs 26,600'), ('/qivapos/devices#printer', 'Printing', '80 mm thermal printer')]),
+       ('/qiva-erp', 'Qiva ERP', [('/qiva-erp', 'Qiva ERP', 'Hotels, retail and more'), ('/qiva-hr', 'Qiva HR', 'Attendance and payroll')]),
+       ('/portfolio', 'Portfolio', None), ('/blog', 'Blog', None), ('/about', 'About', None), ('/career', 'Career', None), ('/contact', 'Contact', None)]
 
 def header(active):
     def cur(u): return ' aria-current="page"' if (u == active or (u != '/' and active.startswith(u + '/'))) else ''
-    links = '\n        '.join('<a href="%s"%s>%s</a>' % (u, cur(u), t) for u, t in NAV)
-    mob = '\n    '.join('<a href="%s">%s</a>' % (u, t) for u, t in NAV)
+    def item(u, t, sub):
+        if not sub: return '<a href="%s"%s>%s</a>' % (u, cur(u), t)
+        grp = any(u2.split('#')[0] == active for u2, _, _ in sub) or active == u
+        menu = ''.join('<a href="%s">%s<small>%s</small></a>' % (u2, t2, d2) for u2, t2, d2 in sub)
+        parent = '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if grp else '', t)
+        return '<div class="nav-drop">%s<span class="nav-drop__chev" aria-hidden="true"></span><div class="nav-drop__menu">%s</div></div>' % (parent, menu)
+    links = '\n        '.join(item(*n) for n in NAV)
+    mob = []
+    for u, t, sub in NAV:
+        mob.append('<a href="%s">%s</a>' % (u, t) if not sub else '<a href="%s">%s</a>' % (u, t))
+        if sub: mob += ['<a href="%s" class="mobile-sub">%s</a>' % (u2, t2) for u2, t2, _ in sub if u2 != u]
+    mob = '\n    '.join(mob)
     return f'''  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
     <div class="container">
@@ -95,7 +111,7 @@ def footer(cta=True):
           {sv}
         </ul></div>
         <div><h4>Company</h4><ul class="footer-links">
-          <li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 31 services</a></li><li><a href="/contact">Contact</a></li>
+          <li><a href="/qivapos">QivaPOS</a></li><li><a href="/qiva-erp">Qiva ERP</a></li><li><a href="/qiva-hr">Qiva HR</a></li><li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 31 services</a></li><li><a href="/contact">Contact</a></li>
         </ul></div>
         <div><h4>Contact</h4><ul class="footer-links">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+917231873730">{PHONE}</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
@@ -137,7 +153,7 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
   <link rel="preload" href="/assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Phosphor-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/phosphor-bold.css?v=20261208">
+  <link rel="stylesheet" href="/assets/css/phosphor-bold.css?v=20261209">
   <link rel="stylesheet" href="/assets/css/style.css?v={CSS_V}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:title" content="{esc(title)}">
@@ -1106,10 +1122,10 @@ def extract(s, pat, flags=re.S):
 def build():
     posts = load_posts()
     written = []
-    skip = {'index.html', '404.html', 'portfolio/index.html'}
+    skip = {'index.html', '404.html', 'portfolio/index.html', 'qiva-erp.html', 'qiva-hr.html'}
     for f in sorted(ROOT.rglob('*.html')):
         rel = f.relative_to(ROOT).as_posix()
-        if rel.startswith(('node_modules/', 'tools/', 'blog/', 'server/', 'content/')) or rel in skip or '/' + rel[:-5] in [m['url'] for m in MARKETS]: continue
+        if rel.startswith(('node_modules/', 'tools/', 'blog/', 'server/', 'content/', 'qivapos/')) or rel in skip or '/' + rel[:-5] in [m['url'] for m in MARKETS]: continue
         s = f.read_text()
         main = extract(s, r'<main id="main">\n?(.*?)\n?\s*</main>')
         if not main: print('no main', rel); continue
@@ -1147,6 +1163,11 @@ def build():
     for m in MARKETS:
         (ROOT / (m['url'].strip('/') + '.html')).write_text(page(m['url'], m['title'], m['desc'], market_page(m), market_ld(m)))
         written.append(m['url'])
+    # products
+    for url, title, desc, main, lds in products.pages(SITE):
+        out = ROOT / (url.strip('/') + '.html'); out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page(url, title, desc, main, [breadcrumbs([('Home', '/'), (title.split(' | ')[0], url)])] + lds))
+        written.append(url)
     # home
     ld_home = [ORG, {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "QivaLabs", "publisher": {"@id": SITE + "/#org"}},
                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
@@ -1197,6 +1218,7 @@ def build():
     lines = ['# QivaLabs', '', '> QivaLabs LLP is a software, mobile app, website and AI development company based in Udaipur, India. It builds custom software, mobile apps, websites, SaaS products, AI agents and automation for startups and businesses in the USA, UK, Australia, Europe and the UAE, as well as India. Contact: ' + EMAIL + ', ' + PHONE + '.', '', '## Key pages']
     for u in ['/services', '/portfolio', '/blog', '/about', '/contact']: lines.append(f'- [{u.strip("/").title()}]({SITE}{u})')
     lines += ['', '## Regions'] + [f'- [{m["h1"].rstrip(".")}]({SITE}{m["url"]})' for m in MARKETS]
+    lines += ['', '## Products'] + [f'- [{n}]({SITE}{u})' for u, n in [('/qivapos', 'QivaPOS restaurant POS'), ('/qivapos/online', 'QivaPOS Online software'), ('/qivapos/devices', 'QivaPOS devices and printer'), ('/qiva-erp', 'Qiva ERP'), ('/qiva-hr', 'Qiva HR')]]
     lines += ['', '## Services'] + [f'- [{t}]({SITE}/services/{s})' for s, t in FOOT_SERVICES] + ['', '## Articles'] + [f'- [{p["title"]}]({SITE}/blog/{p["slug"]})' for p in posts]
     (ROOT / 'llms.txt').write_text('\n'.join(lines) + '\n')
     print('pages', len(written), 'posts', len(posts))
