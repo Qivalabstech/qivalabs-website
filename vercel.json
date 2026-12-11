@@ -119,11 +119,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/ai-chatbot-development-small-businesses-india",
-      "destination": "/services/ai-integrated-automation",
-      "permanent": true
-    },
-    {
       "source": "/blog/loan-origination-software-features-nbfc-lending",
       "destination": "/services/loan-origination-software",
       "permanent": true
