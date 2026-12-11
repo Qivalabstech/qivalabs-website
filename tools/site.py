@@ -7,17 +7,23 @@ generates the pages that have their own templates: home, portfolio index,
 blog, 404, sitemap, robots, llms.txt.
 
 Run from the repo root:  python3 tools/site.py
+Blog social cards (assets/img/blog/*-og.png) are drawn by tools/og_cards.py and
+need Pillow (pip install pillow); without it posts use the site-wide og-image.
 """
 import html, json, re, pathlib, datetime
 import markdown
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import products
+try:
+    import og_cards
+except ImportError:  # Pillow missing: posts fall back to the site-wide image
+    og_cards = None
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261209a'
+CSS_V = '20261212a'
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -553,10 +559,10 @@ def home(posts):
     <section class="section section--tight">
       <div class="container">
         <div class="stats" data-reveal-group>
-          <div data-reveal><div class="stat__value"><span data-count-to="60" data-count-suffix="+">0</span></div><div class="stat__label">Projects delivered</div></div>
-          <div data-reveal><div class="stat__value"><span data-count-to="31">0</span></div><div class="stat__label">Services under one roof</div></div>
-          <div data-reveal><div class="stat__value"><span data-count-to="6">0</span></div><div class="stat__label">Products we built ourselves</div></div>
-          <div data-reveal><div class="stat__value"><span data-count-to="48" data-count-suffix="h">0</span></div><div class="stat__label">To a written quote</div></div>
+          <div data-reveal><div class="stat__value"><span data-count-to="60" data-count-suffix="+">60+</span></div><div class="stat__label">Projects delivered</div></div>
+          <div data-reveal><div class="stat__value"><span data-count-to="31">31</span></div><div class="stat__label">Services under one roof</div></div>
+          <div data-reveal><div class="stat__value"><span data-count-to="6">6</span></div><div class="stat__label">Products we built ourselves</div></div>
+          <div data-reveal><div class="stat__value"><span data-count-to="48" data-count-suffix="h">48h</span></div><div class="stat__label">To a written quote</div></div>
         </div>
       </div>
     </section>
@@ -1186,13 +1192,19 @@ def build():
     (bdir / 'index.html').write_text(page('/blog', 'Blog | Software, App and AI Development Guides | QivaLabs',
         'Guides from QivaLabs on app and software development cost, AI agents, outsourcing to India, ERP vs CRM, cloud migration and automation, for businesses in the US, UK, Australia, Europe and the UAE.', blog_index(posts), ld_b))
     written.append('/blog')
+    lastmod = {'/blog': max(p.get('updated', p['date']) for p in posts)}
     for p in posts:
         url = '/blog/' + p['slug']
+        lastmod[url] = p.get('updated', p['date'])
+        img = SITE + "/assets/img/og-image.png"
+        if og_cards:
+            ver = og_cards.render(p, ROOT / 'assets' / 'img' / 'blog')
+            img = f"{SITE}/assets/img/blog/{p['slug']}-og.png?v={ver}"
         ld = [breadcrumbs([('Home', '/'), ('Blog', '/blog'), (p['title'], url)]),
               {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['description'], "datePublished": p['date'], "dateModified": p.get('updated', p['date']),
                "author": {"@type": "Person", "name": "Rajamuddin", "jobTitle": "Founder and CTO", "url": SITE + "/about"}, "publisher": {"@id": SITE + "/#org"},
-               "mainEntityOfPage": SITE + url, "image": SITE + "/assets/img/og-image.png", "keywords": p.get('keywords', ''), "articleSection": p['category'], "inLanguage": "en"}]
-        (bdir / (p['slug'] + '.html')).write_text(page(url, p['seo_title'], p['description'], render_post(p, posts), ld, og_type='article'))
+               "mainEntityOfPage": SITE + url, "image": img, "keywords": p.get('keywords', ''), "articleSection": p['category'], "inLanguage": "en"}]
+        (bdir / (p['slug'] + '.html')).write_text(page(url, p['seo_title'], p['description'], render_post(p, posts), ld, og_image=img, og_type='article'))
         written.append(url)
     # 404
     nf = '''    <section class="hero hero--center notfound">
@@ -1211,7 +1223,10 @@ def build():
     seen = set()
     for u in written:
         if u in seen or u == '/404': continue
-        seen.add(u); sm.append(f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc><lastmod>{TODAY}</lastmod><priority>{pri(u)}</priority></url>')
+        seen.add(u)
+        # lastmod only where we know when the content changed (blog); a build date on every URL teaches Google to ignore it
+        lm = f'<lastmod>{lastmod[u]}</lastmod>' if u in lastmod else ''
+        sm.append(f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc>{lm}<priority>{pri(u)}</priority></url>')
     sm.append('</urlset>'); (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /demo/\n\nSitemap: {SITE}/sitemap.xml\n')
     # llms.txt
