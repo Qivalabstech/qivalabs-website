@@ -114,6 +114,9 @@
     var target = parseFloat(el.getAttribute('data-count-to'));
     var suffix = el.getAttribute('data-count-suffix') || '';
     if (prefersReducedMotion || !hasGSAP) { el.textContent = target + suffix; return; }
+    // The HTML carries the real value (for crawlers, previews and no-JS readers);
+    // reset to 0 only when we are about to animate it.
+    el.textContent = '0' + suffix;
     var obj = { val: 0 };
     gsap.to(obj, {
       val: target,
