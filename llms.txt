@@ -42,5 +42,6 @@
 - [Cloud migration for small businesses in India: when it's worth it and what it costs](https://www.qivalabs.com/blog/cloud-migration-guide-small-indian-businesses)
 - [Mobile app development in Udaipur: what it costs, how long it takes and how to pick a company](https://www.qivalabs.com/blog/mobile-app-development-cost-timeline-rajasthan)
 - [CRM vs ERP: which one does a small business in India actually need?](https://www.qivalabs.com/blog/crm-vs-erp-which-does-your-business-need)
+- [AI chatbot development for small businesses: what works, what to skip and what it costs](https://www.qivalabs.com/blog/ai-chatbot-development-small-businesses-india)
 - [WhatsApp Business API automation for wholesale and mandi businesses: a practical guide](https://www.qivalabs.com/blog/whatsapp-business-api-automation-wholesale-mandi)
 - [Custom software development cost in India (2026): real price ranges and red flags](https://www.qivalabs.com/blog/custom-software-development-cost-india-2026)
