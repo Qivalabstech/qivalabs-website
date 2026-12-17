@@ -262,6 +262,51 @@
     });
   });
 
+
+  /* ---- Regional prices ------------------------------------------------------
+   * Every [data-price] element carries data-p-us, data-p-gb, data-p-eu,
+   * data-p-au, data-p-ae and data-p-in. The visitor's region comes from a saved
+   * choice, else their time zone; anything unknown falls back to US dollars.
+   */
+  var REGIONS = ['US', 'GB', 'EU', 'AU', 'AE', 'IN'];
+  function guessRegion() {
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/^Asia\/(Kolkata|Calcutta)$/.test(tz)) return 'IN';
+    if (/^Asia\/(Dubai|Muscat)$/.test(tz)) return 'AE';
+    if (tz === 'Europe/London' || tz === 'Europe/Belfast' || tz === 'Europe/Guernsey' || tz === 'Europe/Jersey' || tz === 'Europe/Isle_of_Man') return 'GB';
+    if (/^Australia\//.test(tz)) return 'AU';
+    if (/^Europe\//.test(tz)) return 'EU';
+    return 'US';
+  }
+  function currentRegion() {
+    var saved = null;
+    try { saved = localStorage.getItem('qv_region'); } catch (e) {}
+    return REGIONS.indexOf(saved) > -1 ? saved : guessRegion();
+  }
+  function applyRegion(code) {
+    var key = 'p' + code.charAt(0) + code.slice(1).toLowerCase();
+    document.querySelectorAll('[data-price]').forEach(function (el) {
+      var v = el.dataset[key];
+      if (!v) return;
+      var unit = el.getAttribute('data-unit') === 'month' ? '/mo' : '';
+      var txt = el.textContent;
+      var prefix = /^from /i.test(txt) ? txt.slice(0, 5) : '';
+      el.textContent = prefix + v + unit;
+    });
+    document.querySelectorAll('[data-region-row]').forEach(function (tr) { tr.classList.toggle('is-mine', tr.getAttribute('data-region-row') === code); });
+    document.querySelectorAll('[data-region-col]').forEach(function (td) { td.classList.toggle('is-mine', td.getAttribute('data-region-col') === code); });
+    document.querySelectorAll('[data-region-select]').forEach(function (sel) { sel.value = code; });
+    document.querySelectorAll('[data-region-field]').forEach(function (f) { f.value = 'Region: ' + code; });
+  }
+  applyRegion(currentRegion());
+  document.querySelectorAll('[data-region-select]').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      try { localStorage.setItem('qv_region', sel.value); } catch (e) {}
+      applyRegion(sel.value);
+    });
+  });
+
   /* ---- Contact / lead forms ------------------------------------------------
    * Posts JSON to the standalone Express API (see /server). Set
    * window.QIVA_API_URL before this script loads to point at a deployed

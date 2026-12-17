@@ -49,19 +49,33 @@ comes from the form's `data-lead-form` attribute (currently `/api/contact` on `c
 
 ## Regenerating or editing pages
 
-The 31 service pages and 6 portfolio pages were produced from structured data by a one-off
-generator script (kept outside this repo, not part of the shipped site — there is no build
-step for visitors or for deployment). To add/edit a service or project without hand-editing
-every HTML file:
+`tools/site.py` builds every page. Run it from the repo root after any content change:
 
-1. The real data model is documented in `STRATEGY.md` §3–4 (same shape as `lib/services-data.ts`
-   / the portfolio array used to have under the old Next.js app).
-2. Recreate a small Node script following that shape — read the data, render each page with the
-   shared header/footer markup from the existing HTML as a template, write the `.html` files.
-3. Regenerate `sitemap.xml` at the same time (list every `.html` file under the site).
+```bash
+pip install "markdown==3.11.*" "pillow>=11"
+python3 tools/site.py
+```
 
-For a single small edit (fixing a typo, changing one paragraph), it's simpler to just edit the
-target `.html` file directly — there's no template to fall out of sync with.
+The GitHub Action in `.github/workflows/build-site.yml` runs the same command on every push to
+`main` that touches `tools/` or `content/posts/`, and commits the rebuilt HTML.
+
+Where content lives:
+
+| What | File |
+|------|------|
+| Service pages, titles, descriptions, copy, "what's included" | `tools/services.py` |
+| Starting prices for every service and region | `tools/pricing.py` |
+| Service page, services index, pricing page and lead form templates | `tools/service_pages.py` |
+| Home, portfolio, blog, country pages, header and footer | `tools/site.py` |
+| QivaPOS, Qiva ERP and Qiva HR pages | `tools/products.py` |
+| Blog posts | `content/posts/*.md` |
+
+To change a price, edit the USD and INR numbers in `PRICES` in `tools/pricing.py`. GBP, EUR,
+AUD and AED are worked out from USD with a market factor and rounded; set any of them by hand
+in `OVERRIDES`. Visitors see their own region's price: `assets/js/main.js` picks it from their
+time zone, and they can switch with the "Prices for" menu.
+
+Do not hand-edit `services/*.html` or `pricing.html`; the next build overwrites them.
 
 ## Performance checklist before launch
 

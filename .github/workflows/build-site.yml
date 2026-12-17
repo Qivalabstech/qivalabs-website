@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - 'content/posts/**'
-      - 'tools/site.py'
+      - 'tools/**'
   workflow_dispatch:
 
 permissions:
