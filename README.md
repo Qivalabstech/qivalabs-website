@@ -42,7 +42,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for how the frontend forms connect to this AP
 | `/` | Home |
 | `/about.html` | Company story, founders, values |
 | `/services/` | All 31 services, filterable by category |
-| `/services/<slug>.html` | Individual service pages |
+| `/services/<slug>.html` | Individual service pages, each with regional starting prices |
+| `/pricing.html` | Starting prices for all 31 services in six regions |
 | `/portfolio/` | Portfolio grid, filterable by category |
 | `/portfolio/<slug>.html` | Project case-study pages |
 | `/contact.html` | Contact form + details |

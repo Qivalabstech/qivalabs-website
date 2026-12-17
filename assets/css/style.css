@@ -610,3 +610,38 @@ img, video, canvas, iframe { max-width: 100%; }
 .mobile-menu a.mobile-sub:not(.btn) { font-size: 1.05rem; font-weight: 600; padding: .35rem 0 .35rem 1.2rem; color: var(--text-soft); }
 @media (max-width: 1240px) { .nav-links a, .nav-drop__btn { padding-inline: .5rem; font-size: .86rem; } }
 .nav-links a, .nav-drop__btn, .nav-cta .btn { white-space: nowrap; }
+
+/* ---- Regional pricing, service layout and lead forms (2026-12 revamp) ---- */
+.price-val { white-space: nowrap; }
+.price-badge { display: inline-flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .55rem .9rem; border: 2px solid var(--lime); border-radius: 10px; background: rgba(198,255,61,.08); color: var(--text); font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; }
+.price-badge .pixel { font-size: .62rem; color: var(--lime); font-weight: 400; }
+.price-big { font-family: var(--font-heading); font-weight: 800; font-size: 1.6rem; color: var(--lime); line-height: 1.2; }
+.price-line { font-family: var(--font-heading); font-weight: 700; color: var(--lime); font-size: .95rem; }
+.price-card:hover .price-big { color: var(--text); }
+.service-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.service-aside { position: sticky; top: 6rem; }
+.prose-service ul, .prose-service ol { color: var(--text-soft); padding-left: 1.2rem; margin: .8rem 0 0; display: grid; gap: .45rem; }
+.prose-service a, .cost-layout a, .lead-split a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+.prose-service strong { color: var(--text); }
+.cost-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.price-table { width: 100%; border-collapse: collapse; font-size: .98rem; margin-top: 1rem; }
+.price-table th, .price-table td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+.price-table thead th { font-family: var(--font-pixel); font-size: .68rem; font-weight: 400; text-transform: uppercase; color: var(--muted); }
+.price-table tbody th { font-weight: 600; color: var(--text); }
+.price-table td { color: var(--text); font-family: var(--font-heading); font-weight: 700; white-space: nowrap; }
+.price-table td small { font-family: var(--font-body); color: var(--muted); font-weight: 400; }
+.price-table tr.is-mine th, .price-table tr.is-mine td { background: rgba(198,255,61,.1); color: var(--lime); }
+.price-table th.is-mine, .price-table td.is-mine { background: rgba(198,255,61,.1); color: var(--lime); }
+.price-table .price-cat th { font-family: var(--font-pixel); font-size: .7rem; font-weight: 400; text-transform: uppercase; color: var(--pink); padding-top: 1.4rem; }
+.price-table--wide tbody th a { color: var(--text); }
+.price-table--wide tbody th a:hover { color: var(--lime); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.price-table--wide { min-width: 760px; }
+.region-pick { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-pixel); font-size: .7rem; text-transform: uppercase; color: var(--text-soft); }
+.region-pick select { font: inherit; font-family: var(--font-body); font-size: .95rem; text-transform: none; color: var(--text); background: var(--panel); border: 2px solid var(--line-strong); border-radius: 10px; padding: .55rem .8rem; cursor: pointer; }
+.region-pick select:focus { outline: none; border-color: var(--lime); }
+.lead-split { align-items: start; }
+.lead-card { padding: clamp(1.25rem, 3vw, 2rem); }
+.lead-card .form-note { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+.lead-card .form-note a { color: var(--text-soft); }
+@media (max-width: 960px) { .service-layout, .cost-layout { grid-template-columns: 1fr; } .service-aside { position: static; } }

@@ -4,6 +4,7 @@
 
 ## Key pages
 - [Services](https://www.qivalabs.com/services)
+- [Pricing](https://www.qivalabs.com/pricing)
 - [Portfolio](https://www.qivalabs.com/portfolio)
 - [Blog](https://www.qivalabs.com/blog)
 - [About](https://www.qivalabs.com/about)
@@ -23,15 +24,38 @@
 - [Qiva ERP](https://www.qivalabs.com/qiva-erp)
 - [Qiva HR](https://www.qivalabs.com/qiva-hr)
 
-## Services
-- [Website design and development](https://www.qivalabs.com/services/website-design-development)
-- [Mobile app development](https://www.qivalabs.com/services/mobile-app-development)
-- [Custom software development](https://www.qivalabs.com/services/custom-software-development)
-- [CRM and ERP software](https://www.qivalabs.com/services/crm-erp-solutions)
-- [AI automation and chatbots](https://www.qivalabs.com/services/ai-integrated-automation)
-- [WhatsApp and business automation](https://www.qivalabs.com/services/business-automation)
-- [E-commerce development](https://www.qivalabs.com/services/ecommerce-solutions)
-- [SEO and performance](https://www.qivalabs.com/services/seo-performance-optimization)
+## Services and starting prices
+- [Website Design and Development](https://www.qivalabs.com/services/website-design-development): From $1,500, From ₹25,000 in India
+- [E-commerce Development](https://www.qivalabs.com/services/ecommerce-solutions): From $2,500, From ₹75,000 in India
+- [UI/UX Design](https://www.qivalabs.com/services/ui-ux-design): From $1,200, From ₹40,000 in India
+- [Branding and Identity](https://www.qivalabs.com/services/branding-identity): From $800, From ₹25,000 in India
+- [SEO and Site Speed](https://www.qivalabs.com/services/seo-performance-optimization): From $400 a month, From ₹15,000 a month in India
+- [Digital Marketing](https://www.qivalabs.com/services/digital-marketing): From $600 a month, From ₹25,000 a month in India
+- [Mobile App Development](https://www.qivalabs.com/services/mobile-app-development): From $6,000, From ₹1,50,000 in India
+- [Custom Software Development](https://www.qivalabs.com/services/custom-software-development): From $5,000, From ₹2,50,000 in India
+- [CRM and ERP Software](https://www.qivalabs.com/services/crm-erp-solutions): From $2,500, From ₹1,00,000 in India
+- [SaaS Product Development](https://www.qivalabs.com/services/saas-product-development): From $12,000, From ₹10,00,000 in India
+- [Enterprise Web Applications](https://www.qivalabs.com/services/enterprise-web-applications): From $15,000, From ₹10,00,000 in India
+- [Loan Origination Software](https://www.qivalabs.com/services/loan-origination-software): From $12,000, From ₹6,00,000 in India
+- [API Development and Integration](https://www.qivalabs.com/services/api-development-integration): From $1,200, From ₹50,000 in India
+- [Third-Party Integration](https://www.qivalabs.com/services/third-party-system-integration): From $800, From ₹30,000 in India
+- [Payment Gateway Integration](https://www.qivalabs.com/services/payment-gateway-integration): From $500, From ₹15,000 in India
+- [QA and Testing](https://www.qivalabs.com/services/quality-assurance-testing): From $800, From ₹30,000 in India
+- [AI Agents and Chatbots](https://www.qivalabs.com/services/ai-integrated-automation): From $2,000, From ₹50,000 in India
+- [Business Automation and WhatsApp Bots](https://www.qivalabs.com/services/business-automation): From $900, From ₹30,000 in India
+- [Business Process Automation](https://www.qivalabs.com/services/business-process-automation): From $3,000, From ₹1,25,000 in India
+- [Cloud Migration](https://www.qivalabs.com/services/cloud-solutions-migration): From $1,500, From ₹60,000 in India
+- [DevOps and Infrastructure](https://www.qivalabs.com/services/devops-infrastructure): From $1,500, From ₹60,000 in India
+- [Cyber Security](https://www.qivalabs.com/services/cybersecurity-solutions): From $1,200, From ₹45,000 in India
+- [Data Analytics and BI](https://www.qivalabs.com/services/data-analytics-bi): From $1,800, From ₹75,000 in India
+- [Database Design and Management](https://www.qivalabs.com/services/database-design-management): From $900, From ₹35,000 in India
+- [Hosting and Domains](https://www.qivalabs.com/services/hosting-domain-management): From $49 a month, From ₹1,500 a month in India
+- [Maintenance and AMC](https://www.qivalabs.com/services/maintenance-amc): From $99 a month, From ₹4,000 a month in India
+- [24/7 Technical Support](https://www.qivalabs.com/services/24-7-technical-support): From $299 a month, From ₹15,000 a month in India
+- [Dedicated Account Manager](https://www.qivalabs.com/services/dedicated-account-management): From $400 a month, From ₹20,000 a month in India
+- [IT Consulting](https://www.qivalabs.com/services/it-consulting): From $500, From ₹20,000 in India
+- [Documentation and Training](https://www.qivalabs.com/services/technical-documentation-training): From $600, From ₹20,000 in India
+- [Customer Support Setup](https://www.qivalabs.com/services/customer-support-services): From $800, From ₹30,000 in India
 
 ## Articles
 - [AI agent development cost in 2026: what small and mid-sized businesses really pay](https://www.qivalabs.com/blog/ai-agent-development-cost-small-business)
