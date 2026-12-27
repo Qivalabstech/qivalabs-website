@@ -25,7 +25,7 @@ except ImportError:  # Pillow missing: posts fall back to the site-wide image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261218a'
+CSS_V = '20261228a'
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -95,7 +95,7 @@ def header(active):
 
 FOOT_SERVICES = [('website-design-development', 'Website design and development'), ('mobile-app-development', 'Mobile app development'), ('custom-software-development', 'Custom software development'),
                  ('crm-erp-solutions', 'CRM and ERP software'), ('ai-integrated-automation', 'AI automation and chatbots'), ('business-automation', 'WhatsApp and business automation'),
-                 ('ecommerce-solutions', 'E-commerce development'), ('seo-performance-optimization', 'SEO and performance')]
+                 ('shopify-development', 'Shopify development'), ('ecommerce-solutions', 'E-commerce development'), ('seo-performance-optimization', 'SEO and performance')]
 
 def footer(cta=True):
     sv = '\n          '.join('<li><a href="/services/%s">%s</a></li>' % (s, t) for s, t in FOOT_SERVICES)
@@ -133,19 +133,38 @@ def footer(cta=True):
     </div>
   </footer>'''
 
-ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "/#org", "name": "QivaLabs LLP", "alternateName": "QivaLabs", "url": SITE + "/",
+PUBLISHER = {"@type": "Organization", "@id": SITE + "/#org", "name": "QivaLabs LLP", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-1024.png"}}
+
+# Add each founder's LinkedIn URL to "sameAs" when you have it.
+RAJAMUDDIN = {"@type": "Person", "@id": SITE + "/about#rajamuddin", "name": "Rajamuddin", "jobTitle": "Founder and CTO", "url": SITE + "/about#rajamuddin", "image": SITE + "/assets/img/team-rajamuddin.jpg",
+              "worksFor": {"@id": SITE + "/#org"}, "knowsAbout": ["Software architecture", "AI agents", "Mobile app development"]}
+ARMAN = {"@type": "Person", "@id": SITE + "/about#arman-hussain", "name": "Arman Hussain", "jobTitle": "Founder and CEO", "url": SITE + "/about#arman-hussain", "image": SITE + "/assets/img/team-arman.jpg",
+         "worksFor": {"@id": SITE + "/#org"}}
+
+# One sentence that says what the company is. Keep it word for word the same in
+# llms.txt, the About page and directory listings (Clutch, GoodFirms, LinkedIn).
+ENTITY = 'QivaLabs LLP is a software, mobile app, website and AI development company in Udaipur, India, that builds custom software, apps, websites, online stores and AI agents for startups and businesses in the USA, UK, Australia, Europe, the UAE and India.'
+
+ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "/#org", "name": "QivaLabs LLP", "alternateName": "QivaLabs", "url": SITE + "/", "description": ENTITY,
+       "founder": [RAJAMUDDIN, ARMAN],
        "logo": SITE + "/assets/img/logo-1024.png", "image": SITE + "/assets/img/og-image.png", "telephone": PHONE, "email": EMAIL,
        "address": {"@type": "PostalAddress", "addressLocality": "Udaipur", "addressRegion": "Rajasthan", "postalCode": "313001", "addressCountry": "IN"},
        "areaServed": [{"@type": "Country", "name": n} for n in ["United States", "United Kingdom", "Australia", "United Arab Emirates", "Germany", "Netherlands", "Ireland", "France", "India"]], "priceRange": "$$",
        "sameAs": ["https://www.linkedin.com/company/qivalabs", "https://www.instagram.com/qivalabs.ai/", "https://twitter.com/qivalabs"],
        "knowsAbout": ["Website design", "Mobile app development", "Custom software development", "ERP software", "CRM software", "AI automation", "WhatsApp Business API", "Cloud migration", "SEO"]}
 
+# <html lang> and og:locale per market. Everything else is general English.
+LOCALES = {'/software-development-company-usa': ('en-US', 'en_US'), '/software-development-company-uk': ('en-GB', 'en_GB'), '/software-development-company-australia': ('en-AU', 'en_AU'),
+           '/qivapos': ('en-IN', 'en_IN'), '/qivapos/online': ('en-IN', 'en_IN'), '/qivapos/devices': ('en-IN', 'en_IN'), '/qiva-erp': ('en-IN', 'en_IN'), '/qiva-hr': ('en-IN', 'en_IN')}
+
+def locale(url): return LOCALES.get(url, ('en', 'en_US'))
+
 def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', og_type='website', extra_head=''):
     canon = SITE + ('/' if url == '/' else url)
     ogi = og_image or SITE + '/assets/img/og-image.png'
     lds = '\n  '.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld)
     return f'''<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="{locale(url)[0]}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -168,7 +187,7 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{canon}">
   <meta property="og:site_name" content="QivaLabs">
-  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale" content="{locale(url)[1]}">
   <meta property="og:image" content="{ogi}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
@@ -239,6 +258,10 @@ SXO_META = {
  "/blog/ai-agent-development-cost-small-business": [
   "AI Agent Development Cost in 2026 for Small Business | QivaLabs",
   "What an AI agent or chatbot costs to build in 2026, from off-the-shelf tools to custom workflow agents, plus monthly running costs and a low-risk pilot."
+ ],
+ "/blog/ai-chatbot-development-small-businesses-india": [
+  "AI Chatbot Cost for Small Business in India (2026) | QivaLabs",
+  "What an AI chatbot costs a small business in India to build and run, which type fits, how to check a vendor and when WhatsApp beats a website widget."
  ],
  "/blog/app-development-cost-2026": [
   "App Development Cost in 2026: US, UK and Dubai Prices | QivaLabs",
@@ -658,6 +681,24 @@ def load_posts():
     for i, p in enumerate(posts): p['cover'] = COVERS[i % len(COVERS)]
     return posts
 
+FAQ_HEAD = '## Frequently asked questions'
+
+def post_faq(p):
+    """Question/answer pairs from the post's own FAQ section, so the schema always matches the page."""
+    if FAQ_HEAD not in p['body']: return []
+    sec = re.split(r'\n## ', p['body'].split(FAQ_HEAD, 1)[1])[0]
+    out = []
+    for block in re.split(r'\n### ', sec)[1:]:
+        q, a = block.split('\n', 1)
+        out.append((q.strip(), ' '.join(service_pages.plain(a).split())))
+    return out
+
+def related_posts(p, posts, n=3):
+    """Same service first, then same category, then shared keywords; newest wins a tie."""
+    kw = lambda x: set(re.findall(r'[a-z]{3,}', x.get('keywords', '').lower()))
+    score = lambda q: 4 * (q.get('service') == p.get('service')) + 3 * (q['category'] == p['category']) + min(3, len(kw(p) & kw(q)))
+    return sorted((q for q in posts if q['slug'] != p['slug']), key=score, reverse=True)[:n]
+
 def post_card(p):
     mins = max(3, round(p['words'] / 220))
     return f'''          <a class="card post-card" href="/blog/{p['slug']}" data-reveal>
@@ -693,8 +734,7 @@ def render_post(p, posts):
     body = fix_links(body)
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (t['id'], t['name']) for t in md.toc_tokens)
     mins = max(3, round(p['words'] / 220))
-    others = ''.join(post_card(q) for q in posts if q['slug'] != p['slug'])[:0]
-    rel = [q for q in posts if q['slug'] != p['slug']][:3]
+    rel = related_posts(p, posts)
     relh = ''.join(post_card(q) for q in rel)
     svc = p.get('service', '/services')
     svcname = p.get('service_name', 'our services')
@@ -704,7 +744,7 @@ def render_post(p, posts):
         <span class="eyebrow" data-reveal>{esc(p['category'])} · {mins} min read</span>
         <h1 style="font-size:clamp(2rem,4.6vw,3.6rem);max-width:22ch;" data-reveal>{esc(p['title'])}</h1>
         <p class="lede" data-reveal>{esc(p['excerpt'])}</p>
-        <div class="author-box mt-4" data-reveal><img src="/assets/img/team-rajamuddin.jpg" alt="Rajamuddin" width="56" height="56"><div><strong>Rajamuddin</strong><p style="font-size:.9rem;">CTO and Designated Partner, QivaLabs · Updated {datetime.date.fromisoformat(p.get('updated', p['date'])).strftime('%d %b %Y')}</p></div></div>
+        <div class="author-box mt-4" data-reveal><img src="/assets/img/team-rajamuddin.jpg" alt="Rajamuddin" width="56" height="56"><div><strong><a href="/about#rajamuddin" rel="author">Rajamuddin</a></strong><p style="font-size:.9rem;">Founder and CTO, QivaLabs · Updated {datetime.date.fromisoformat(p.get('updated', p['date'])).strftime('%d %b %Y')}</p></div></div>
       </div>
     </section>
     <section class="section" style="padding-top:2rem;">
@@ -864,7 +904,7 @@ MARKETS = [
        law_h='Contracts, data and compliance for US clients',
        law='''<p>We sign your NDA before we see anything sensitive, and the contract assigns all intellectual property to your company. The US has no single federal privacy law, so we build to the rules that apply to you: California's CCPA and CPRA if you collect data from California residents, HIPAA safeguards if you handle health information, and PCI DSS rules by keeping card data with Stripe or your payment provider rather than on your servers.</p>
 <p>We host in a US region on AWS, Google Cloud, Azure or Vercel, in your account. Accessibility matters too: we design to WCAG 2.2 AA so your site works for every visitor and stands up better to ADA complaints.</p>''',
-       faq=[('Why hire a team in India instead of a US agency?', 'Cost is the obvious reason. 2026 rate surveys put senior US developers at about $75 to $150 or more an hour, against roughly $18 to $45 in India. The real test is delivery: ask any offshore team for live work, references and how they handle time zones. We show you all three before you pay anything.'),
+       faq=[('Why hire a team in India instead of a US agency?', 'Cost is the obvious reason. [Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/), based on 5,302 freelance developers, puts average rates at $82 to $130 an hour in the US and Canada, against $25 to $60 for senior freelancers in India. The real test is delivery: ask any offshore team for live work, references and how they handle time zones. We show you all three before you pay anything.'),
                 ('Can you work with our in-house developers?', 'Yes. We can join your GitHub, Jira or Linear, follow your code review process and work as an extra squad, or take one product end to end.'),
                 ('How do payments work?', 'Usually a deposit to start, then milestone payments as each part is delivered and approved. We invoice in US dollars.'),
                 ('Do you sign NDAs and assign IP?', 'Yes. We sign your NDA before the first detailed call, and the contract assigns all code, designs and content to you.')]),
@@ -886,7 +926,7 @@ MARKETS = [
 <p>The contract assigns all intellectual property to you, we sign your NDA before the first detailed call, and we invoice in pounds.</p>''',
        faq=[('Can you work as a white-label partner for our agency?', 'Yes, it is one of the most common ways UK agencies work with us. You stay the client contact, and we design and build under your brand.'),
                 ('How do you handle UK GDPR?', 'We sign a data processing agreement, keep production data in a UK or EU region, limit who can access it, and use the ICO transfer agreement for any access from India.'),
-                ('How much cheaper is this than a UK agency?', 'Rate surveys for 2026 put UK and Western European developers at roughly $60 to $120 an hour, and Indian teams at about $18 to $45. Your saving depends on the project, so we give you a fixed quote you can compare like for like.'),
+                ('How much cheaper is this than a UK agency?', '[Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/) puts senior freelance developers at $78 to $125 an hour in the UK and $25 to $60 in India. Your saving depends on the project, so we give you a fixed quote you can compare like for like.'),
                 ('Will we have the same people throughout?', 'Yes. The team on your discovery call stays on the project.')]),
   dict(url='/software-development-company-australia', code='AU', country='Australia', short='Australia', flag='AU',
        title='App and Software Development Company for Australian Businesses | QivaLabs',
@@ -927,7 +967,7 @@ MARKETS = [
        faq=[('Which European countries do you work with?', 'Any of them. Most enquiries come from Germany, the Netherlands, Ireland and France, and we work in English.'),
                 ('How do you handle GDPR when the team is in India?', 'We sign a data processing agreement and the EU Standard Contractual Clauses, keep production data in an EU region, and limit access to named people.'),
                 ('Can you build multilingual sites and stores?', 'Yes. We set up language and currency handling from the start, with translations you or your agency supply.'),
-                ('How is this different from a nearshore team in Eastern Europe?', 'Eastern European rates in 2026 run roughly $45 to $90 an hour for senior developers, India about $18 to $45. You lose an hour or two of overlap. We suggest comparing fixed quotes for the same scope.')]),
+                ('How is this different from a nearshore team in Eastern Europe?', '[Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/) puts average freelance rates at $40 to $85 an hour in Eastern Europe and $22 to $55 in South Asia. You lose an hour or two of overlap. We suggest comparing fixed quotes for the same scope.')]),
   dict(url='/app-development-company-dubai', code='AE', country='United Arab Emirates', short='Dubai and UAE', flag='AE',
        title='Mobile App and Website Development Company for Dubai and the UAE | QivaLabs',
        desc='Mobile app, website, ecommerce and AI development for businesses in Dubai, Abu Dhabi and across the UAE. Arabic and English, near-full working-day overlap, fixed quote in 48 hours.',
@@ -961,11 +1001,17 @@ def market_cost_faq(m):
             'Business websites start at %s, online stores at %s, mobile apps at %s and AI chatbots or agents at %s. Every project gets a written scope and a fixed quote within 48 hours. The pricing page lists all 31 services.'
             % (pricing.fmt(w, c), pricing.fmt(e, c), pricing.fmt(a, c), pricing.fmt(ai, c)))
 
+def hero_facts(m):
+    c = m['code']
+    px = lambda s: pricing.fmt(pricing.table()[s][c][0], c)
+    return ('Websites from %s, online stores from %s, apps from %s. Live client sites: <a href="https://weecaresolution.com" rel="noopener">Wee Care Solutions</a> and <a href="https://stashfinltd.com" rel="noopener">Stashfin</a>.'
+            % (px('website-design-development'), px('ecommerce-solutions'), px('mobile-app-development')))
+
 def market_page(m):
     why = ''.join(f'<div class="card" data-reveal><span class="card__icon"><i class="ph-bold {ic}" aria-hidden="true"></i></span><h3 class="mt-3">{esc(t)}</h3><p class="mt-2">{esc(b)}</p></div>' for ic, t, b in m['why'])
     svcs = ''.join(f'<a class="card product" href="/services/{s}" data-reveal><h3>{esc(service_pages.BY_SLUG[s]["name"])}</h3><p class="price-line mt-2">{esc(pricing.label(s, m["code"]))}</p><span class="tag tag--lime mt-2">See the service</span></a>' for s in m['services'])
     work = '\n'.join(work_card(p, i + 1) for i, p in enumerate([x for s in INTL_WORK for x in PROJECTS if x['slug'] == s]))
-    faq = ''.join(f'<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">{esc(q)}</summary><p class="mt-2">{esc(a)}</p></details>' for q, a in [market_cost_faq(m)] + m['faq'])
+    faq = ''.join(f'<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">{esc(q)}</summary><p class="mt-2">{service_pages.rich(a)}</p></details>' for q, a in [market_cost_faq(m)] + m['faq'])
     others = ' · '.join(f'<a href="{x["url"]}">{x["short"]}</a>' for x in MARKETS if x['url'] != m['url'])
     return f'''    <section class="hero">
       <div class="container hero__content">
@@ -973,7 +1019,8 @@ def market_page(m):
         <span class="eyebrow" data-reveal>Region select: {esc(m['short'])}</span>
         <h1 data-text-reveal>{esc(m['h1'])}</h1>
         <p class="lede" data-reveal>{esc(m['lede'])}</p>
-        <div class="cluster mt-4" data-reveal><a href="/contact" class="btn btn--primary" data-magnetic>Get a fixed quote <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><a href="/portfolio" class="btn btn--ghost">See the work</a></div>
+        <div class="cluster mt-4" data-reveal><a href="#get-quote" class="btn btn--primary" data-magnetic>Get a fixed quote <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><a href="#work" class="btn btn--ghost">See the work</a></div>
+        <p class="mt-3" style="font-size:.95rem;" data-reveal>{hero_facts(m)}</p>
         <div class="float-badges" data-reveal><span class="tag tag--lime">48h quote</span><span class="tag">You own the code</span><span class="tag tag--pink">Senior team</span></div>
       </div>
     </section>
@@ -996,7 +1043,7 @@ def market_page(m):
         <div class="grid grid--3" data-reveal-group>{svcs}</div>
       </div>
     </section>
-    <section class="section section--alt">
+    <section class="section section--alt" id="work">
       <div class="container">
         <div class="section-head" data-reveal><span class="eyebrow">Overseas clients</span><h2 class="mt-3">Live work for clients outside India.</h2><p>Hover a preview to pause it. Click to read the case study.</p></div>
         <div class="work-grid">
@@ -1018,20 +1065,13 @@ def market_page(m):
         <p class="mt-4" style="font-size:.95rem;">Other regions: {others}</p>
       </div>
     </section>
-    <section class="section section--amber">
-      <div class="container text-center">
-        <p class="pixel" style="font-size:.8rem;">INSERT COIN TO CONTINUE</p>
-        <h2 class="mt-2">Tell us what you want to build.</h2>
-        <p class="lede mt-2">Send a short brief. You get a written scope, a timeline and a fixed price within 48 hours.</p>
-        <div class="cluster mt-4" style="justify-content:center;"><a href="/contact" class="btn btn--primary">Start a project</a><a href="mailto:{EMAIL}" class="btn btn--ghost">Email {EMAIL}</a></div>
-      </div>
-    </section>'''
+{service_pages.lead_form_section('get-quote', 'Tell us what you want to build.', 'Send a short brief. You get a written scope, a timeline and a fixed price within 48 hours.')}'''
 
 def market_ld(m):
     area = {"@type": "Country", "name": m['country']} if m['code'] != 'EU' else [{"@type": "Country", "name": n} for n in ["Germany", "Netherlands", "Ireland", "France", "Spain", "Italy", "Belgium", "Sweden"]]
     return [breadcrumbs([('Home', '/'), (m['short'], m['url'])]),
-            {"@context": "https://schema.org", "@type": "Service", "name": m['h1'].rstrip('.'), "serviceType": "Software, mobile app, website and AI development", "provider": {"@id": SITE + "/#org"}, "areaServed": area, "url": SITE + m['url'], "description": m['desc']},
-            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [market_cost_faq(m)] + m['faq']]}]
+            {"@context": "https://schema.org", "@type": "Service", "name": m['h1'].rstrip('.'), "serviceType": "Software, mobile app, website and AI development", "provider": {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": "QivaLabs LLP", "url": SITE + "/"}, "areaServed": area, "url": SITE + m['url'], "description": m['desc']},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": service_pages.plain(a)}} for q, a in [market_cost_faq(m)] + m['faq']]}]
 
 def regions_section():
     cards = ''.join(f'<a class="card product" href="{m["url"]}" data-reveal><span class="pixel" style="font-size:.7rem;color:var(--lime);">REGION {i + 1:02d}</span><h3 class="mt-2">{esc(m["short"])}</h3><p>{esc(m["tz"].split(". ")[0])}.</p></a>' for i, m in enumerate(MARKETS))
@@ -1095,6 +1135,8 @@ def build():
         if rel.startswith('services/') or rel in ('about.html', 'contact.html'):
             main = globalize(main)
             lds = [globalize(x).replace('"areaServed":"IN"', '"areaServed":' + json.dumps(AREA_SERVED)) for x in lds]
+        if rel == 'about.html':
+            lds = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "About QivaLabs LLP", "url": SITE + "/about", "mainEntity": {"@id": SITE + "/#org"}}, ORG, breadcrumbs([('Home', '/'), ('About', '/about')])]
         if rel == 'contact.html':
             main = re.sub(r'\s*<section class="section section--alt">\s*<div class="container" style="max-width:62rem;">\s*<div class="section-head" data-reveal><span class="eyebrow">Time zones</span>.*?</section>', '', main, flags=re.S) + CONTACT_TZ
         # animated preview on case-study pages
@@ -1123,7 +1165,7 @@ def build():
         written.append(url)
     # services, services index and pricing (from tools/services.py + tools/pricing.py)
     sdir = ROOT / 'services'; sdir.mkdir(exist_ok=True)
-    for svc in service_pages.SERVICES:
+    for svc in service_pages.SERVICES + service_pages.SPECIALIST:
         url, title, desc, main, lds = service_pages.service_page(svc)
         (ROOT / (url.strip('/') + '.html')).write_text(page(url, title, desc, main, lds))
         written.append(url)
@@ -1159,8 +1201,9 @@ def build():
             img = f"{SITE}/assets/img/blog/{p['slug']}-og.png?v={ver}"
         ld = [breadcrumbs([('Home', '/'), ('Blog', '/blog'), (p['title'], url)]),
               {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['description'], "datePublished": p['date'], "dateModified": p.get('updated', p['date']),
-               "author": {"@type": "Person", "name": "Rajamuddin", "jobTitle": "Founder and CTO", "url": SITE + "/about"}, "publisher": {"@id": SITE + "/#org"},
+               "author": RAJAMUDDIN, "publisher": PUBLISHER,
                "mainEntityOfPage": SITE + url, "image": img, "keywords": p.get('keywords', ''), "articleSection": p['category'], "inLanguage": "en"}]
+        if post_faq(p): ld.append(service_pages.faq_ld(post_faq(p)))
         (bdir / (p['slug'] + '.html')).write_text(page(url, p['seo_title'], p['description'], render_post(p, posts), ld, og_image=img, og_type='article'))
         written.append(url)
     # 404
@@ -1187,11 +1230,18 @@ def build():
     sm.append('</urlset>'); (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /demo/\n\nSitemap: {SITE}/sitemap.xml\n')
     # llms.txt
-    lines = ['# QivaLabs', '', '> QivaLabs LLP is a software, mobile app, website and AI development company based in Udaipur, India. It builds custom software, mobile apps, websites, SaaS products, AI agents and automation for startups and businesses in the USA, UK, Australia, Europe and the UAE, as well as India. Contact: ' + EMAIL + ', ' + PHONE + '.', '', '## Key pages']
+    lines = ['# QivaLabs', '', '> ' + ENTITY + ' Contact: ' + EMAIL + ', ' + PHONE + '.', '',
+             '## Facts',
+             '- Legal name: QivaLabs LLP. Also written: QivaLabs.',
+             '- Founders: Rajamuddin (Founder and CTO) and Arman Hussain (Founder and CEO).',
+             '- Partner status: Shopify Partner, Razorpay Reseller Partner, enrolled in Meta\'s Partner Program as an agency, DPIIT-recognised startup (Government of India).',
+             '- Quotes: written scope and fixed quote within 48 hours of a brief. NDA before the first detailed call. Code and IP assigned to the client.',
+             '- Live client sites: https://weecaresolution.com (kitchen appliances, Texas), https://stashfinltd.com (kitchen appliances, USA), https://storaazi.com (beauty catalogue).',
+             '', '## Key pages']
     for u in ['/services', '/pricing', '/portfolio', '/blog', '/about', '/contact']: lines.append(f'- [{u.strip("/").title()}]({SITE}{u})')
     lines += ['', '## Regions'] + [f'- [{m["h1"].rstrip(".")}]({SITE}{m["url"]})' for m in MARKETS]
     lines += ['', '## Products'] + [f'- [{n}]({SITE}{u})' for u, n in [('/qivapos', 'QivaPOS restaurant POS'), ('/qivapos/online', 'QivaPOS Online software'), ('/qivapos/devices', 'QivaPOS devices and printer'), ('/qiva-erp', 'Qiva ERP'), ('/qiva-hr', 'Qiva HR')]]
-    lines += ['', '## Services and starting prices'] + [f"- [{x['name']}]({SITE}/services/{x['slug']}): {pricing.label(x['slug'], 'US')}, {pricing.label(x['slug'], 'IN')} in India" for x in service_pages.SERVICES] + ['', '## Articles'] + [f'- [{p["title"]}]({SITE}/blog/{p["slug"]})' for p in posts]
+    lines += ['', '## Services and starting prices'] + [f"- [{x['name']}]({SITE}/services/{x['slug']}): {pricing.label(x.get('price_as', x['slug']), 'US')}, {pricing.label(x.get('price_as', x['slug']), 'IN')} in India" for x in service_pages.SERVICES + service_pages.SPECIALIST] + ['', '## Articles'] + [f'- [{p["title"]}]({SITE}/blog/{p["slug"]}): {p["description"]}' for p in posts]
     (ROOT / 'llms.txt').write_text('\n'.join(lines) + '\n')
     print('pages', len(written), 'posts', len(posts))
 

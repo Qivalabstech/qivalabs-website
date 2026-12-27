@@ -7,14 +7,17 @@ for search engines, the US price is shown and the full regional table is in
 the HTML.
 """
 import html
+import re
 import markdown as md
 
 import pricing
-from services import SERVICES, BY_SLUG, CATEGORIES, SHARED_FAQ
+from services import SERVICES, SPECIALIST, BY_SLUG, CATEGORIES, SHARED_FAQ
 
 SITE = 'https://www.qivalabs.com'
 REGION_CODES = [r[0] for r in pricing.REGIONS]
 TABLE = pricing.table()
+for _s in SPECIALIST:  # specialist pages share the price of the service they belong to
+    TABLE[_s['slug']] = TABLE[_s['price_as']]
 
 
 def esc(s):
@@ -58,7 +61,7 @@ def all_regions_sentence(slug):
 
 
 def cost_answer(s):
-    n = noun(s)
+    n = s.get('noun') or noun(s)
     d = s['drivers']
     return ('Pricing for %s starts at %s. That covers %s. The price goes up with %s We send a fixed quote within 48 hours of your brief.'
             % (n, all_regions_sentence(s['slug']), s['starts'], d[0].lower() + d[1:]))
@@ -106,12 +109,25 @@ def related_cards(s):
     return out
 
 
+MD_LINK = re.compile(r'\[([^\]]+)\]\(([^)\s]+)\)')
+
+
+def plain(a):
+    """FAQ answer without Markdown links, for structured data."""
+    return MD_LINK.sub(r'\1', a)
+
+
+def rich(a):
+    """FAQ answer as HTML; [text](url) becomes a link."""
+    return MD_LINK.sub(r'<a href="\2">\1</a>', esc(a))
+
+
 def faq_html(items):
-    return ''.join('<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">%s</summary><p class="mt-2">%s</p></details>' % (esc(q), esc(a)) for q, a in items)
+    return ''.join('<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">%s</summary><p class="mt-2">%s</p></details>' % (esc(q), rich(a)) for q, a in items)
 
 
 def faq_ld(items):
-    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in items]}
 
 
 def breadcrumbs(items):
@@ -119,7 +135,7 @@ def breadcrumbs(items):
 
 
 def service_faq(s):
-    return [('How much does %s cost?' % noun(s), cost_answer(s))] + SHARED_FAQ
+    return [('How much does %s cost?' % (s.get('noun') or noun(s)), cost_answer(s))] + s.get('faq', []) + SHARED_FAQ
 
 
 def service_page(s):
@@ -168,8 +184,8 @@ def service_page(s):
       <div class="container cost-layout">
         <div data-reveal>
           <span class="eyebrow">Pricing</span>
-          <h2 class="mt-3">How much does {esc(noun(s))} cost?</h2>
-          <p class="mt-3">Pricing for {esc(noun(s))} starts at {price_span(slug, prefix='')}, for {esc(s['starts'])}.</p>
+          <h2 class="mt-3">How much does {esc(s.get('noun') or noun(s))} cost?</h2>
+          <p class="mt-3">Pricing for {esc(s.get('noun') or noun(s))} starts at {price_span(slug, prefix='')}, for {esc(s['starts'])}.</p>
           <p class="mt-2"><strong>What pushes the price up:</strong> {esc(s['drivers'])}</p>
           <p class="mt-2">Prices are set for each market, not converted at the exchange rate. Every project gets a written scope and a fixed quote within 48 hours, so you know the total before we start. See <a href="/pricing">all our prices</a>.</p>
         </div>
@@ -195,9 +211,9 @@ def service_page(s):
       </div>
     </section>
 
-{lead_form_section('get-quote', 'Get a fixed quote for ' + noun(s), 'Tell us what you need. You get a written scope, a timeline and a fixed price within 48 hours.', preselect=slug)}'''
+{lead_form_section('get-quote', 'Get a fixed quote for ' + (s.get('noun') or noun(s)), 'Tell us what you need. You get a written scope, a timeline and a fixed price within 48 hours.', preselect=s.get('price_as', slug))}'''
     service_ld = {"@context": "https://schema.org", "@type": "Service", "name": s['h1'], "serviceType": s['name'], "description": s['desc'],
-                  "url": SITE + url, "provider": {"@id": SITE + "/#org"}, "category": s['cat'],
+                  "url": SITE + url, "provider": {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": "QivaLabs LLP", "url": SITE + "/"}, "category": s['cat'],
                   "areaServed": [r[1] for r in pricing.REGIONS], "keywords": ', '.join(s['keywords']),
                   "offers": offers_ld(slug)}
     ld = [service_ld, breadcrumbs([('Home', '/'), ('Services', '/services'), (s['name'], url)]), faq_ld(faqs)]

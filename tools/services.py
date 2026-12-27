@@ -34,6 +34,7 @@ We build on Next.js and React with a headless CMS, or on WordPress or Webflow wh
 We also build campaign landing pages, sites for businesses with several locations, and portfolio sites. After launch, our [maintenance plans](/services/maintenance-amc) keep the site secure and up to date.
 ''',
  includes=['Custom mobile-first design', 'Build on Next.js, React, WordPress or Webflow', 'CMS for editing your own content', 'Landing and lead capture pages', 'Contact forms and lead routing', 'Technical SEO setup (meta tags, schema, sitemap)', 'Page speed work (Core Web Vitals)', 'Hosting and deployment (Vercel, Netlify, cPanel)'],
+ faq=[('Can I edit the website myself?', 'Yes. We build with a headless CMS, WordPress or Webflow, so you can change text, images and pages without a developer.'), ('Which platform do you build websites on?', 'We use Next.js and React with a headless CMS for speed and flexibility, or WordPress or Webflow when that suits your team better. We recommend one after we know who will update the site and how often.')],
  related=['ecommerce-solutions', 'ui-ux-design', 'seo-performance-optimization', 'hosting-domain-management'],
 ),
 dict(
@@ -50,7 +51,7 @@ dict(
  body='''
 Store templates work until your catalogue grows, your tax and shipping rules get specific, or you need a checkout that works differently. We build Shopify stores as a registered Shopify Partner, WooCommerce stores with custom extensions, and fully custom platforms when you need your own logic.
 
-We've built stores for fashion brands, electronics retailers, food businesses, B2B suppliers and craft makers in the US and India.
+We've built stores for fashion brands, electronics retailers, food businesses, B2B suppliers and craft makers in the US and India. For a Shopify store, see [Shopify development](/services/shopify-development).
 
 We set the store up for the market you sell in. For US, UK and European stores, that's Stripe, PayPal and Apple Pay with sales tax or VAT. For Indian stores, it's UPI, net banking, GST billing, Hindi and English catalogues and cash on delivery.
 
@@ -59,6 +60,7 @@ Most shoppers arrive on a phone, so we design for mobile first. Product pages ge
 Behind the storefront we build inventory and order management, shipping integrations (Shiprocket, Delhivery or custom), customer accounts, wishlists, discount rules and analytics. When you're ready to grow, we add email capture, abandoned-cart recovery, reviews, loyalty schemes and a sales dashboard.
 ''',
  includes=['Mobile-first storefront design', 'Shopify, WooCommerce or headless build', 'Product catalogue and categories', 'Payments (Stripe, Razorpay, PayU, UPI)', 'GST, VAT and sales tax setup', 'Shipping integration (Shiprocket, Delhivery, custom)', 'Order and inventory management', 'Abandoned-cart recovery and email automation'],
+ faq=[('Should I choose Shopify, WooCommerce or a custom store?', 'Shopify suits most brands because hosting, security and checkout are handled for you. WooCommerce suits stores already on WordPress. A custom build makes sense when your pricing, checkout or stock rules do not fit either. See our [Shopify development](/services/shopify-development) page.'), ('Can one store sell in several currencies?', 'Yes. We set up multi-currency checkout with the payment methods, VAT, GST or sales tax each market needs.')],
  related=['website-design-development', 'payment-gateway-integration', 'digital-marketing', 'custom-software-development'],
 ),
 dict(
@@ -191,6 +193,7 @@ We also build the back end: REST or GraphQL APIs, sign-in, push notifications an
 Read our guides to [app development cost in 2026](/blog/app-development-cost-2026) and [building an app in Dubai](/blog/mobile-app-development-dubai-guide).
 ''',
  includes=['iOS and Android development', 'React Native or Flutter cross-platform apps', 'UX wireframes and Figma prototypes', 'Back-end APIs for mobile', 'Push notifications', 'App Store and Google Play submission', 'Crash reports and analytics (Firebase, Sentry)', 'Post-launch maintenance and updates'],
+ faq=[('Should I build a native or a cross-platform app?', 'Cross-platform is the right choice for most business apps. React Native or Flutter runs one codebase on iPhone and Android. We use native Swift or Kotlin when an app needs features or performance only native code gives.'), ('Do you submit the app to the App Store and Google Play?', 'Yes. We handle submission to both stores, including their review rules, and set up crash reports and analytics after launch.')],
  related=['custom-software-development', 'ui-ux-design', 'api-development-integration', 'quality-assurance-testing'],
 ),
 dict(
@@ -216,6 +219,7 @@ Then we build in phases. The workflows that matter most come first, so your team
 We use React and Next.js on the front end, Node.js or Python on the back end, PostgreSQL or MySQL for data, and AWS or Google Cloud for hosting. We pick them because they're easy to maintain over the long term. Every project ends with full documentation and a handover session with your team, and all code and IP are assigned to you.
 ''',
  includes=['Requirements discovery and process mapping', 'System architecture and technical design', 'Phased development (front end and back end)', 'Database design', 'APIs and third-party integrations', 'User acceptance testing (UAT)', 'Deployment and go-live support', 'Documentation and handover'],
+ faq=[('When is custom software better than an off-the-shelf tool?', 'Custom software makes sense when your process is what sets you apart, or when every ready tool forces your team into workarounds. If a ready product covers most of what you need, it is usually cheaper and faster, and we will say so.'), ('What technology do you build with?', 'React and Next.js on the front end, Node.js or Python on the back end, PostgreSQL or MySQL for data, and AWS or Google Cloud for hosting.')],
  related=['enterprise-web-applications', 'api-development-integration', 'saas-product-development', 'crm-erp-solutions'],
 ),
 dict(
@@ -469,6 +473,7 @@ If your data is sensitive, we can keep it under your control with self-hosted mo
 Every project starts with a short paid pilot on one process with a clear number attached. Read [what AI agents really cost in 2026](/blog/ai-agent-development-cost-small-business) and [AI chatbots for small businesses](/blog/ai-chatbot-development-small-businesses-india).
 ''',
  includes=['AI opportunity assessment and ROI mapping', 'LLM integration (Claude, GPT, open-source models)', 'Website and WhatsApp AI chatbots', 'AI agents with tool use and human hand-off', 'Document processing with OCR and AI extraction', 'AI classification and routing', 'Knowledge base (RAG) on your own documents', 'AI cost monitoring and output checks'],
+ faq=[('What is the difference between a chatbot and an AI agent?', 'A chatbot answers questions. An AI agent takes actions: it can read an email, check your CRM, draft a quote or update a ticket, and it hands off to a person when it is unsure.'), ('Which AI models do you use?', 'We build on Claude (Anthropic), GPT (OpenAI) and open-source models. If your data is sensitive, we can use self-hosted models or Azure OpenAI with data residency.')],
  related=['business-automation', 'business-process-automation', 'custom-software-development', 'crm-erp-solutions'],
 ),
 dict(
@@ -846,7 +851,57 @@ Finally, we connect the helpdesk to your CRM and product data, so agents see eac
 ),
 ]
 
-BY_SLUG = {s['slug']: s for s in SERVICES}
+# Specialist pages: a closer look at one part of a service above. They are not
+# counted in the 31 services and take their price from `price_as`.
+SPECIALIST = [
+dict(
+ slug='shopify-development', price_as='ecommerce-solutions', cat='Digital & Marketing', icon='ph-storefront',
+ name='Shopify Development', noun='a Shopify store',
+ title='Shopify Development Company for US & UK Stores | QivaLabs',
+ desc='Shopify store design and development for US and UK brands, from $2,500. Send a short brief and get a fixed quote within 48 hours.',
+ h1='Shopify development for US and UK stores',
+ tagline='We design, build and launch Shopify stores as a registered Shopify Partner. You get a fixed price before work starts, and the store is yours.',
+ card='Shopify stores designed, built and launched by a registered Shopify Partner.',
+ keywords=['shopify development company', 'shopify store development', 'shopify developer', 'shopify store cost', 'hire shopify developer'],
+ starts='a Shopify store on a premium theme, set up with your products, payments, shipping and taxes',
+ drivers='A custom theme or headless build, the size of the catalogue, product options, integrations with your ERP or courier, multiple currencies and marketplace syncs.',
+ body='''
+Shopify development means setting up, designing and extending an online store on Shopify, from the theme and product pages to payments, shipping, tax and the apps behind it. We do that work for brands in the US, UK, Europe, Australia, the UAE and India.
+
+## What does the starting price include?
+
+You get a store on a premium theme, set up with your products, payments, shipping and taxes. That is enough for many brands to launch. A custom theme, a large catalogue or a link to your ERP adds to the price, and your quote lists each one.
+
+Our price does not include fees you pay to others, such as your Shopify plan, paid apps and payment processing.
+
+## Which Shopify build do you need?
+
+| Build | Choose it when | What to know |
+|---|---|---|
+| Premium theme | You want to launch soon and your products are simple to show | Lowest cost, and easy for your team to edit |
+| Custom theme | Your brand or product pages need a layout no theme gives you | More design and testing time |
+| Headless storefront | You need a custom front end but want to keep Shopify's checkout and admin | Highest cost, and changes need a developer |
+
+If a premium theme will do the job, we'll tell you.
+
+## Is Shopify better than WooCommerce?
+
+Shopify is the simpler choice for most brands, because hosting, security updates and checkout are part of the subscription. WooCommerce runs on WordPress and gives you more control, but someone has to look after hosting, updates and plugins. We build on both, so we have no reason to push you to one.
+
+## How do you set up a store for the US or UK?
+
+For US stores we set up sales tax and payment methods such as cards, PayPal and Apple Pay. For UK stores we set up VAT and prices in pounds. If you sell in both, one store can show each shopper their own currency.
+
+Most shoppers arrive on a phone, so we design mobile first. Product pages get clear photos, short specs and an obvious buy button. When you're ready to grow, we add email capture, abandoned-cart recovery, reviews and loyalty schemes.
+''',
+ includes=['Theme setup or custom theme design', 'Products, variants and collections', 'Payments, shipping and tax setup', 'Multi-currency checkout', 'App selection and integration', 'ERP, courier and marketplace links', 'Abandoned-cart recovery and email capture', 'Mobile testing and launch'],
+ faq=[('Who owns the Shopify store?', 'You do. The store account, domain, theme code and content are in your name, and all code and IP we write are assigned to you.'),
+      ('Is QivaLabs an official Shopify Partner?', 'Yes. QivaLabs LLP is a registered Shopify Partner, which lets us build, customise and launch stores for client businesses.')],
+ related=['ecommerce-solutions', 'payment-gateway-integration', 'ui-ux-design', 'digital-marketing'],
+),
+]
+
+BY_SLUG = {s['slug']: s for s in SERVICES + SPECIALIST}
 
 # Shared FAQ answers on every service page (after the service's own cost question).
 SHARED_FAQ = [

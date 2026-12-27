@@ -1,6 +1,13 @@
 # QivaLabs
 
-> QivaLabs LLP is a software, mobile app, website and AI development company based in Udaipur, India. It builds custom software, mobile apps, websites, SaaS products, AI agents and automation for startups and businesses in the USA, UK, Australia, Europe and the UAE, as well as India. Contact: sales@qivalabs.com, +91 72318 73730.
+> QivaLabs LLP is a software, mobile app, website and AI development company in Udaipur, India, that builds custom software, apps, websites, online stores and AI agents for startups and businesses in the USA, UK, Australia, Europe, the UAE and India. Contact: sales@qivalabs.com, +91 72318 73730.
+
+## Facts
+- Legal name: QivaLabs LLP. Also written: QivaLabs.
+- Founders: Rajamuddin (Founder and CTO) and Arman Hussain (Founder and CEO).
+- Partner status: Shopify Partner, Razorpay Reseller Partner, enrolled in Meta's Partner Program as an agency, DPIIT-recognised startup (Government of India).
+- Quotes: written scope and fixed quote within 48 hours of a brief. NDA before the first detailed call. Code and IP assigned to the client.
+- Live client sites: https://weecaresolution.com (kitchen appliances, Texas), https://stashfinltd.com (kitchen appliances, USA), https://storaazi.com (beauty catalogue).
 
 ## Key pages
 - [Services](https://www.qivalabs.com/services)
@@ -56,16 +63,17 @@
 - [IT Consulting](https://www.qivalabs.com/services/it-consulting): From $500, From ₹20,000 in India
 - [Documentation and Training](https://www.qivalabs.com/services/technical-documentation-training): From $600, From ₹20,000 in India
 - [Customer Support Setup](https://www.qivalabs.com/services/customer-support-services): From $800, From ₹30,000 in India
+- [Shopify Development](https://www.qivalabs.com/services/shopify-development): From $2,500, From ₹75,000 in India
 
 ## Articles
-- [AI agent development cost in 2026: what small and mid-sized businesses really pay](https://www.qivalabs.com/blog/ai-agent-development-cost-small-business)
-- [How much does it cost to build an app in 2026? Real ranges for US, UK and Dubai businesses](https://www.qivalabs.com/blog/app-development-cost-2026)
-- [Mobile app development in Dubai: costs, timelines and what UAE businesses should check](https://www.qivalabs.com/blog/mobile-app-development-dubai-guide)
-- [Outsourcing software development to India in 2026: a straight guide for US, UK and Australian companies](https://www.qivalabs.com/blog/outsourcing-software-development-to-india-guide)
-- [Billing software for restaurants and shops in India: what to look for before you buy](https://www.qivalabs.com/blog/billing-software-restaurants-shops-india)
-- [Cloud migration for small businesses in India: when it's worth it and what it costs](https://www.qivalabs.com/blog/cloud-migration-guide-small-indian-businesses)
-- [Mobile app development in Udaipur: what it costs, how long it takes and how to pick a company](https://www.qivalabs.com/blog/mobile-app-development-cost-timeline-rajasthan)
-- [CRM vs ERP: which one does a small business in India actually need?](https://www.qivalabs.com/blog/crm-vs-erp-which-does-your-business-need)
-- [AI chatbot development for small businesses: what works, what to skip and what it costs](https://www.qivalabs.com/blog/ai-chatbot-development-small-businesses-india)
-- [WhatsApp Business API automation for wholesale and mandi businesses: a practical guide](https://www.qivalabs.com/blog/whatsapp-business-api-automation-wholesale-mandi)
-- [Custom software development cost in India (2026): real price ranges and red flags](https://www.qivalabs.com/blog/custom-software-development-cost-india-2026)
+- [AI agent development cost in 2026: what small and mid-sized businesses really pay](https://www.qivalabs.com/blog/ai-agent-development-cost-small-business): What it costs to build an AI agent or AI chatbot in 2026, from off-the-shelf tools to custom workflow agents, plus monthly running costs and how to start with a low-risk pilot.
+- [How much does it cost to build an app in 2026? Real ranges for US, UK and Dubai businesses](https://www.qivalabs.com/blog/app-development-cost-2026): What it costs to build a mobile app in 2026, with real price ranges in USD, what drives the number up, how US, UK and offshore rates compare, and how to get a quote you can trust.
+- [Mobile app development in Dubai: costs, timelines and what UAE businesses should check](https://www.qivalabs.com/blog/mobile-app-development-dubai-guide): A practical guide to mobile app development in Dubai and the UAE: costs in AED and USD, timelines, Arabic and RTL design, payments, the UAE PDPL and how to choose an app development company.
+- [Outsourcing software development to India in 2026: a straight guide for US, UK and Australian companies](https://www.qivalabs.com/blog/outsourcing-software-development-to-india-guide): An honest guide to outsourcing software development to India in 2026: real hourly rates against the US, UK and Europe, time zones, contracts, IP, data protection and how to vet a team.
+- [Billing software for restaurants and shops in India: what to look for before you buy](https://www.qivalabs.com/blog/billing-software-restaurants-shops-india): How to choose GST billing and POS software for a restaurant or retail shop in India: must-have features, inventory, cloud vs offline, real costs and mistakes to avoid.
+- [Cloud migration for small businesses in India: when it's worth it and what it costs](https://www.qivalabs.com/blog/cloud-migration-guide-small-indian-businesses): A practical cloud migration guide for small businesses in India: when moving to AWS, Azure or Google Cloud makes sense, monthly costs, a step-by-step plan and the traps to avoid.
+- [Mobile app development in Udaipur: what it costs, how long it takes and how to pick a company](https://www.qivalabs.com/blog/mobile-app-development-cost-timeline-rajasthan): What a mobile app costs in Udaipur and Rajasthan in 2026, how long Android and iOS apps take to build, and the questions to ask before you hire an app development company.
+- [CRM vs ERP: which one does a small business in India actually need?](https://www.qivalabs.com/blog/crm-vs-erp-which-does-your-business-need): CRM vs ERP explained for small businesses in India: what each system does, signs you need one, typical ERP software prices and when a custom system beats an off-the-shelf tool.
+- [AI chatbot development for small businesses: what works, what to skip and what it costs](https://www.qivalabs.com/blog/ai-chatbot-development-small-businesses-india): A practical guide to AI chatbot development for small businesses: which kind of chatbot fits, what it costs to build and run in India, how to check a vendor, and when a WhatsApp chatbot beats a website widget.
+- [WhatsApp Business API automation for wholesale and mandi businesses: a practical guide](https://www.qivalabs.com/blog/whatsapp-business-api-automation-wholesale-mandi): How wholesale and mandi businesses in India can automate orders, supplier updates, payment reminders and owner reports with the WhatsApp Business API, including 2026 per-message costs.
+- [Custom software development cost in India (2026): real price ranges and red flags](https://www.qivalabs.com/blog/custom-software-development-cost-india-2026): How much custom software development costs in India in 2026, from websites and internal tools to ERP and SaaS platforms, plus the red flags to watch for in a quote.
