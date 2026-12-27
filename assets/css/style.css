@@ -645,3 +645,12 @@ img, video, canvas, iframe { max-width: 100%; }
 .lead-card .form-note { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
 .lead-card .form-note a { color: var(--text-soft); }
 @media (max-width: 960px) { .service-layout, .cost-layout { grid-template-columns: 1fr; } .service-aside { position: static; } }
+
+/* tables and question headings in service copy */
+.prose-service h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin-top: 2.2rem; }
+.prose-service table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-top: 1rem; font-size: .95rem; }
+.prose-service th, .prose-service td { min-width: 8.5rem; text-align: left; vertical-align: top; padding: .65rem .8rem; border: 1px solid var(--line-strong); }
+.prose-service th { background: var(--panel-2); font-family: var(--font-heading); font-size: .85rem; }
+#rajamuddin, #arman-hussain { scroll-margin-top: 200px; }
+.service-layout > * { min-width: 0; }
+.hero__content p + .float-badges { margin-top: 1rem; }
