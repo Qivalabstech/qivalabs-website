@@ -66,6 +66,7 @@
 - [Shopify Development](https://www.qivalabs.com/services/shopify-development): From $2,500, From ₹75,000 in India
 
 ## Articles
+- [How much does a Shopify store cost in 2026? US and UK prices, with a first-year budget](https://www.qivalabs.com/blog/shopify-store-cost-2026): What a Shopify store costs in the US and UK in 2026: build prices, Shopify plans, themes, apps and card fees, plus a worked first-year budget.
 - [AI agent development cost in 2026: what small and mid-sized businesses really pay](https://www.qivalabs.com/blog/ai-agent-development-cost-small-business): What it costs to build an AI agent or AI chatbot in 2026, from off-the-shelf tools to custom workflow agents, plus monthly running costs and how to start with a low-risk pilot.
 - [How much does it cost to build an app in 2026? Real ranges for US, UK and Dubai businesses](https://www.qivalabs.com/blog/app-development-cost-2026): What it costs to build a mobile app in 2026, with real price ranges in USD, what drives the number up, how US, UK and offshore rates compare, and how to get a quote you can trust.
 - [Mobile app development in Dubai: costs, timelines and what UAE businesses should check](https://www.qivalabs.com/blog/mobile-app-development-dubai-guide): A practical guide to mobile app development in Dubai and the UAE: costs in AED and USD, timelines, Arabic and RTL design, payments, the UAE PDPL and how to choose an app development company.

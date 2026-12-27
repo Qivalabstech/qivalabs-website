@@ -51,7 +51,7 @@ dict(
  body='''
 Store templates work until your catalogue grows, your tax and shipping rules get specific, or you need a checkout that works differently. We build Shopify stores as a registered Shopify Partner, WooCommerce stores with custom extensions, and fully custom platforms when you need your own logic.
 
-We've built stores for fashion brands, electronics retailers, food businesses, B2B suppliers and craft makers in the US and India. For a Shopify store, see [Shopify development](/services/shopify-development).
+We've built stores for fashion brands, electronics retailers, food businesses, B2B suppliers and craft makers in the US and India. For a Shopify store, see [Shopify development](/services/shopify-development). Our guide to [Shopify store cost](/blog/shopify-store-cost-2026) covers what you'll pay to build and run one.
 
 We set the store up for the market you sell in. For US, UK and European stores, that's Stripe, PayPal and Apple Pay with sales tax or VAT. For Indian stores, it's UPI, net banking, GST billing, Hindi and English catalogues and cash on delivery.
 
@@ -883,6 +883,8 @@ Our price does not include fees you pay to others, such as your Shopify plan, pa
 | Headless storefront | You need a custom front end but want to keep Shopify's checkout and admin | Highest cost, and changes need a developer |
 
 If a premium theme will do the job, we'll tell you.
+
+For plan prices, app costs and a first-year budget, read [how much a Shopify store costs in 2026](/blog/shopify-store-cost-2026).
 
 ## Is Shopify better than WooCommerce?
 
