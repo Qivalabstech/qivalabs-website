@@ -55,7 +55,7 @@ Implementation is the hidden cost in both cases. Setting up the software, import
 
 Off-the-shelf software is the right choice for most small businesses. Custom makes sense when:
 
-- your process is unusual and is part of why customers choose you, such as made-to-order products, mandi trading or multi-step approvals
+- your process is unusual and is part of why customers choose you, such as made-to-order products or multi-step approvals
 - you need the system to talk to WhatsApp, your website and your billing software in ways ready tools don't support
 - per-user subscription fees across a large team cost more than a one-time build over three years
 - you've tried two ready tools and your team still runs half the work in Excel

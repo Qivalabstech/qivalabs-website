@@ -60,32 +60,6 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok', service: 'QivaLabs API', ts: new Date().toISOString() });
 });
 
-// ─── POST /api/leads/mandi ────────────────────────────────────────────────────
-app.post('/api/leads/mandi', async (req, res) => {
-  const { businessName, ownerName, whatsapp, city, monthlyVolume, painPoint } = req.body;
-
-  if (!businessName?.trim() || !ownerName?.trim() || !whatsapp?.trim()) {
-    return res.status(400).json({ error: 'businessName, ownerName, and whatsapp are required.' });
-  }
-
-  const lead = {
-    type: 'mandi-enrollment',
-    businessName: businessName.trim(),
-    ownerName: ownerName.trim(),
-    whatsapp: whatsapp.trim(),
-    city: city?.trim() ?? '',
-    monthlyVolume: monthlyVolume ?? '',
-    painPoint: painPoint?.trim() ?? '',
-    receivedAt: new Date().toISOString(),
-  };
-
-  console.log('[/api/leads/mandi] New enrollment:', lead);
-  appendLead('mandi-leads.json', lead);
-  await forwardToWebhook(lead);
-
-  res.json({ success: true, message: "Enrolled! We'll contact you within 1 hour." });
-});
-
 // ─── POST /api/leads/crm ─────────────────────────────────────────────────────
 app.post('/api/leads/crm', async (req, res) => {
   const { companyName, contactPerson, email, currentCRM, teamSize, automationGoal } = req.body;
