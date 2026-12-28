@@ -6,7 +6,7 @@ description: What a Shopify store costs in the US and UK in 2026: build prices, 
 excerpt: The build is only part of the bill. Here is what a Shopify store costs to build and run in the US and UK, with a first-year budget you can copy.
 category: E-commerce
 date: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 keywords: shopify store cost, shopify website cost, shopify development cost, shopify pricing UK, shopify store development, hire shopify developer
 cover_text: SHOPIFY COST
 service: /services/shopify-development
@@ -105,7 +105,7 @@ Moving from another platform adds work too. Products, customers and old page add
 
 Ask for these in writing: the theme and who pays for its licence, the number of products to be loaded, payment, shipping and tax setup, the apps to be installed, mobile testing, and support after launch. The store account and domain should be in your name from the first day.
 
-Our [Shopify development](/services/shopify-development) page lists what our starting price covers. If you already have a quote from someone else, [send it to us](/contact) and we'll tell you honestly whether it looks right.
+Our [Shopify development](/services/shopify-development) page lists what our starting price covers. If you already have a quote from someone else, [send it to us](/contact) and we'll tell you whether it looks right.
 
 ## Frequently asked questions
 

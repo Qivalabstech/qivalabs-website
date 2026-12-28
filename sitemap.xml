@@ -15,13 +15,13 @@
   <url><loc>https://www.qivalabs.com/portfolio/surbhi-ed-tech-platform</loc><priority>0.6</priority></url>
   <url><loc>https://www.qivalabs.com/portfolio/waitji-ai</loc><priority>0.6</priority></url>
   <url><loc>https://www.qivalabs.com/portfolio/wee-care-solutions-kitchen-appliances</loc><priority>0.6</priority></url>
-  <url><loc>https://www.qivalabs.com/pricing</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/qivapos</loc><priority>0.6</priority></url>
   <url><loc>https://www.qivalabs.com/software-development-company-usa</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/software-development-company-uk</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/software-development-company-australia</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/software-development-company-europe</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/app-development-company-dubai</loc><priority>0.9</priority></url>
+  <url><loc>https://www.qivalabs.com/software-development-company-india</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/qivapos/online</loc><priority>0.6</priority></url>
   <url><loc>https://www.qivalabs.com/qivapos/devices</loc><priority>0.6</priority></url>
   <url><loc>https://www.qivalabs.com/qiva-erp</loc><priority>0.6</priority></url>
@@ -59,18 +59,25 @@
   <url><loc>https://www.qivalabs.com/services/customer-support-services</loc><priority>0.8</priority></url>
   <url><loc>https://www.qivalabs.com/services/shopify-development</loc><priority>0.8</priority></url>
   <url><loc>https://www.qivalabs.com/services</loc><priority>0.9</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing</loc><priority>0.9</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing/usa</loc><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing/uk</loc><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing/europe</loc><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing/australia</loc><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing/uae</loc><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/pricing/india</loc><priority>0.8</priority></url>
   <url><loc>https://www.qivalabs.com/portfolio</loc><priority>0.9</priority></url>
   <url><loc>https://www.qivalabs.com/blog</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/shopify-store-cost-2026</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/ai-agent-development-cost-small-business</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/app-development-cost-2026</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/mobile-app-development-dubai-guide</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/outsourcing-software-development-to-india-guide</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/billing-software-restaurants-shops-india</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/cloud-migration-guide-small-indian-businesses</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/mobile-app-development-cost-timeline-rajasthan</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/crm-vs-erp-which-does-your-business-need</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.qivalabs.com/blog/ai-chatbot-development-small-businesses-india</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/shopify-store-cost-2026</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/ai-agent-development-cost-small-business</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/app-development-cost-2026</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/mobile-app-development-dubai-guide</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/outsourcing-software-development-to-india-guide</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/billing-software-restaurants-shops-india</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/cloud-migration-guide-small-indian-businesses</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/mobile-app-development-cost-timeline-rajasthan</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/crm-vs-erp-which-does-your-business-need</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.qivalabs.com/blog/ai-chatbot-development-small-businesses-india</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.qivalabs.com/blog/whatsapp-business-api-automation-guide</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.qivalabs.com/blog/custom-software-development-cost-india-2026</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
 </urlset>

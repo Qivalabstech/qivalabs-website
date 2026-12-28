@@ -17,6 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import products
 import service_pages
 import pricing
+import geo
 try:
     import og_cards
 except ImportError:  # Pillow missing: posts fall back to the site-wide image
@@ -25,7 +26,8 @@ except ImportError:  # Pillow missing: posts fall back to the site-wide image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261229a'
+CSS_V = '20261229b'
+INDEXNOW_KEY = '686505a06568cea30483b368a37f8dbc'  # public by design: proves to Bing and others that we own the site
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -99,16 +101,22 @@ FOOT_SERVICES = [('website-design-development', 'Website design and development'
 
 def footer(cta=True):
     sv = '\n          '.join('<li><a href="/services/%s">%s</a></li>' % (s, t) for s, t in FOOT_SERVICES)
-    return f'''  <footer class="site-footer">
+    return f'''  <section class="geo-strip" aria-label="Your country">
+    <div class="container">
+      <p data-geo-text="strip">{geo.DEFAULT['strip']}</p>
+      <div class="cluster">{service_pages.region_select()}<a href="/pricing" data-geo-link="pricing" data-geo-label>Prices by country</a><a href="/#regions" data-geo-link="market" data-geo-label>Countries we work with</a></div>
+    </div>
+  </section>
+  <footer class="site-footer">
     <div class="container">
       {'<div class="footer-cta">' if cta else '<div class="footer-cta" hidden>'}
-        <div><span class="eyebrow">Player 2 wanted</span><h3 class="mt-2">Got a project in mind? Let's build it.</h3><p class="mt-2">Tell us what you need. You get a clear scope and estimate within 48 hours.</p></div>
+        <div><span class="eyebrow">Player 2 wanted</span><h3 class="mt-2">Got a project in mind? Tell us about it.</h3><p class="mt-2">You get a written scope and a fixed quote within 48 hours.</p></div>
         <div class="cluster"><a href="/contact" class="btn btn--primary">Start a project <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
       </div>
       <div class="footer-grid">
         <div>
           <a href="/" class="brand"><img src="/assets/img/qivalabs-logo.svg" alt="QivaLabs" width="701" height="150"></a>
-          <p class="mt-3" style="max-width:34ch;font-size:.95rem;">Software, app, website and AI development company. Based in Udaipur, India, building for startups and businesses in the USA, UK, Australia, Europe and the UAE.</p>
+          <p class="mt-3" style="max-width:34ch;font-size:.95rem;">Software, app, website and AI development company based in Udaipur, India. We work with businesses in the USA, UK, Australia, Europe, the UAE and India.</p>
           <div class="social-row">
             <a href="https://www.instagram.com/qivalabs.ai/" aria-label="Instagram" rel="noopener"><i class="ph-bold ph-instagram-logo" aria-hidden="true"></i></a>
             <a href="https://www.linkedin.com/company/qivalabs" aria-label="LinkedIn" rel="noopener"><i class="ph-bold ph-linkedin-logo" aria-hidden="true"></i></a>
@@ -122,10 +130,10 @@ def footer(cta=True):
           <li><a href="/qivapos">QivaPOS</a></li><li><a href="/qiva-erp">Qiva ERP</a></li><li><a href="/qiva-hr">Qiva HR</a></li><li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 31 services</a></li><li><a href="/contact">Contact</a></li>
         </ul></div>
         <div><h4>Contact</h4><ul class="footer-links">
-          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+917231873730">{PHONE}</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
+          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+917231873730">{PHONE}</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a> · <a href="/software-development-company-india">India</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
         </ul></div>
       </div>
-      <div class="footer-partners"><span><i class="ph-bold ph-storefront" aria-hidden="true"></i>Shopify Partner</span><span><i class="ph-bold ph-credit-card" aria-hidden="true"></i>Razorpay Reseller Partner</span><span><i class="ph-bold ph-megaphone" aria-hidden="true"></i>Enrolled in Meta's Partner Program (Agency)</span><span><i class="ph-bold ph-seal-check" aria-hidden="true"></i>DPIIT-recognised startup</span></div>
+      <div class="footer-partners"><span><i class="ph-bold ph-storefront" aria-hidden="true"></i>Shopify Partner</span><span><i class="ph-bold ph-credit-card" aria-hidden="true"></i>Razorpay Reseller Partner</span><span><i class="ph-bold ph-megaphone" aria-hidden="true"></i>Enrolled in Meta's Partner Program (Agency)</span><span data-only="IN"><i class="ph-bold ph-seal-check" aria-hidden="true"></i>DPIIT-recognised startup</span></div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> QivaLabs LLP. All rights reserved.</span>
         <span><a href="/privacy-policy">Privacy policy</a> &nbsp;·&nbsp; <a href="/terms-of-service">Terms of service</a> &nbsp;·&nbsp; <span style="font-size:.8rem;opacity:.7;" title="Konami code">Try ↑ ↑ ↓ ↓ ← → ← → B A</span></span>
@@ -154,10 +162,28 @@ ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": 
        "knowsAbout": ["Website design", "Mobile app development", "Custom software development", "ERP software", "CRM software", "AI automation", "WhatsApp Business API", "Cloud migration", "SEO"]}
 
 # <html lang> and og:locale per market. Everything else is general English.
-LOCALES = {'/software-development-company-usa': ('en-US', 'en_US'), '/software-development-company-uk': ('en-GB', 'en_GB'), '/software-development-company-australia': ('en-AU', 'en_AU'),
+LOCALES = {'/software-development-company-usa': ('en-US', 'en_US'), '/software-development-company-uk': ('en-GB', 'en_GB'), '/software-development-company-australia': ('en-AU', 'en_AU'), '/software-development-company-india': ('en-IN', 'en_IN'), '/app-development-company-dubai': ('en-AE', 'en_GB'),
+           '/pricing/usa': ('en-US', 'en_US'), '/pricing/uk': ('en-GB', 'en_GB'), '/pricing/australia': ('en-AU', 'en_AU'), '/pricing/india': ('en-IN', 'en_IN'), '/pricing/uae': ('en-AE', 'en_GB'),
            '/qivapos': ('en-IN', 'en_IN'), '/qivapos/online': ('en-IN', 'en_IN'), '/qivapos/devices': ('en-IN', 'en_IN'), '/qiva-erp': ('en-IN', 'en_IN'), '/qiva-hr': ('en-IN', 'en_IN')}
 
+# Country versions of the same page, so Google shows each searcher their own.
+EU_LANGS = ['en-IE', 'en-DE', 'en-FR', 'en-NL']
+def cluster(default, get):
+    out = [('x-default', default)]
+    for code, langs in [('US', ['en-US']), ('GB', ['en-GB']), ('EU', EU_LANGS), ('AU', ['en-AU']), ('AE', ['en-AE']), ('IN', ['en-IN'])]:
+        out += [(l, get(geo.REGIONS[code])) for l in langs]
+    return out
+HREFLANG = {}
+for _c in (cluster('/', lambda g: g['market']), cluster('/pricing', lambda g: g['pricing'])):
+    for _u in {u for _, u in _c}: HREFLANG[_u] = _c
+
+def hreflang(url):
+    return '\n  '.join('<link rel="alternate" hreflang="%s" href="%s">' % (l, SITE + u) for l, u in HREFLANG.get(url, []))
+
 def locale(url): return LOCALES.get(url, ('en', 'en_US'))
+
+# No analytics or ad cookies in the EEA, UK and Switzerland unless a visitor agrees (there is no banner yet, so none are set).
+EEA_UK = json.dumps('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(), separators=(',', ':'))
 
 def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', og_type='website', extra_head=''):
     canon = SITE + ('/' if url == '/' else url)
@@ -171,6 +197,7 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
   <link rel="canonical" href="{canon}">
+  {hreflang(url)}
   <meta name="robots" content="{robots}">
   <meta name="theme-color" content="#0B0B12">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -196,7 +223,7 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
   {lds}
   {extra_head}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GGY1YX63Q"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:{EEA_UK}}});gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
 </head>
 <body>
 {header(url)}
@@ -206,6 +233,7 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
 {footer('section--amber' not in main)}
   <script defer src="/assets/js/vendor/gsap.min.js"></script>
   <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/js/geo-data.js?v={CSS_V}"></script>
   <script defer src="/assets/js/main.js?v={CSS_V}"></script>
   <script defer src="/assets/js/arcade.js?v={CSS_V}"></script>
 </body>
@@ -216,28 +244,60 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
 # SXO overrides: tuned titles/descriptions (None keeps the generated value)
 SXO_META = {
  "/": [
-  "Software, App & Website Development Company | QivaLabs",
-  "QivaLabs builds websites, mobile apps, custom software and AI agents for businesses in the USA, UK, Australia, Europe, UAE and India. Fixed quote in 48 hours."
+  "Software Development Company: Web, Apps, AI | QivaLabs",
+  "Software development company building websites, mobile apps, custom software and AI agents for the USA, UK, Europe, Australia, UAE and India. Quote in 48 hours."
  ],
  "/app-development-company-dubai": [
-  "App and Website Development Company in Dubai | QivaLabs",
-  "Mobile app, website, ecommerce and AI development for businesses in Dubai, Abu Dhabi and the UAE. Arabic and English support, fixed quote in 48 hours."
+  "App Development Company for Dubai and the UAE | QivaLabs",
+  "Mobile app, website, ecommerce and AI chatbot development for Dubai, Abu Dhabi and the UAE, in Arabic and English. Prices in AED, fixed quote in 48 hours."
  ],
  "/software-development-company-australia": [
-  "App and Software Development for Australian Businesses",
-  "Mobile apps, websites, custom software and AI for Australian startups and SMEs. Privacy Act-aware builds, working-day overlap, fixed quote in 48 hours."
+  "Software Development Company for Australia | QivaLabs",
+  "App, website, custom software and AI development for Australian businesses. Prices in AUD, calls in your afternoon and a fixed quote within 48 hours."
  ],
  "/software-development-company-europe": [
-  "Software Development Partner for European Businesses | QivaLabs",
-  "Software, app, website and AI development for European startups and SMEs. GDPR-aware builds, EU hosting and fixed quotes in EUR."
+  "Software Development Company for Europe | QivaLabs",
+  "Software, app, website and AI development for European businesses. EU hosting, GDPR agreements, prices in euros and a fixed quote within 48 hours."
  ],
  "/software-development-company-uk": [
-  "Software and App Development for UK Businesses | QivaLabs",
-  "Software, app, website and AI development for UK startups and SMEs. UK GDPR-aware contracts, 4 to 5 hours overlap, fixed quote in 48 hours."
+  "Software Development Company for UK Businesses | QivaLabs",
+  "Software, app, website and AI development for UK businesses. Prices in pounds, UK GDPR agreements, shared working hours and a fixed quote in 48 hours."
  ],
  "/software-development-company-usa": [
   "Software Development Company for US Businesses | QivaLabs",
-  "Software, mobile app, website and AI development for US startups and small businesses. Senior team, calls in your morning, fixed quote in 48 hours."
+  "Custom software, mobile app, website and AI agent development for US businesses. Prices in dollars, calls in your morning, fixed quote in 48 hours."
+ ],
+ "/about": [
+  "About QivaLabs: Software Development Company in India",
+  "QivaLabs LLP is a software, app, website and AI development company in Udaipur, India, run by founders Rajamuddin (CTO) and Arman Hussain (CEO)."
+ ],
+ "/contact": [
+  "Contact QivaLabs: Get a Fixed Quote in 48 Hours",
+  "Tell us about your website, app, software or AI project. Email sales@qivalabs.com, WhatsApp +91 72318 73730 or send the form for a fixed quote in 48 hours."
+ ],
+ "/portfolio": [
+  "Portfolio: Websites, Apps and Software We Built | QivaLabs",
+  "Websites, apps and software built by QivaLabs, with live links: Wee Care Solutions and Stashfin in the US, Storaazi, SM Trades, Jharokha Haveli and more."
+ ],
+ "/qivapos": [
+  "Restaurant POS Software That Works Offline | QivaPOS",
+  "QivaPOS is restaurant POS software for India that works without internet: billing, kitchen display, QR ordering and stock. Rs 35,000 once, devices extra."
+ ],
+ "/qivapos/online": [
+  "Restaurant Billing Software, One-Time Price | QivaPOS",
+  "Restaurant billing software with GST bills, UPI QR, kitchen display, QR ordering, inventory and payroll. Rs 35,000 once per outlet, support free in Year 1."
+ ],
+ "/qivapos/devices": [
+  "POS Machine for Restaurants: Terminals and Printer | QivaPOS",
+  "POS machines for restaurants in India: 15.6 inch terminal Rs 38,000, 10.1 inch terminal Rs 26,600 and 80 mm thermal printer Rs 5,999, set up for you."
+ ],
+ "/qiva-erp": [
+  "ERP Software for Hotels, Restaurants and Retail | Qiva ERP",
+  "ERP software for hotels, restaurants, shops, factories, schools and clinics in India: accounts, GST, stock, purchase, sales and reports in one system."
+ ],
+ "/qiva-hr": [
+  "HR and Payroll Software for Hotels and Shift Teams | Qiva HR",
+  "HR and payroll software for shift-based teams in India: attendance, leave, rosters and payslips for hotels, restaurants, shops, schools and factories."
  ],
  "/privacy-policy": [
   None,
@@ -293,15 +353,11 @@ SXO_META = {
  ],
  "/blog/outsourcing-software-development-to-india-guide": [
   "Outsourcing Software Development to India (2026 Guide)",
-  "An honest guide to outsourcing software development to India in 2026: real hourly rates, time zones, contracts, IP, data protection and how to vet a team."
+  "A guide to outsourcing software development to India in 2026: real hourly rates, time zones, contracts, IP, data protection and how to vet a team."
  ],
  "/blog/whatsapp-business-api-automation-guide": [
   "WhatsApp Business API Automation: Cost and Setup | QivaLabs",
   "What the WhatsApp Business API can automate for your business, what it costs per message in India in 2026, how setup works and what to leave to people."
- ],
- "/portfolio": [
-  "Portfolio: Websites, Apps and Software We Built | QivaLabs",
-  "QivaLabs portfolio: live websites, mobile apps, billing software, school software and AI automation built for clients in the USA and India."
  ],
  "/portfolio/ai-crm-automation": [
   None,
@@ -343,14 +399,14 @@ def breadcrumbs(items):
 
 # ---------------------------------------------------------------- projects + previews
 PROJECTS = [
-    dict(slug='storaazi-beauty-catalogue', name='Storaazi', kind='Beauty catalogue website', cat='web', img='storaazi', url='storaazi.com', tags=['Catalogue', 'UI/UX', 'Animation'],
-         desc='Editorial beauty catalogue for makeup, skincare and personal care brands, with search, filters and a brand directory.'),
-    dict(slug='sm-trades-interior-decor', name='SM Trades', kind='Interior decor brand website', cat='web', img='smtrades', url='smtradesonline.com', tags=['Luxury UI', 'Product site'],
-         desc='Luxury site for wallpapers, wall decor, planters and home accents in onyx, espresso and champagne gold.'),
     dict(slug='wee-care-solutions-kitchen-appliances', name='Wee Care Solutions', kind='Kitchen appliance brand, Texas', cat='web', img='weecare', url='weecaresolution.com', tags=['16 pages', 'Catalogue'],
          desc='Sixteen-page site for a Texas kitchen appliance brand: filterable catalogue, product pages, journal, FAQ and warranty.'),
     dict(slug='stashfin-kitchen-appliances', name='Stashfin', kind='Kitchen appliance brand, USA', cat='web', img='stashfin', url='stashfinltd.com', tags=['Product site', 'Copywriting'],
          desc='Product site for a nine-appliance line-up written for American homes, led by the warranty and replaceable parts.'),
+    dict(slug='storaazi-beauty-catalogue', name='Storaazi', kind='Beauty catalogue website', cat='web', img='storaazi', url='storaazi.com', tags=['Catalogue', 'UI/UX', 'Animation'],
+         desc='Editorial beauty catalogue for makeup, skincare and personal care brands, with search, filters and a brand directory.'),
+    dict(slug='sm-trades-interior-decor', name='SM Trades', kind='Interior decor brand website', cat='web', img='smtrades', url='smtradesonline.com', tags=['Luxury UI', 'Product site'],
+         desc='Luxury site for wallpapers, wall decor, planters and home accents in onyx, espresso and champagne gold.'),
     dict(slug='ai-crm-automation', name='AI CRM Automation', kind='AI layer for Zoho, HubSpot, Freshdesk', cat='ai', mock='kanban', tags=['LLM', 'CRM'],
          desc='Reads every incoming query and routes it: answered automatically, drafted for an agent, or escalated to a person.'),
     dict(slug='qiva-pos-demo', name='Qiva POS', kind='Billing and POS software', cat='software', img='pos', url='pos.qivalabs.com', tags=['GST billing', 'Inventory'],
@@ -397,9 +453,11 @@ def preview(p, big=False):
                 '<div style="opacity:.6">  publisher earns 50% of this impression</div><div><span class="g">✔</span> 12 files updated</div></div></div>')
     return ''
 
+INDIA_FIRST = {'qiva-pos-demo', 'jharokha-haveli', 'qivalabs-school-connect'}  # shown first to visitors in India
+
 def work_card(p, n):
     tags = ''.join('<span class="tag tag--neutral">%s</span>' % t for t in p['tags'])
-    return f'''        <a class="work-card filter-item" data-category="{p['cat']}" href="/portfolio/{p['slug']}" data-reveal>
+    return f'''        <a class="work-card filter-item" data-category="{p['cat']}" href="/portfolio/{p['slug']}"{' data-region-first="IN"' if p['slug'] in INDIA_FIRST else ''} data-reveal>
           {preview(p)}
           <div class="pv-label"><h3>{p['name']}</h3><span class="lvl">LVL {n:02d}</span></div>
           <p class="pixel" style="font-size:.7rem;color:var(--lime);margin-top:.3rem;">{p['kind']}</p>
@@ -409,26 +467,26 @@ def work_card(p, n):
 
 # ---------------------------------------------------------------- home
 LEVELS = [
-    ('01', 'Software development', 'ph-code', '#C6FF3D', 92, 'Custom systems built around how your business already works.',
+    ('01', 'Software development', 'ph-code', '#C6FF3D', 92, 'Software shaped around how your business already works.',
      [('custom-software-development', 'Custom software'), ('crm-erp-solutions', 'CRM and ERP'), ('enterprise-web-applications', 'Web apps'), ('saas-product-development', 'SaaS products'), ('mobile-app-development', 'Mobile apps'), ('loan-origination-software', 'Loan origination (LOS)'), ('api-development-integration', 'APIs')]),
-    ('02', 'AI and automation', 'ph-robot', '#FF3D9A', 88, 'Bots and workflows that take repeat work off your team.',
+    ('02', 'AI and automation', 'ph-robot', '#FF3D9A', 88, 'Agents, chatbots and workflows that do the repeat work.',
      [('ai-integrated-automation', 'AI chatbots'), ('business-automation', 'WhatsApp automation'), ('business-process-automation', 'Process automation')]),
-    ('03', 'Websites and marketing', 'ph-browser', '#3DE8FF', 95, 'Websites, stores and brand work that bring customers in.',
+    ('03', 'Websites and marketing', 'ph-browser', '#3DE8FF', 95, 'Websites, stores and marketing that bring enquiries in.',
      [('website-design-development', 'Website design'), ('ecommerce-solutions', 'E-commerce'), ('ui-ux-design', 'UI/UX'), ('branding-identity', 'Branding'), ('digital-marketing', 'Digital marketing'), ('seo-performance-optimization', 'SEO')]),
-    ('04', 'Cloud and security', 'ph-cloud', '#FFE14D', 80, 'Cloud, data and security that keep things running.',
+    ('04', 'Cloud and security', 'ph-cloud', '#FFE14D', 80, 'Hosting, data and security, looked after properly.',
      [('cloud-solutions-migration', 'Cloud migration'), ('devops-infrastructure', 'DevOps'), ('cybersecurity-solutions', 'Cyber security'), ('data-analytics-bi', 'Data and BI'), ('database-design-management', 'Databases'), ('hosting-domain-management', 'Hosting')]),
-    ('05', 'Support and growth', 'ph-lifebuoy', '#8B5CFF', 85, 'Help after launch, from people who know your system.',
+    ('05', 'Support and growth', 'ph-lifebuoy', '#8B5CFF', 85, 'Help after launch from people who know your system.',
      [('maintenance-amc', 'Maintenance and AMC'), ('24-7-technical-support', '24/7 support'), ('it-consulting', 'IT consulting'), ('dedicated-account-management', 'Account management'), ('quality-assurance-testing', 'QA and testing')]),
 ]
 
 FAQ = [
-    ('What does QivaLabs do?', 'QivaLabs is a software, app and AI development company based in India. We design and build custom software, mobile apps, websites, AI agents and automation for startups and businesses in the USA, UK, Australia, Europe and the UAE, and we maintain them after launch.'),
-    ('Do you work with clients in the US, UK, Australia, Europe and Dubai?', 'Yes, they are our main focus, alongside India. Brands in the United States such as Wee Care Solutions in Texas and Stashfin run on sites we built. Projects run fully online, with calls in your working hours, quotes in your currency, your NDA signed before the first detailed call, and all code and IP assigned to you.'),
-    ('How do you handle time zones?', 'We are on India time (UTC+5:30). That gives near-full overlap with Dubai, four to five hours with the UK and Europe, your afternoon in Australia, and your morning in the US. Written updates and demo links arrive before your next working day.'),
-    ('How much does a website or app cost with QivaLabs?', 'Business websites start at ' + service_pages.all_regions_sentence('website-design-development') + '. Mobile apps start at ' + service_pages.all_regions_sentence('mobile-app-development') + '. The pricing page lists starting prices for all 31 services.'),
-    ('How quickly will I get a quote?', 'Send us a short brief and you get a written scope, a timeline and a fixed quote within 48 hours. There is no obligation.'),
-    ('Can you build an ERP or billing system for a small business?', 'Yes. We build ERP, CRM, inventory and billing software sized for small and mid-sized businesses, and we can start from a ready product like Qiva POS when that saves you money.'),
-    ('Do you offer support after the website or app goes live?', 'Yes. We offer maintenance plans (AMC), 24/7 technical support and a named account manager, so the people who built your system also look after it.'),
+    ('What does QivaLabs do?', 'QivaLabs is a software, app, website and AI development company based in Udaipur, India. We design and build custom software, mobile apps, websites, Shopify stores and AI agents for businesses in the USA, UK, Australia, Europe, the UAE and India, and we look after them once they are live.'),
+    ('How much does a website or app cost?', 'A business website starts at {{price:website-design-development}}, an online store at {{price:ecommerce-solutions}} and a mobile app at {{price:mobile-app-development}}. The [pricing page](/pricing) lists all 31 services for your country.'),
+    ('How do you work with clients in other countries?', 'Everything runs online. We hold calls in your working hours, quote in your currency, sign your NDA before the first detailed call and assign all code and IP to you. Wee Care Solutions in Texas and Stashfin both run on sites we built, and you can open them.'),
+    ('How do the time zones work?', 'We are on India time (UTC+5:30). Dubai shares nearly the whole working day with us, and the UK and Europe share four to five hours. We talk to Australia in its afternoon and the US in its morning.'),
+    ('How quickly will I get a quote?', 'Within 48 hours of a short brief. You get a written scope, a timeline and a fixed price, and there is no obligation to go ahead.'),
+    ('Who owns the code?', 'You do. All code, designs and IP are assigned to you, and the domain, hosting and app store accounts are in your name.'),
+    ('What happens after launch?', 'You can take a maintenance plan, add 24/7 support or leave with everything you need to run it yourself. If you stay, the people who built it are the ones who look after it.'),
 ]
 
 PRICE_TEASER = ['website-design-development', 'ecommerce-solutions', 'mobile-app-development', 'ai-integrated-automation', 'custom-software-development', 'seo-performance-optimization']
@@ -447,13 +505,13 @@ def price_teaser():
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Price list</span>
-          <h2 class="mt-3">What it costs, before you ask.</h2>
-          <p>Starting prices for our most-requested work, set for your region. Every project still gets a written scope and a fixed quote within 48 hours.</p>
+          <h2 class="mt-3">What does a website, app or AI agent cost?</h2>
+          <p>These are starting prices for your country. Your own quote is fixed and arrives within 48 hours.</p>
         </div>
         <div class="cluster" style="margin-bottom:1.5rem;" data-reveal>{service_pages.region_select()}</div>
         <div class="grid grid--3" data-reveal-group>
 {cards}        </div>
-        <div class="cluster mt-4"><a href="/pricing" class="btn btn--ghost">Prices for all 31 services <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="cluster mt-4"><a href="/pricing" class="btn btn--ghost" data-geo-link="pricing">Prices for all 31 services <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
       </div>
     </section>
 '''
@@ -471,17 +529,18 @@ def home(posts):
 '''
     feat = '\n'.join(work_card(p, i + 1) for i, p in enumerate(PROJECTS[:6]))
     blog = ''.join(post_card(p) for p in posts[:3])
-    faq = ''.join(f'<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">{q}</summary><p class="mt-2">{a}</p></details>' for q, a in FAQ)
+    faq = ''.join(f'<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">{esc(q)}</summary><p class="mt-2">{service_pages.rich(a)}</p></details>' for q, a in FAQ)
     services_ticker = ''.join('<span>%s</span>' % t for t in ['Custom software', 'Mobile apps', 'AI agents', 'Website design', 'SaaS', 'E-commerce', 'AI chatbots', 'CRM and ERP', 'Cloud migration', 'Automation', 'UI/UX', 'Cyber security'])
     return f'''    <section class="hero home-hero">
       <div class="container split">
         <div class="hero__content">
           <span class="eyebrow" data-reveal>Player 1: your business</span>
-          <h1 data-text-reveal>Software that levels up your business.</h1>
-          <p class="lede" data-reveal>We're a software, app and website development company. We build websites, mobile apps, custom software and AI agents for startups and growing businesses in the USA, UK, Australia, Europe, the UAE and India. One senior team takes you from the first call to launch, and you get a fixed quote within 48 hours.</p>
+          <h1 data-text-reveal>Software development that levels up your business.</h1>
+          <p class="lede" data-reveal>We build websites, mobile apps, custom software, Shopify stores and AI agents for businesses in the USA, UK, Australia, Europe, the UAE and India. Tell us what you need and you'll have a fixed quote within 48 hours.</p>
+          <p class="mt-3" data-geo-text="home" data-reveal>{geo.DEFAULT['home']}</p>
           <div class="cluster mt-4" data-reveal>
             <a href="#get-quote" class="btn btn--primary" data-magnetic>Get a fixed quote <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
-            <a href="/pricing" class="btn btn--ghost">See prices</a>
+            <a href="/pricing" class="btn btn--ghost" data-geo-link="pricing">See prices</a>
           </div>
           <div class="float-badges" data-reveal>
             <span class="tag tag--lime">60+ projects</span><span class="tag">Websites {service_pages.price_span('website-design-development', prefix='from ')}</span><span class="tag">Apps {service_pages.price_span('mobile-app-development', prefix='from ')}</span><span class="tag tag--pink">48h quote</span>
@@ -516,7 +575,7 @@ def home(posts):
           <div data-reveal><i class="ph-bold ph-storefront" aria-hidden="true"></i><p><strong>Shopify Partner</strong><span>We build, customise and launch Shopify stores as a registered Shopify Partner.</span></p></div>
           <div data-reveal><i class="ph-bold ph-credit-card" aria-hidden="true"></i><p><strong>Razorpay Reseller Partner</strong><span>We onboard businesses to Razorpay payments as a registered reseller partner.</span></p></div>
           <div data-reveal><i class="ph-bold ph-megaphone" aria-hidden="true"></i><p><strong>Enrolled in Meta's Partner Program</strong><span>Registered agency in Meta's partner program for advertising and business messaging.</span></p></div>
-          <div data-reveal><i class="ph-bold ph-seal-check" aria-hidden="true"></i><p><strong>DPIIT-recognised startup</strong><span>QivaLabs LLP is recognised by the Government of India's DPIIT.</span></p></div>
+          <div data-only="IN" data-reveal><i class="ph-bold ph-seal-check" aria-hidden="true"></i><p><strong>DPIIT-recognised startup</strong><span>QivaLabs LLP is recognised by the Government of India's DPIIT.</span></p></div>
         </div>
       </div>
     </section>
@@ -527,8 +586,8 @@ def home(posts):
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Level select</span>
-          <h2 class="mt-3">Five worlds. One team.</h2>
-          <p>Pick what you need. A website, an app, an ERP, a WhatsApp bot or all of them together. The same people plan it, build it and look after it.</p>
+          <h2 class="mt-3">What can we build for you?</h2>
+          <p>Pick a world. Whether you need a landing page or an ERP, the same people plan it, build it and look after it.</p>
         </div>
         <div class="levels">
 {lv}        </div>
@@ -537,14 +596,14 @@ def home(posts):
     </section>
 
 {price_teaser()}
-{service_pages.lead_form_section('get-quote', 'Tell us about your project.', 'Websites, apps, software, AI or automation: send a few lines and get a written scope, a timeline and a fixed price within 48 hours.', eyebrow='Get in touch')}
+{service_pages.lead_form_section('get-quote', 'Tell us about your project.', 'A few lines are enough. You get back a written scope, a timeline and a fixed price within 48 hours.', eyebrow='Get in touch')}
 
     <section class="section section--alt">
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Hall of fame</span>
-          <h2 class="mt-3">Live projects, playing on loop.</h2>
-          <p>Every preview below is real work. Hover a card to pause it, click to read the full story.</p>
+          <h2 class="mt-3">Which projects have we built?</h2>
+          <p>Hover a preview to pause it, or click to read how it was made.</p>
         </div>
         <div class="work-grid">
 {feat}
@@ -558,7 +617,7 @@ def home(posts):
         <div class="section-head" data-reveal>
           <span class="eyebrow">Our own games</span>
           <h2 class="mt-3">Products we build and run.</h2>
-          <p>We put our own money into these. Running live products keeps us honest about what launching and supporting software really takes.</p>
+          <p>We paid for these ourselves, so we know what it takes to launch software and keep it running.</p>
         </div>
         <div class="grid grid--4" data-reveal-group>
           <a class="card product" href="/portfolio/waitji-ai" data-reveal><span class="product__logo" style="background:linear-gradient(135deg,#4F46E5,#FF6B4A)">W</span><h3>WaitJI AI</h3><p>Ad marketplace that pays developers while their AI coding tools think.</p><span class="tag tag--lime">Live</span></a>
@@ -573,13 +632,13 @@ def home(posts):
       <div class="container">
         <div class="section-head section-head--center" data-reveal>
           <span class="eyebrow">Quest map</span>
-          <h2 class="mt-3">How a project runs.</h2>
+          <h2 class="mt-3">How does a project run?</h2>
         </div>
         <div class="quest" data-reveal-group>
-          <div class="quest__step" data-reveal><div class="quest__node">01</div><h3>Talk</h3><p>A call or a WhatsApp message is enough. We ask about your business before the technology.</p></div>
+          <div class="quest__step" data-reveal><div class="quest__node">01</div><h3>Talk</h3><p>A call or a WhatsApp message is enough. We ask about your business first and the technology later.</p></div>
           <div class="quest__step" data-reveal><div class="quest__node">02</div><h3>Scope and quote</h3><p>Within 48 hours you get a written scope, a timeline and a fixed price.</p></div>
-          <div class="quest__step" data-reveal><div class="quest__node">03</div><h3>Design and build</h3><p>You see the screens first, then working links as we build. Feedback comes early.</p></div>
-          <div class="quest__step" data-reveal><div class="quest__node">04</div><h3>Launch and support</h3><p>We take it live, then maintenance plans and 24/7 support keep it running.</p></div>
+          <div class="quest__step" data-reveal><div class="quest__node">03</div><h3>Design and build</h3><p>You approve the screens, then try working links while we build.</p></div>
+          <div class="quest__step" data-reveal><div class="quest__node">04</div><h3>Launch and support</h3><p>We take it live. After that, a maintenance plan or 24/7 support is there if you want it.</p></div>
         </div>
       </div>
     </section>
@@ -588,8 +647,8 @@ def home(posts):
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Guides</span>
-          <h2 class="mt-3">From the blog.</h2>
-          <p>Straight answers on costs, timelines and tools, written by the people who build the software.</p>
+          <h2 class="mt-3">Guides on cost, timelines and tools</h2>
+          <p>Our CTO writes these, with sources for the numbers.</p>
         </div>
         <div class="grid grid--3" data-reveal-group>
 {blog}
@@ -600,7 +659,7 @@ def home(posts):
 
     <section class="section section--alt">
       <div class="container" style="max-width:56rem;">
-        <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2 class="mt-3">Questions people ask us.</h2></div>
+        <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2 class="mt-3">Questions people ask us</h2></div>
         <div class="stack">{faq}</div>
       </div>
     </section>
@@ -609,7 +668,7 @@ def home(posts):
       <div class="container text-center">
         <p class="pixel" style="font-size:.8rem;">INSERT COIN TO CONTINUE</p>
         <h2 class="mt-2">Ready, player two?</h2>
-        <p class="lede mt-2">Tell us what you want to build. You get a clear scope and a fixed quote in 48 hours.</p>
+        <p class="lede mt-2">Tell us what you want to build and we'll send a fixed quote within 48 hours.</p>
         <div class="cluster mt-4" style="justify-content:center;"><a href="/contact" class="btn btn--primary">Start a project</a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
       </div>
     </section>
@@ -701,8 +760,8 @@ def blog_index(posts):
       <div class="container hero__content">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Blog</span></nav>
         <span class="eyebrow" data-reveal>Guides and playbooks</span>
-        <h1 data-text-reveal>The QivaLabs blog.</h1>
-        <p class="lede" data-reveal>Plain answers on what software, apps and AI cost, how long they take, and how to hire a development team you can trust.</p>
+        <h1 data-text-reveal>Software, app and AI cost guides</h1>
+        <p class="lede" data-reveal>What software, apps, stores and AI cost, how long they take, and how to choose who builds them.</p>
       </div>
     </section>
     <section class="section">
@@ -740,8 +799,8 @@ def render_post(p, posts):
           <div class="card mt-4" style="border-color:var(--lime);box-shadow:var(--shadow-hard-pink);">
             <span class="eyebrow">Need help with this?</span>
             <h3 class="mt-2">Talk to the team that builds {esc(svcname)}.</h3>
-            <p class="mt-2">Send us a short brief. You get a written scope, timeline and fixed quote within 48 hours.</p>
-            <div class="cluster mt-3"><a class="btn btn--primary btn--sm" href="/contact">Get a quote</a><a class="btn btn--ghost btn--sm" href="{svc}">See the service</a></div>
+            <p class="mt-2" data-geo-text="blog">{geo.DEFAULT['blog']}</p>
+            <div class="cluster mt-3"><a class="btn btn--primary btn--sm" href="/contact">Get a quote</a><a class="btn btn--ghost btn--sm" href="{svc}">See the service</a><a class="btn btn--ghost btn--sm" href="/pricing" data-geo-link="pricing">See prices</a></div>
           </div>
         </article>
         <aside class="toc"><div class="card"><h4>ON THIS PAGE</h4><ol>{toc}</ol></div></aside>
@@ -871,6 +930,7 @@ CONTACT_TZ = '''
     </section>'''
 
 # Overseas client work shown on market pages.
+INDIA_WORK = ['jharokha-haveli', 'qiva-pos-demo', 'qivalabs-school-connect']
 INTL_WORK = ['wee-care-solutions-kitchen-appliances', 'stashfin-kitchen-appliances', 'storaazi-beauty-catalogue']
 
 MARKETS = [
@@ -878,19 +938,19 @@ MARKETS = [
        title='Software Development Company for US Businesses | Apps, Web and AI | QivaLabs',
        desc='Software, mobile app, website and AI development for US startups and small businesses. Senior team, live US client sites, calls in your morning and a fixed quote in 48 hours.',
        h1='Software, app and AI development for US businesses.',
-       lede='We build custom software, mobile apps, websites and AI agents for American startups and small businesses. You get one senior team, calls in your morning, and a fixed quote within 48 hours of your first message.',
-       why=[('ph-flag', 'We already ship for US brands', 'Wee Care Solutions in Pottsboro, Texas and the Stashfin kitchenware brand both run on sites we designed and built. You can open them and click around.'),
-            ('ph-clock', 'Your morning is our evening', 'Eastern time is 9.5 to 10.5 hours behind us. We hold calls between 8 and 11 am Eastern, and work continues while you sleep, so feedback you send at night is often done by morning.'),
-            ('ph-currency-dollar', 'Fixed price for a fixed scope', 'You get a written scope, a timeline with milestones and one price. No open-ended hourly billing on a first project.'),
+       lede='We build custom software, mobile apps, websites and AI agents for American startups and small businesses. Calls happen in your morning, and a fixed quote arrives within 48 hours of your brief.',
+       why=[('ph-flag', 'We already work with US brands', 'Wee Care Solutions in Pottsboro, Texas and the Stashfin kitchenware brand both run on sites we designed and built. You can open them and click around.'),
+            ('ph-clock', 'Your morning is our evening', 'Eastern time is 9.5 to 10.5 hours behind us. We hold calls between 8 and 11 am Eastern. Feedback you send at the end of your day is often done by the next morning.'),
+            ('ph-currency-dollar', 'Fixed price for a fixed scope', 'You get a written scope, a timeline with milestones and one price, so a first project never runs on open-ended hourly billing.'),
             ('ph-git-branch', 'You own everything', 'Source code, design files, domains and cloud accounts sit in your name. Weekly demo links show progress as it happens.'),
-            ('ph-robot', 'AI where it pays', 'AI agents, chatbots and automation built on OpenAI, Anthropic or open models, with a short pilot first so you see results before you commit.'),
+            ('ph-robot', 'AI with a pilot first', 'We build AI agents and chatbots on OpenAI, Anthropic or open models. A short pilot shows you results before you pay for the full build.'),
             ('ph-chat-circle-dots', 'One team, start to finish', 'The people on your discovery call are the people who design, build and support the product.')],
        tz='Eastern time is 9.5 hours behind India in summer and 10.5 hours in winter. Pacific time is 12.5 to 13.5 hours behind. In practice we overlap with your morning, and you get updates at the start of your day.',
        services=['custom-software-development', 'mobile-app-development', 'ai-integrated-automation', 'saas-product-development', 'website-design-development', 'ecommerce-solutions'],
        law_h='Contracts, data and compliance for US clients',
        law='''<p>We sign your NDA before we see anything sensitive, and the contract assigns all intellectual property to your company. The US has no single federal privacy law, so we build to the rules that apply to you: California's CCPA and CPRA if you collect data from California residents, HIPAA safeguards if you handle health information, and PCI DSS rules by keeping card data with Stripe or your payment provider rather than on your servers.</p>
 <p>We host in a US region on AWS, Google Cloud, Azure or Vercel, in your account. Accessibility matters too: we design to WCAG 2.2 AA so your site works for every visitor and stands up better to ADA complaints.</p>''',
-       faq=[('Why hire a team in India instead of a US agency?', 'Cost is the obvious reason. [Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/), based on 5,302 freelance developers, puts average rates at $82 to $130 an hour in the US and Canada, against $25 to $60 for senior freelancers in India. The real test is delivery: ask any offshore team for live work, references and how they handle time zones. We show you all three before you pay anything.'),
+       faq=[('Why hire a team in India instead of a US agency?', 'Cost, mostly. [Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/), based on 5,302 freelance developers, puts average rates at $82 to $130 an hour in the US and Canada, against $25 to $60 for senior freelancers in India. Before you hire any offshore team, ask for live work you can open and how they handle time zones. We show you both before you pay anything.'),
                 ('Can you work with our in-house developers?', 'Yes. We can join your GitHub, Jira or Linear, follow your code review process and work as an extra squad, or take one product end to end.'),
                 ('How do payments work?', 'Usually a deposit to start, then milestone payments as each part is delivered and approved. We invoice in US dollars.'),
                 ('Do you sign NDAs and assign IP?', 'Yes. We sign your NDA before the first detailed call, and the contract assigns all code, designs and content to you.')]),
@@ -901,16 +961,16 @@ MARKETS = [
        lede='We design and build web platforms, mobile apps, websites and AI automation for UK startups, agencies and SMEs. Our working day overlaps yours by four to five hours, and every project starts with a fixed quote.',
        why=[('ph-clock', 'A real overlap with your day', 'We are 4.5 hours ahead of the UK in summer and 5.5 in winter. Your morning and lunchtime are our afternoon, so stand-ups and reviews happen live.'),
             ('ph-shield-check', 'UK GDPR from day one', 'We sign a data processing agreement, keep personal data in a UK or EU region, and use the ICO transfer mechanisms when our team needs access.'),
-            ('ph-handshake', 'White label for agencies', 'UK agencies use us as their build team. We work under your brand, in your tools, and never contact your client unless you want us to.'),
-            ('ph-currency-gbp', 'Quotes in pounds', 'Written scope, milestones and a fixed price in GBP. No surprises on the invoice.'),
+            ('ph-handshake', 'White label for agencies', 'We can be the build team behind your agency. We work under your brand, in your tools, and never contact your client unless you ask us to.'),
+            ('ph-currency-gbp', 'Quotes in pounds', 'You get a written scope, milestones and a fixed price in GBP, and the invoice matches it.'),
             ('ph-git-branch', 'You own the code', 'Repositories, design files and hosting accounts are in your name from the first commit.'),
             ('ph-robot', 'AI and automation', 'AI agents, chatbots and workflow automation that take repeat work off your team, starting with a short paid pilot.')],
        tz='The UK is 4.5 hours behind India during British Summer Time and 5.5 hours behind in winter. A 9 am start in London is 1:30 or 2:30 pm for us, so we share the whole of your morning and early afternoon.',
        services=['custom-software-development', 'website-design-development', 'mobile-app-development', 'ai-integrated-automation', 'ecommerce-solutions', 'dedicated-account-management'],
        law_h='Contracts, data and UK GDPR',
-       law='''<p>Personal data of UK residents falls under the UK GDPR and the Data Protection Act 2018, and cookies and marketing emails under PECR. India does not have a UK adequacy decision, so when our team needs access to personal data we sign the ICO's International Data Transfer Agreement or the UK Addendum to the EU Standard Contractual Clauses. Better still, the data itself stays in a UK region such as AWS London, in your account.</p>
+       law='''<p>Personal data of UK residents falls under the UK GDPR and the Data Protection Act 2018, and cookies and marketing emails under PECR. India does not have a UK adequacy decision, so when our team needs access to personal data we sign the ICO's International Data Transfer Agreement or the UK Addendum to the EU Standard Contractual Clauses. We also keep the data itself in a UK region such as AWS London, in your account.</p>
 <p>The contract assigns all intellectual property to you, we sign your NDA before the first detailed call, and we invoice in pounds.</p>''',
-       faq=[('Can you work as a white-label partner for our agency?', 'Yes, it is one of the most common ways UK agencies work with us. You stay the client contact, and we design and build under your brand.'),
+       faq=[('Can you work as a white-label partner for our agency?', 'Yes. You stay the client contact, and we design and build under your brand.'),
                 ('How do you handle UK GDPR?', 'We sign a data processing agreement, keep production data in a UK or EU region, limit who can access it, and use the ICO transfer agreement for any access from India.'),
                 ('How much cheaper is this than a UK agency?', '[Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/) puts senior freelance developers at $78 to $125 an hour in the UK and $25 to $60 in India. Your saving depends on the project, so we give you a fixed quote you can compare like for like.'),
                 ('Will we have the same people throughout?', 'Yes. The team on your discovery call stays on the project.')]),
@@ -930,7 +990,7 @@ MARKETS = [
        law_h='Contracts, data and the Privacy Act',
        law='''<p>If your business is covered by the Privacy Act 1988, the Australian Privacy Principles apply to how personal information is collected, stored and sent overseas. APP 8 makes you responsible for overseas recipients, so we sign a data handling agreement, keep production data in an Australian cloud region in your account, and limit access to the people who need it. We also design so you can meet the Notifiable Data Breaches scheme if something goes wrong.</p>
 <p>All intellectual property is assigned to you, we sign your NDA before the first detailed call, and invoices are in Australian dollars.</p>''',
-       faq=[('Can you build our app for both iPhone and Android?', 'Yes. Most clients choose Flutter or React Native, so one codebase runs on both platforms. We also take the app through App Store and Google Play review.'),
+       faq=[('Can you build our app for both iPhone and Android?', 'Yes. Flutter or React Native suits most projects, since one codebase runs on both. We also take the app through App Store and Google Play review.'),
                 ('Can our data stay in Australia?', 'Yes. We set up hosting in the AWS, Azure or Google Cloud Sydney or Melbourne regions, in your account.'),
                 ('How do meetings work across the time difference?', 'We hold calls in your afternoon, which is our morning. Written updates and demo links arrive before you start your next day.'),
                 ('How do payments work?', 'A deposit to start, then milestone payments as each part is approved. We invoice in AUD.')]),
@@ -943,14 +1003,14 @@ MARKETS = [
             ('ph-shield-check', 'GDPR built in', 'Data processing agreements, Standard Contractual Clauses for any access from India, and production data kept in an EU region in your account.'),
             ('ph-wheelchair', 'Accessibility Act ready', 'We design to WCAG 2.2 AA, which helps online stores and digital services meet the European Accessibility Act.'),
             ('ph-currency-eur', 'Fixed price in EUR', 'Written scope, milestones and one price in euros.'),
-            ('ph-translate', 'Multilingual by default', 'Sites and apps built for several languages and currencies from the start, not bolted on later.'),
+            ('ph-translate', 'Several languages', 'We plan sites and apps for more than one language and currency from the start.'),
             ('ph-git-branch', 'You own the code', 'Repositories, designs and cloud accounts are in your name from the first day.')],
        tz='Central European Time (Berlin, Amsterdam, Paris) is 3.5 hours behind India in summer and 4.5 hours in winter. Ireland and Portugal follow UK time, 4.5 to 5.5 hours behind. A 9 am start in Berlin is 12:30 or 1:30 pm for us.',
        services=['custom-software-development', 'saas-product-development', 'ecommerce-solutions', 'website-design-development', 'ai-integrated-automation', 'mobile-app-development'],
        law_h='Contracts, data and GDPR',
        law='''<p>Personal data of people in the EU is covered by the GDPR. India has no EU adequacy decision, so when our team needs access we sign the European Commission's Standard Contractual Clauses alongside a data processing agreement. Production data stays in an EU region such as Frankfurt, Dublin or Amsterdam, in your cloud account.</p>
 <p>The European Accessibility Act has applied since 28 June 2025 to many online shops and digital services, so we design and test to WCAG 2.2 AA. All intellectual property is assigned to you, and invoices are in euros.</p>''',
-       faq=[('Which European countries do you work with?', 'Any of them. Most enquiries come from Germany, the Netherlands, Ireland and France, and we work in English.'),
+       faq=[('Which European countries do you work with?', 'Any of them. We work in English, and we can build your site or app in the languages your customers speak.'),
                 ('How do you handle GDPR when the team is in India?', 'We sign a data processing agreement and the EU Standard Contractual Clauses, keep production data in an EU region, and limit access to named people.'),
                 ('Can you build multilingual sites and stores?', 'Yes. We set up language and currency handling from the start, with translations you or your agency supply.'),
                 ('How is this different from a nearshore team in Eastern Europe?', '[Arc\'s 2026 rate guide](https://arc.dev/employer-blog/how-much-do-freelance-developers-cost-around-the-world-2024/) puts average freelance rates at $40 to $85 an hour in Eastern Europe and $22 to $55 in South Asia. You lose an hour or two of overlap. We suggest comparing fixed quotes for the same scope.')]),
@@ -959,10 +1019,10 @@ MARKETS = [
        desc='Mobile app, website, ecommerce and AI development for businesses in Dubai, Abu Dhabi and across the UAE. Arabic and English, near-full working-day overlap, fixed quote in 48 hours.',
        h1='Mobile app, website and AI development for Dubai and the UAE.',
        lede='We build mobile apps, websites, online stores and AI chatbots for businesses in Dubai, Abu Dhabi and Sharjah. We are only 1.5 hours ahead of you, we build in Arabic and English, and every project starts with a fixed quote in AED.',
-       why=[('ph-clock', 'Almost the same working day', 'The UAE is 1.5 hours behind India, with no daylight saving. Your whole Monday to Friday is our working day too.'),
+       why=[('ph-clock', 'Almost the same working day', 'The UAE is 1.5 hours behind India, with no daylight saving. You work Monday to Friday, and so do we.'),
             ('ph-translate', 'Arabic and English', 'Right-to-left layouts, Arabic typography and bilingual content built in from the first screen.'),
-            ('ph-whatsapp-logo', 'WhatsApp-first', 'Customers in the UAE live on WhatsApp. We build WhatsApp ordering, booking and support bots on the official Business API.'),
-            ('ph-storefront', 'Stores that sell', 'Ecommerce sites with local payment gateways, cash on delivery and courier integrations.'),
+            ('ph-whatsapp-logo', 'WhatsApp-first', 'Customers in the UAE expect to reach you on WhatsApp. We build WhatsApp ordering, booking and support bots on the official Business API.'),
+            ('ph-storefront', 'Online stores', 'Ecommerce sites with local payment gateways, cash on delivery and courier integrations.'),
             ('ph-currency-circle-dollar', 'Fixed price in AED', 'A written scope, clear milestones and a fixed price in dirhams.'),
             ('ph-robot', 'AI chatbots and agents', 'AI assistants for real estate, clinics, retail and services that answer in Arabic and English and pass hot leads to your team.')],
        tz='The UAE runs on Gulf Standard Time (UTC+4) all year, 1.5 hours behind India. Since 2022 the UAE works Monday to Friday, the same week as us, so nearly the whole working day overlaps.',
@@ -974,32 +1034,56 @@ MARKETS = [
                 ('Can you integrate UAE payment gateways?', 'Yes. We connect the gateway your bank or provider supports, plus Apple Pay, Google Pay and cash on delivery where you need them.'),
                 ('Do you work with businesses in Abu Dhabi and Sharjah too?', 'Yes, anywhere in the UAE and the wider GCC. Projects run online, with calls in your working hours.'),
                 ('How long does a mobile app take?', 'A first version usually takes 10 to 16 weeks, depending on features. You get a timeline with milestones in the fixed quote.')]),
+  dict(url='/software-development-company-india', code='IN', country='India', short='India', flag='IN',
+       title='Software Development Company in India | QivaLabs',
+       desc='Software development company in Udaipur, India: websites from ₹25,000, apps, ERP, WhatsApp bots and Shopify stores. Fixed quote in rupees within 48 hours.',
+       h1='Software development company in India for growing businesses.',
+       lede='We build websites, mobile apps, online stores, ERP and WhatsApp automation for Indian businesses, from our office in Udaipur. Quotes are in rupees and arrive within 48 hours, and you can talk to us in Hindi or English.',
+       why=[('ph-currency-inr', 'Fixed price in rupees', 'You get a written scope and one price. If something will cost extra, you hear about it before we build it.'),
+            ('ph-credit-card', 'UPI and GST built in', 'Stores and billing systems come with UPI, cards, net banking and GST invoices. We are a registered Razorpay reseller partner, so we can help with the account too.'),
+            ('ph-whatsapp-logo', 'WhatsApp automation', 'Order updates, payment reminders and customer replies on the official WhatsApp Business API, in Hindi and English.'),
+            ('ph-storefront', 'Ready products', 'QivaPOS for restaurants, Qiva ERP and Qiva HR can cost less than building from scratch. We tell you when one of them is enough.'),
+            ('ph-git-branch', 'You own the code', 'The code, domain and hosting accounts are in your name, so you are never stuck with us.'),
+            ('ph-phone', 'Easy to reach', 'Call or WhatsApp +91 72318 73730 during the day and you speak to someone who works on your project.')],
+       tz='We are in Udaipur, Rajasthan, and work across India online. Calls, WhatsApp and video meetings all happen in normal Indian working hours, and we can meet in person in Udaipur.',
+       services=['website-design-development', 'ecommerce-solutions', 'mobile-app-development', 'crm-erp-solutions', 'business-automation', 'ai-integrated-automation'],
+       law_h='Contracts, data and Indian rules',
+       law='''<p>The Digital Personal Data Protection Act, 2023 covers how you collect and use personal data. We design forms, consent and data storage with it in mind, and can host your system in a Mumbai cloud region. Lenders have extra rules from the RBI, which we cover on our <a href="/services/loan-origination-software">loan origination software</a> page.</p>
+<p>The contract lists what we will deliver, the milestones and the payment dates, and assigns the code to you. We sign your NDA before the first detailed call if you need one.</p>''',
+       faq=[('Do you only work with businesses in Udaipur?', 'No. We work with businesses anywhere in India. Most work happens on calls, WhatsApp and shared links.'),
+                ('Can you build software in Hindi?', 'Yes. Websites, apps, bills and WhatsApp bots can work in Hindi and English.'),
+                ('Do you have ready-made billing or ERP software?', 'Yes. [QivaPOS](/qivapos) is for restaurants, and [Qiva ERP](/qiva-erp) covers accounts, stock and sales for hotels, shops and other businesses.'),
+                ('How do payments work?', 'You pay an advance to start, then for each milestone once you have approved it.')]),
 ]
 
 def market_cost_faq(m):
     c = m['code']
-    where = {'US': 'the US', 'GB': 'the UK', 'EU': 'Europe', 'AU': 'Australia', 'AE': 'Dubai and the UAE'}[c]
+    where = {'US': 'the US', 'GB': 'the UK', 'EU': 'Europe', 'AU': 'Australia', 'AE': 'Dubai and the UAE', 'IN': 'India'}[c]
     w = pricing.table()['website-design-development'][c][0]
     a = pricing.table()['mobile-app-development'][c][0]
     e = pricing.table()['ecommerce-solutions'][c][0]
     ai = pricing.table()['ai-integrated-automation'][c][0]
     return ('How much does a website or app cost in %s with QivaLabs?' % where,
-            'Business websites start at %s, online stores at %s, mobile apps at %s and AI chatbots or agents at %s. Every project gets a written scope and a fixed quote within 48 hours. The pricing page lists all 31 services.'
-            % (pricing.fmt(w, c), pricing.fmt(e, c), pricing.fmt(a, c), pricing.fmt(ai, c)))
+            'Business websites start at %s, online stores at %s, mobile apps at %s and AI chatbots or agents at %s. You get a written scope and a fixed quote within 48 hours. [See all 31 prices](%s).'
+            % (pricing.fmt(w, c), pricing.fmt(e, c), pricing.fmt(a, c), pricing.fmt(ai, c), geo.REGIONS[c]['pricing']))
 
 def hero_facts(m):
     c = m['code']
     px = lambda s: pricing.fmt(pricing.table()[s][c][0], c)
+    if c == 'IN':
+        return 'Websites from %s, online stores from %s, apps from %s. <a href="/pricing/india">See all prices for India</a>.' % (px('website-design-development'), px('ecommerce-solutions'), px('mobile-app-development'))
     return ('Websites from %s, online stores from %s, apps from %s. Live client sites: <a href="https://weecaresolution.com" rel="noopener">Wee Care Solutions</a> and <a href="https://stashfinltd.com" rel="noopener">Stashfin</a>.'
             % (px('website-design-development'), px('ecommerce-solutions'), px('mobile-app-development')))
 
 def market_page(m):
     why = ''.join(f'<div class="card" data-reveal><span class="card__icon"><i class="ph-bold {ic}" aria-hidden="true"></i></span><h3 class="mt-3">{esc(t)}</h3><p class="mt-2">{esc(b)}</p></div>' for ic, t, b in m['why'])
     svcs = ''.join(f'<a class="card product" href="/services/{s}" data-reveal><h3>{esc(service_pages.BY_SLUG[s]["name"])}</h3><p class="price-line mt-2">{esc(pricing.label(s, m["code"]))}</p><span class="tag tag--lime mt-2">See the service</span></a>' for s in m['services'])
-    work = '\n'.join(work_card(p, i + 1) for i, p in enumerate([x for s in INTL_WORK for x in PROJECTS if x['slug'] == s]))
+    work = '\n'.join(work_card(p, i + 1) for i, p in enumerate([x for s in (INDIA_WORK if m['code'] == 'IN' else INTL_WORK) for x in PROJECTS if x['slug'] == s]))
+    work_h = 'Work and products for India' if m['code'] == 'IN' else 'Live work for clients outside India'
     faq = ''.join(f'<details class="card" data-reveal><summary style="cursor:pointer;font-family:var(--font-heading);font-weight:700;">{esc(q)}</summary><p class="mt-2">{service_pages.rich(a)}</p></details>' for q, a in [market_cost_faq(m)] + m['faq'])
+    guides = '<a href="/blog/custom-software-development-cost-india-2026">custom software cost in India</a> and <a href="/blog/crm-vs-erp-which-does-your-business-need">CRM vs ERP</a>' if m['code'] == 'IN' else '<a href="/blog/outsourcing-software-development-to-india-guide">outsourcing software development to India</a> and <a href="/blog/app-development-cost-2026">app development cost in 2026</a>'
     others = ' · '.join(f'<a href="{x["url"]}">{x["short"]}</a>' for x in MARKETS if x['url'] != m['url'])
-    return f'''    <section class="hero">
+    return f'''    <section class="hero" data-region-fixed="{m['code']}">
       <div class="container hero__content">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{esc(m['short'])}</span></nav>
         <span class="eyebrow" data-reveal>Region select: {esc(m['short'])}</span>
@@ -1012,26 +1096,26 @@ def market_page(m):
     </section>
     <section class="section">
       <div class="container">
-        <div class="section-head" data-reveal><span class="eyebrow">Why us</span><h2 class="mt-3">Why {esc(m['short'])} companies work with us.</h2></div>
+        <div class="section-head" data-reveal><span class="eyebrow">Why us</span><h2 class="mt-3">What do you get when you work with us?</h2></div>
         <div class="grid grid--3" data-reveal-group>{why}</div>
       </div>
     </section>
     <section class="section section--deep">
       <div class="container" style="max-width:56rem;">
-        <div class="section-head" data-reveal><span class="eyebrow">Time zones</span><h2 class="mt-3">How our hours line up with yours.</h2></div>
+        <div class="section-head" data-reveal><span class="eyebrow">Time zones</span><h2 class="mt-3">How do our hours line up with yours?</h2></div>
         <p class="lede" data-reveal>{esc(m['tz'])}</p>
         <p class="mt-3" data-reveal>Full table on the <a href="/contact">contact page</a>.</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="section-head" data-reveal><span class="eyebrow">Most requested</span><h2 class="mt-3">What {esc(m['short'])} clients ask us to build.</h2></div>
+        <div class="section-head" data-reveal><span class="eyebrow">Most requested</span><h2 class="mt-3">What can we build for you, and from what price?</h2></div>
         <div class="grid grid--3" data-reveal-group>{svcs}</div>
       </div>
     </section>
     <section class="section section--alt" id="work">
       <div class="container">
-        <div class="section-head" data-reveal><span class="eyebrow">Overseas clients</span><h2 class="mt-3">Live work for clients outside India.</h2><p>Hover a preview to pause it. Click to read the case study.</p></div>
+        <div class="section-head" data-reveal><span class="eyebrow">Our work</span><h2 class="mt-3">{work_h}</h2><p>Hover a preview to pause it. Click to read the case study.</p></div>
         <div class="work-grid">
 {work}
         </div>
@@ -1041,12 +1125,12 @@ def market_page(m):
       <div class="container" style="max-width:56rem;">
         <div class="section-head" data-reveal><span class="eyebrow">The fine print</span><h2 class="mt-3">{esc(m['law_h'])}</h2></div>
         <div class="prose" data-reveal>{m['law']}
-<p>Want the numbers first? Read our guides to <a href="/blog/outsourcing-software-development-to-india-guide">outsourcing software development to India</a> and <a href="/blog/app-development-cost-2026">app development cost in 2026</a>.</p></div>
+<p>For the numbers, see <a href="{geo.REGIONS[m['code']]['pricing']}">{esc(geo.REGIONS[m['code']]['pricingLabel'])}</a>, or read our guides to {guides}.</p></div>
       </div>
     </section>
     <section class="section section--alt">
       <div class="container" style="max-width:56rem;">
-        <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2 class="mt-3">Questions {esc(m['short'])} clients ask.</h2></div>
+        <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2 class="mt-3">Questions from businesses in {esc(geo.REGIONS[m['code']]['name'])}</h2></div>
         <div class="stack">{faq}</div>
         <p class="mt-4" style="font-size:.95rem;">Other regions: {others}</p>
       </div>
@@ -1060,15 +1144,15 @@ def market_ld(m):
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": service_pages.plain(a)}} for q, a in [market_cost_faq(m)] + m['faq']]}]
 
 def regions_section():
-    cards = ''.join(f'<a class="card product" href="{m["url"]}" data-reveal><span class="pixel" style="font-size:.7rem;color:var(--lime);">REGION {i + 1:02d}</span><h3 class="mt-2">{esc(m["short"])}</h3><p>{esc(m["tz"].split(". ")[0])}.</p></a>' for i, m in enumerate(MARKETS))
-    cards += '<a class="card product" href="/contact" data-reveal><span class="pixel" style="font-size:.7rem;color:var(--pink);">ANYWHERE ELSE</span><h3 class="mt-2">Somewhere else?</h3><p>We work fully online. Send a brief and we will find hours that suit you.</p></a>'
+    cards = ''.join(f'<a class="card product" href="{m["url"]}" data-region-card="{m["code"]}" data-reveal><span class="pixel" style="font-size:.7rem;color:var(--lime);">REGION {i + 1:02d}</span><h3 class="mt-2">{esc(m["short"])}</h3><p>{esc(m["tz"].split(". ")[0])}.</p></a>' for i, m in enumerate(MARKETS))
+    cards += '<a class="card product" href="/contact" data-reveal><span class="pixel" style="font-size:.7rem;color:var(--pink);">ANYWHERE ELSE</span><h3 class="mt-2">Another country</h3><p>Send a brief and we will find hours that suit you.</p></a>'
     return f'''
-    <section class="section section--deep">
+    <section class="section section--deep" id="regions">
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Choose your region</span>
-          <h2 class="mt-3">Built in India. Shipped worldwide.</h2>
-          <p>Most of our clients are in the USA, UK, Australia, Europe and the UAE, as well as India. Pick your region to see how the time difference works, how contracts are handled and what we've shipped there.</p>
+          <h2 class="mt-3">Where do you do business?</h2>
+          <p>We build in India for clients around the world. Your region's page covers working hours, contracts, privacy law and prices.</p>
         </div>
         <div class="grid grid--3" data-reveal-group>{cards}</div>
       </div>
@@ -1101,10 +1185,10 @@ def extract(s, pat, flags=re.S):
 def build():
     posts = load_posts()
     written = []
-    skip = {'index.html', '404.html', 'portfolio/index.html', 'qiva-erp.html', 'qiva-hr.html'}
+    skip = {'index.html', '404.html', 'pricing.html', 'portfolio/index.html', 'qiva-erp.html', 'qiva-hr.html'}
     for f in sorted(ROOT.rglob('*.html')):
         rel = f.relative_to(ROOT).as_posix()
-        if rel.startswith(('node_modules/', 'tools/', 'blog/', 'server/', 'content/', 'qivapos/', 'services/')) or rel in skip or '/' + rel[:-5] in [m['url'] for m in MARKETS]: continue
+        if rel.startswith(('node_modules/', 'tools/', 'blog/', 'server/', 'content/', 'qivapos/', 'services/', 'pricing/')) or rel in skip or '/' + rel[:-5] in [m['url'] for m in MARKETS]: continue
         s = f.read_text()
         main = extract(s, r'<main id="main">\n?(.*?)\n?\s*</main>')
         if not main: print('no main', rel); continue
@@ -1159,9 +1243,15 @@ def build():
     (sdir / 'index.html').write_text(page(url, title, desc, main, lds)); written.append(url)
     url, title, desc, main, lds = service_pages.pricing_page()
     (ROOT / 'pricing.html').write_text(page(url, title, desc, main, lds)); written.append(url)
+    (ROOT / 'pricing').mkdir(exist_ok=True)
+    for code in geo.PRICING:
+        url, title, desc, main, lds = service_pages.pricing_page(code)
+        (ROOT / (url.strip('/') + '.html')).write_text(page(url, title, desc, main, lds)); written.append(url)
+    (ROOT / 'assets' / 'js' / 'geo-data.js').write_text('/* Built by tools/site.py from tools/geo.py. Do not edit. */\nwindow.QIVA_GEO = ' + json.dumps(dict(geo.REGIONS, XX=geo.OTHER), ensure_ascii=False, separators=(',', ':')) + ';\n')
+    (ROOT / (INDEXNOW_KEY + '.txt')).write_text(INDEXNOW_KEY)
     # home
     ld_home = [ORG, {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "QivaLabs", "publisher": {"@id": SITE + "/#org"}},
-               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
+               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": service_pages.plain(a)}} for q, a in FAQ]}]
     (ROOT / 'index.html').write_text(page('/', 'Software, App & Website Development Company | QivaLabs',
         'QivaLabs builds custom software, mobile apps, websites and AI agents for startups and businesses in the USA, UK, Australia, Europe and Dubai. Senior team, live overseas client work, fixed quote in 48 hours.', home(posts), ld_home))
     written.insert(0, '/')
@@ -1204,7 +1294,7 @@ def build():
     </section>'''
     (ROOT / '404.html').write_text(page('/404', 'Page not found | QivaLabs', 'This page could not be found.', nf, robots='noindex, follow'))
     # sitemap
-    pri = lambda u: '1.0' if u == '/' else ('0.9' if u in ('/services', '/pricing', '/portfolio', '/contact', '/blog') or u in TITLES or u in GLOBAL_TITLES or u in [m['url'] for m in MARKETS] else ('0.8' if u.startswith(('/services/', '/blog/')) else '0.6'))
+    pri = lambda u: '1.0' if u == '/' else ('0.9' if u in ('/services', '/pricing', '/portfolio', '/contact', '/blog') or u in TITLES or u in GLOBAL_TITLES or u in [m['url'] for m in MARKETS] else ('0.8' if u.startswith(('/services/', '/blog/', '/pricing/')) else '0.6'))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     seen = set()
     for u in written:
@@ -1214,20 +1304,23 @@ def build():
         lm = f'<lastmod>{lastmod[u]}</lastmod>' if u in lastmod else ''
         sm.append(f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc>{lm}<priority>{pri(u)}</priority></url>')
     sm.append('</urlset>'); (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
-    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /demo/\n\nSitemap: {SITE}/sitemap.xml\n')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /demo/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
     # llms.txt
     lines = ['# QivaLabs', '', '> ' + ENTITY + ' Contact: ' + EMAIL + ', ' + PHONE + '.', '',
              '## Facts',
              '- Legal name: QivaLabs LLP. Also written: QivaLabs.',
              '- Founders: Rajamuddin (Founder and CTO) and Arman Hussain (Founder and CEO).',
              '- Partner status: Shopify Partner, Razorpay Reseller Partner, enrolled in Meta\'s Partner Program as an agency, DPIIT-recognised startup (Government of India).',
+             '- Languages: English and Hindi. Works online with clients in any country.',
+             '- Prices are set per country. The pages under Prices list all 31 services in local currency.',
              '- Quotes: written scope and fixed quote within 48 hours of a brief. NDA before the first detailed call. Code and IP assigned to the client.',
              '- Live client sites: https://weecaresolution.com (kitchen appliances, Texas), https://stashfinltd.com (kitchen appliances, USA), https://storaazi.com (beauty catalogue).',
              '', '## Key pages']
     for u in ['/services', '/pricing', '/portfolio', '/blog', '/about', '/contact']: lines.append(f'- [{u.strip("/").title()}]({SITE}{u})')
+    lines += ['', '## Prices'] + [f"- [Prices in {p['place']}]({SITE}/pricing/{p['slug']}): websites from {pricing.fmt(pricing.table()['website-design-development'][c][0], c)}, online stores from {pricing.fmt(pricing.table()['ecommerce-solutions'][c][0], c)}, mobile apps from {pricing.fmt(pricing.table()['mobile-app-development'][c][0], c)}, AI agents from {pricing.fmt(pricing.table()['ai-integrated-automation'][c][0], c)}" for c, p in geo.PRICING.items()]
     lines += ['', '## Regions'] + [f'- [{m["h1"].rstrip(".")}]({SITE}{m["url"]})' for m in MARKETS]
     lines += ['', '## Products'] + [f'- [{n}]({SITE}{u})' for u, n in [('/qivapos', 'QivaPOS restaurant POS'), ('/qivapos/online', 'QivaPOS Online software'), ('/qivapos/devices', 'QivaPOS devices and printer'), ('/qiva-erp', 'Qiva ERP'), ('/qiva-hr', 'Qiva HR')]]
-    lines += ['', '## Services and starting prices'] + [f"- [{x['name']}]({SITE}/services/{x['slug']}): {pricing.label(x.get('price_as', x['slug']), 'US')}, {pricing.label(x.get('price_as', x['slug']), 'IN')} in India" for x in service_pages.SERVICES + service_pages.SPECIALIST] + ['', '## Articles'] + [f'- [{p["title"]}]({SITE}/blog/{p["slug"]}): {p["description"]}' for p in posts]
+    lines += ['', '## Services (US starting prices)'] + [f"- [{x['name']}]({SITE}/services/{x['slug']}): {x['card']} {pricing.label(x.get('price_as', x['slug']), 'US')}." for x in service_pages.SERVICES + service_pages.SPECIALIST] + ['', '## Articles'] + [f'- [{p["title"]}]({SITE}/blog/{p["slug"]}): {p["description"]}' for p in posts]
     (ROOT / 'llms.txt').write_text('\n'.join(lines) + '\n')
     print('pages', len(written), 'posts', len(posts))
 

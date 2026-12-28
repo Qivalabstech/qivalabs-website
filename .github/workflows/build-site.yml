@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,3 +41,9 @@ jobs:
           git commit -m "Rebuild site after content change"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Tell Bing which pages changed
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          sleep 120
+          python3 tools/indexnow.py

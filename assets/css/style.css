@@ -646,3 +646,26 @@ img, video, canvas, iframe { max-width: 100%; }
 #rajamuddin, #arman-hussain { scroll-margin-top: 200px; }
 .service-layout > * { min-width: 0; }
 .hero__content p + .float-badges { margin-top: 1rem; }
+
+/* country strip above the footer, and country-aware cards */
+.geo-strip { border-top: 1px solid var(--line); background: var(--panel); padding: 1.1rem 0; }
+.geo-strip .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; }
+.geo-strip p { font-size: .95rem; margin: 0; }
+.geo-strip .cluster { font-size: .9rem; gap: .6rem 1.1rem; }
+[data-region-card].is-mine { border-color: var(--lime); }
+[data-only][hidden] { display: none !important; }
+.price-table--list { min-width: 640px; }
+.price-table--list tbody th { width: 28%; }
+.price-table--list tbody th a { color: var(--text); }
+.price-table--list tbody th a:hover { color: var(--lime); }
+.price-table--list td.price-what { font-family: var(--font-body); font-weight: 400; font-size: .92rem; white-space: normal; color: var(--text-soft); }
+@media (max-width: 760px) {
+  /* price list: name and price on one line, what it covers underneath */
+  .price-table--list { min-width: 0; display: block; }
+  .price-table--list thead { display: none; }
+  .price-table--list tbody { display: block; }
+  .price-table--list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; border-bottom: 1px solid var(--line); padding: .7rem 0; }
+  .price-table--list tbody th, .price-table--list td { width: auto; border: 0; padding: 0; }
+  .price-table--list td.price-what { grid-column: 1 / -1; order: 3; padding-top: .3rem; }
+  .price-table--list .price-cat { display: block; border: 0; padding: 1.3rem 0 .2rem; }
+}

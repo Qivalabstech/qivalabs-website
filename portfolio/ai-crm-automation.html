@@ -6,6 +6,7 @@
   <title>AI CRM Automation, Case Study | QivaLabs Portfolio</title>
   <meta name="description" content="AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths.">
   <link rel="canonical" href="https://www.qivalabs.com/portfolio/ai-crm-automation">
+  
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0B0B12">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -16,7 +17,7 @@
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Phosphor-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/phosphor-bold.css?v=20261209">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261229a">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261229b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI CRM Automation, Case Study | QivaLabs Portfolio">
   <meta property="og:description" content="AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths.">
@@ -28,11 +29,11 @@
   <meta name="twitter:title" content="AI CRM Automation, Case Study | QivaLabs Portfolio">
   <meta name="twitter:description" content="AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths.">
   <meta name="twitter:image" content="https://www.qivalabs.com/assets/img/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"AI CRM Automation","description":"AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths.","creator":{"@type":"ProfessionalService","name":"QivaLabs LLP","url":"https://www.qivalabs.com"},"url":"https://www.qivalabs.com/portfolio/ai-crm-automation"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"AI CRM Automation","description":"An AI layer for Zoho, HubSpot and Freshdesk that reads each incoming query and decides who should answer it.","creator":{"@type":"ProfessionalService","name":"QivaLabs LLP","url":"https://www.qivalabs.com"},"url":"https://www.qivalabs.com/portfolio/ai-crm-automation"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.qivalabs.com/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.qivalabs.com/portfolio/"},{"@type":"ListItem","position":3,"name":"AI CRM Automation","item":"https://www.qivalabs.com/portfolio/ai-crm-automation"}]}</script>
   
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GGY1YX63Q"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,7 +89,7 @@
         <div data-reveal>
           <span class="eyebrow">AI Integration</span>
           <h1>AI CRM Automation</h1>
-          <p class="lede" style="color:var(--on-dark-soft);">AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths.</p>
+          <p class="lede" style="color:var(--on-dark-soft);">An AI layer for Zoho, HubSpot and Freshdesk that reads each incoming query and decides who should answer it.</p>
           <div class="cluster mt-3">
             <span class="tag" style="background:rgba(255,255,255,0.08);color:var(--on-dark);border-color:rgba(255,255,255,0.2);">LLM Integration</span><span class="tag" style="background:rgba(255,255,255,0.08);color:var(--on-dark);border-color:rgba(255,255,255,0.2);">CRM</span><span class="tag" style="background:rgba(255,255,255,0.08);color:var(--on-dark);border-color:rgba(255,255,255,0.2);">AI</span><span class="tag" style="background:rgba(255,255,255,0.08);color:var(--on-dark);border-color:rgba(255,255,255,0.2);">Python</span>
           </div>
@@ -102,11 +103,11 @@
       <div class="container grid grid--2">
         <div data-reveal class="card">
           <h2 class="h-sm">The challenge</h2>
-          <p class="mt-2">Support and sales teams using CRMs like Zoho, HubSpot, and Freshdesk were manually triaging every inbound query, deciding what could be auto-answered, what needed an agent's help, and what required escalation, which slowed response times and wasted agent capacity on queries a system could resolve on its own.</p>
+          <p class="mt-2">Support and sales teams were reading every message in Zoho, HubSpot or Freshdesk and deciding by hand what to do with it. Replies were slow, and agents spent time on questions a system could answer.</p>
         </div>
         <div data-reveal class="card" style="background:var(--teal-tint);border-color:rgba(255, 176, 32,0.25);">
           <h2 class="h-sm">The solution</h2>
-          <p class="mt-2">QivaLabs built an AI triage layer that sits in front of the CRM: incoming queries are classified by an LLM-based pipeline into three lanes, auto-resolved (answered directly), agent-assisted (drafted response for an agent to review), and human escalation (routed straight to a person), with the classification logic and integrations built in Python against each CRM's API.</p>
+          <p class="mt-2">We built a layer that sits in front of the CRM. A language model sorts each query into one of three lanes: answered automatically, drafted for an agent to check, or sent straight to a person. The sorting logic and the connections to each CRM's API are written in Python.</p>
         </div>
       </div>
     </section>
@@ -117,11 +118,11 @@
           <h2 class="h-sm">Technology used</h2>
           <div class="card__tags mt-3"><span class="tag">LLM integration (Claude/GPT-4)</span><span class="tag">Python</span><span class="tag">Zoho / HubSpot / Freshdesk APIs</span><span class="tag">Classification & routing pipeline</span></div>
           <h3 class="mt-4">QivaLabs' role</h3>
-          <p class="mt-2">AI pipeline design, CRM integrations, and productisation.</p>
+          <p class="mt-2">Design of the AI pipeline, the CRM integrations and turning it into a product.</p>
         </div>
         <div data-reveal class="card">
           <h2 class="h-sm">Outcome</h2>
-          <p class="mt-2">Built as a reusable B2B product layer, now offered as one of QivaLabs’ own AI automation services.</p>
+          <p class="mt-2">It's reusable across CRMs, and we now offer it as one of our AI automation services.</p>
           <p class="mt-3" style="font-size:0.85rem;color:var(--teal-dark);font-weight:600;"><i class="ph-bold ph-check" aria-hidden="true"></i> B2B SaaS product</p>
         </div>
       </div>
@@ -137,7 +138,7 @@
           <span class="tag">AI Product</span>
         </div>
         <h3 class="mt-2">WaitJI AI</h3>
-        <p style="font-size:0.92rem;margin-top:0.5rem;">India's first AI ad marketplace that monetises the idle wait time inside developer tools. A full-stack SaaS platform with publisher SDK, advertiser dashboard, and real-time impression delivery.</p>
+        <p style="font-size:0.92rem;margin-top:0.5rem;">An ad marketplace that pays developers for the time their tools spend loading, with an SDK for publishers and a dashboard for advertisers.</p>
         <div class="card__tags">
           <span class="tag tag--neutral">AI / ML</span><span class="tag tag--neutral">SaaS</span><span class="tag tag--neutral">Next.js</span><span class="tag tag--neutral">Node.js</span>
         </div>
@@ -162,7 +163,7 @@
           <span class="tag">Hospitality Website</span>
         </div>
         <h3 class="mt-2">Jharokha Haveli</h3>
-        <p style="font-size:0.92rem;margin-top:0.5rem;">Heritage boutique hotel website for a property in Udaipur with immersive full-screen design, room booking forms, and local area guides.</p>
+        <p style="font-size:0.92rem;margin-top:0.5rem;">A website for a heritage hotel in Udaipur, with full-screen photography, room pages, booking enquiries and a local guide.</p>
         <div class="card__tags">
           <span class="tag tag--neutral">Next.js</span><span class="tag tag--neutral">Tailwind CSS</span><span class="tag tag--neutral">UX Design</span><span class="tag tag--neutral">SEO</span>
         </div>
@@ -179,16 +180,22 @@
       </div>
     </section>
   </main>
+  <section class="geo-strip" aria-label="Your country">
+    <div class="container">
+      <p data-geo-text="strip">Prices and working hours on this site change with your country. Choose yours here.</p>
+      <div class="cluster"><label class="region-pick"><span>Prices for</span><select data-region-select aria-label="Show prices for region"><option value="US">United States (USD)</option><option value="GB">United Kingdom (GBP)</option><option value="EU">Europe (EUR)</option><option value="AU">Australia (AUD)</option><option value="AE">UAE (AED)</option><option value="IN">India (INR)</option></select></label><a href="/pricing" data-geo-link="pricing" data-geo-label>Prices by country</a><a href="/#regions" data-geo-link="market" data-geo-label>Countries we work with</a></div>
+    </div>
+  </section>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-cta" hidden>
-        <div><span class="eyebrow">Player 2 wanted</span><h3 class="mt-2">Got a project in mind? Let's build it.</h3><p class="mt-2">Tell us what you need. You get a clear scope and estimate within 48 hours.</p></div>
+        <div><span class="eyebrow">Player 2 wanted</span><h3 class="mt-2">Got a project in mind? Tell us about it.</h3><p class="mt-2">You get a written scope and a fixed quote within 48 hours.</p></div>
         <div class="cluster"><a href="/contact" class="btn btn--primary">Start a project <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
       </div>
       <div class="footer-grid">
         <div>
           <a href="/" class="brand"><img src="/assets/img/qivalabs-logo.svg" alt="QivaLabs" width="701" height="150"></a>
-          <p class="mt-3" style="max-width:34ch;font-size:.95rem;">Software, app, website and AI development company. Based in Udaipur, India, building for startups and businesses in the USA, UK, Australia, Europe and the UAE.</p>
+          <p class="mt-3" style="max-width:34ch;font-size:.95rem;">Software, app, website and AI development company based in Udaipur, India. We work with businesses in the USA, UK, Australia, Europe, the UAE and India.</p>
           <div class="social-row">
             <a href="https://www.instagram.com/qivalabs.ai/" aria-label="Instagram" rel="noopener"><i class="ph-bold ph-instagram-logo" aria-hidden="true"></i></a>
             <a href="https://www.linkedin.com/company/qivalabs" aria-label="LinkedIn" rel="noopener"><i class="ph-bold ph-linkedin-logo" aria-hidden="true"></i></a>
@@ -210,10 +217,10 @@
           <li><a href="/qivapos">QivaPOS</a></li><li><a href="/qiva-erp">Qiva ERP</a></li><li><a href="/qiva-hr">Qiva HR</a></li><li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 31 services</a></li><li><a href="/contact">Contact</a></li>
         </ul></div>
         <div><h4>Contact</h4><ul class="footer-links">
-          <li><a href="mailto:sales@qivalabs.com">sales@qivalabs.com</a></li><li><a href="tel:+917231873730">+91 72318 73730</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
+          <li><a href="mailto:sales@qivalabs.com">sales@qivalabs.com</a></li><li><a href="tel:+917231873730">+91 72318 73730</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a> · <a href="/software-development-company-india">India</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
         </ul></div>
       </div>
-      <div class="footer-partners"><span><i class="ph-bold ph-storefront" aria-hidden="true"></i>Shopify Partner</span><span><i class="ph-bold ph-credit-card" aria-hidden="true"></i>Razorpay Reseller Partner</span><span><i class="ph-bold ph-megaphone" aria-hidden="true"></i>Enrolled in Meta's Partner Program (Agency)</span><span><i class="ph-bold ph-seal-check" aria-hidden="true"></i>DPIIT-recognised startup</span></div>
+      <div class="footer-partners"><span><i class="ph-bold ph-storefront" aria-hidden="true"></i>Shopify Partner</span><span><i class="ph-bold ph-credit-card" aria-hidden="true"></i>Razorpay Reseller Partner</span><span><i class="ph-bold ph-megaphone" aria-hidden="true"></i>Enrolled in Meta's Partner Program (Agency)</span><span data-only="IN"><i class="ph-bold ph-seal-check" aria-hidden="true"></i>DPIIT-recognised startup</span></div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> QivaLabs LLP. All rights reserved.</span>
         <span><a href="/privacy-policy">Privacy policy</a> &nbsp;·&nbsp; <a href="/terms-of-service">Terms of service</a> &nbsp;·&nbsp; <span style="font-size:.8rem;opacity:.7;" title="Konami code">Try ↑ ↑ ↓ ↓ ← → ← → B A</span></span>
@@ -222,7 +229,8 @@
   </footer>
   <script defer src="/assets/js/vendor/gsap.min.js"></script>
   <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="/assets/js/main.js?v=20261229a"></script>
-  <script defer src="/assets/js/arcade.js?v=20261229a"></script>
+  <script defer src="/assets/js/geo-data.js?v=20261229b"></script>
+  <script defer src="/assets/js/main.js?v=20261229b"></script>
+  <script defer src="/assets/js/arcade.js?v=20261229b"></script>
 </body>
 </html>

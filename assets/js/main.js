@@ -263,29 +263,48 @@
   });
 
 
-  /* ---- Regional prices ------------------------------------------------------
-   * Every [data-price] element carries data-p-us, data-p-gb, data-p-eu,
-   * data-p-au, data-p-ae and data-p-in. The visitor's region comes from a saved
-   * choice, else their time zone; anything unknown falls back to US dollars.
+  /* ---- Country: prices, text and links --------------------------------------
+   * The visitor's region comes from, in order: the choice they made in the menu,
+   * the country Vercel sees for their IP address (/api/geo), then their time
+   * zone. The time zone answer shows at once and is corrected if the IP
+   * disagrees. Text comes from assets/js/geo-data.js (tools/geo.py). Pages for
+   * one country carry data-region-fixed and always show that country's prices.
+   * A trailing * ("US*") means: this region's prices, but neutral text, for
+   * countries outside the six we write for, such as Canada or New Zealand.
    */
   var REGIONS = ['US', 'GB', 'EU', 'AU', 'AE', 'IN'];
+  var COUNTRY_REGION = { GB: 'GB', GG: 'GB', JE: 'GB', IM: 'GB', AU: 'AU', NZ: 'AU*', IN: 'IN', US: 'US', AE: 'AE', SA: 'AE*', QA: 'AE*', KW: 'AE*', BH: 'AE*', OM: 'AE*' };
+  'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH'.split(' ').forEach(function (c) { COUNTRY_REGION[c] = 'EU'; });
+  var GEO = window.QIVA_GEO || {};
+  var fixedEl = document.querySelector('[data-region-fixed]');
+  var fixed = fixedEl ? fixedEl.getAttribute('data-region-fixed') : null;
+
+  function store(kind, key, val) {
+    try {
+      if (val === undefined) return window[kind].getItem(key);
+      window[kind].setItem(key, val);
+    } catch (e) {}
+    return null;
+  }
   function guessRegion() {
     var tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     if (/^Asia\/(Kolkata|Calcutta)$/.test(tz)) return 'IN';
-    if (/^Asia\/(Dubai|Muscat)$/.test(tz)) return 'AE';
-    if (tz === 'Europe/London' || tz === 'Europe/Belfast' || tz === 'Europe/Guernsey' || tz === 'Europe/Jersey' || tz === 'Europe/Isle_of_Man') return 'GB';
+    if (/^Asia\/Dubai$/.test(tz)) return 'AE';
+    if (/^Asia\/(Muscat|Riyadh|Qatar|Kuwait|Bahrain)$/.test(tz)) return 'AE*';
+    if (/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(tz)) return 'GB';
     if (/^Australia\//.test(tz)) return 'AU';
-    if (/^Europe\//.test(tz)) return 'EU';
-    return 'US';
+    if (tz === 'Pacific/Auckland') return 'AU*';
+    if (/^Europe\//.test(tz) && !/^Europe\/(Moscow|Minsk|Istanbul|Kiev|Kyiv)$/.test(tz)) return 'EU';
+    return /^(America|US)\/|^Pacific\/Honolulu$/.test(tz) ? 'US' : 'US*';
   }
-  function currentRegion() {
-    var saved = null;
-    try { saved = localStorage.getItem('qv_region'); } catch (e) {}
-    return REGIONS.indexOf(saved) > -1 ? saved : guessRegion();
-  }
-  function applyRegion(code) {
-    var key = 'p' + code.charAt(0) + code.slice(1).toLowerCase();
+  function applyRegion(value) {
+    var code = value.slice(0, 2);
+    var other = value.charAt(2) === '*';
+    var prices = fixed || code;
+    var key = 'p' + prices.charAt(0) + prices.slice(1).toLowerCase();
+    var g = GEO[other ? 'XX' : code];
+    document.documentElement.setAttribute('data-region', code);
     document.querySelectorAll('[data-price]').forEach(function (el) {
       var v = el.dataset[key];
       if (!v) return;
@@ -294,16 +313,56 @@
       var prefix = /^from /i.test(txt) ? txt.slice(0, 5) : '';
       el.textContent = prefix + v + unit;
     });
-    document.querySelectorAll('[data-region-row]').forEach(function (tr) { tr.classList.toggle('is-mine', tr.getAttribute('data-region-row') === code); });
-    document.querySelectorAll('[data-region-col]').forEach(function (td) { td.classList.toggle('is-mine', td.getAttribute('data-region-col') === code); });
+    if (g) {
+      document.querySelectorAll('[data-geo-text]').forEach(function (el) {
+        var v = g[el.getAttribute('data-geo-text')];
+        if (v) el.textContent = v;
+      });
+      document.querySelectorAll('[data-geo-link]').forEach(function (a) {
+        var k = a.getAttribute('data-geo-link');
+        a.setAttribute('href', g[k]);
+        if (a.hasAttribute('data-geo-label')) a.textContent = g[k + 'Label'];
+      });
+      document.querySelectorAll('.site-header a[href^="/pricing"], .mobile-menu a[href^="/pricing"]').forEach(function (a) { a.setAttribute('href', g.pricing); });
+      document.querySelectorAll('input[type="tel"]').forEach(function (i) { i.placeholder = g.phone; });
+      if (fixed && (other || fixed !== code) && GEO[fixed]) {
+        document.querySelectorAll('.geo-strip [data-geo-text="strip"]').forEach(function (el) {
+          el.textContent = 'This page shows prices for ' + GEO[fixed].name + '. ' + (other ? 'Choose another country here.' : 'You seem to be in ' + g.name + '.');
+        });
+      }
+    }
+    document.querySelectorAll('[data-only]').forEach(function (el) { el.hidden = el.getAttribute('data-only') !== code; });
+    document.querySelectorAll('[data-region-card]').forEach(function (el) {
+      var mine = !other && el.getAttribute('data-region-card') === code;
+      el.classList.toggle('is-mine', mine);
+      el.style.order = mine ? '-1' : '';
+    });
+    document.querySelectorAll('[data-region-first]').forEach(function (el) { el.style.order = el.getAttribute('data-region-first') === code ? '-1' : ''; });
     document.querySelectorAll('[data-region-select]').forEach(function (sel) { sel.value = code; });
     document.querySelectorAll('[data-region-field]').forEach(function (f) { f.value = 'Region: ' + code; });
   }
-  applyRegion(currentRegion());
+  function known(c) { return c && REGIONS.indexOf(c.slice(0, 2)) > -1 ? c : null; }
+
+  var chosen = known(store('localStorage', 'qv_region'));
+  var seen = known(store('sessionStorage', 'qv_geo'));
+  applyRegion(chosen || seen || guessRegion());
+  if (!chosen && !seen && window.fetch) {
+    fetch('/api/geo').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      if (!d.country) return;
+      var code = COUNTRY_REGION[d.country] || 'US*';
+      store('sessionStorage', 'qv_geo', code);
+      if (!chosen) applyRegion(code);
+    }).catch(function () {});
+  }
   document.querySelectorAll('[data-region-select]').forEach(function (sel) {
     sel.addEventListener('change', function () {
-      try { localStorage.setItem('qv_region', sel.value); } catch (e) {}
-      applyRegion(sel.value);
+      chosen = sel.value;
+      store('localStorage', 'qv_region', chosen);
+      if (fixed && fixed !== chosen && GEO[chosen]) {
+        window.location.href = /^\/pricing/.test(window.location.pathname) ? GEO[chosen].pricing : GEO[chosen].market;
+        return;
+      }
+      applyRegion(chosen);
     });
   });
 
