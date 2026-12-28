@@ -77,6 +77,8 @@
 - [Shopify Development](https://www.qivalabs.com/services/shopify-development): We design, build and launch Shopify stores as a registered Shopify Partner, at a price fixed before work starts. From $2,500.
 
 ## Articles
+- [Custom website development: what it costs, and when a template is enough](https://www.qivalabs.com/blog/custom-website-development-guide): What custom website development means, what small business, corporate and ecommerce sites cost in 2026, and when a template is the better buy.
+- [How to choose a website development company, near you or anywhere](https://www.qivalabs.com/blog/how-to-choose-website-development-company): How to compare a website development company, agency or freelancer: what the services include, whether local matters, and 10 questions to ask first.
 - [How much does a Shopify store cost in 2026? US and UK prices, with a first-year budget](https://www.qivalabs.com/blog/shopify-store-cost-2026): What a Shopify store costs in the US and UK in 2026: build prices, Shopify plans, themes, apps and card fees, plus a worked first-year budget.
 - [AI agent development cost in 2026: what small and mid-sized businesses really pay](https://www.qivalabs.com/blog/ai-agent-development-cost-small-business): What it costs to build an AI agent or AI chatbot in 2026, from off-the-shelf tools to custom workflow agents, plus monthly running costs and how to start with a low-risk pilot.
 - [How much does it cost to build an app in 2026? Real ranges for US, UK and Dubai businesses](https://www.qivalabs.com/blog/app-development-cost-2026): What it costs to build a mobile app in 2026, with real price ranges in USD, what drives the number up, how US, UK and offshore rates compare, and how to get a quote you can trust.

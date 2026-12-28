@@ -47,6 +47,8 @@ We build on all three. We'll suggest one after we know who will update the site 
 ## What happens after launch?
 
 You own the code, the domain and the hosting account. If you'd like us to look after updates and backups, our [maintenance plans](/services/maintenance-amc) start small. You can also take the site to another developer, because nothing in it depends on us.
+
+Still deciding? Read [when a custom website is worth it](/blog/custom-website-development-guide) and [how to choose a website development company](/blog/how-to-choose-website-development-company).
 ''',
  includes=['Custom mobile-first design', 'Build on Next.js, React, WordPress or Webflow', 'CMS for editing your own content', 'Landing and lead capture pages', 'Contact forms and lead routing', 'Technical SEO setup (meta tags, schema, sitemap)', 'Page speed work (Core Web Vitals)', 'Hosting and deployment (Vercel, Netlify, cPanel)'],
  faq=[
