@@ -366,6 +366,42 @@
     });
   });
 
+  /* ---- Cookie banner --------------------------------------------------------
+   * The default for each country is set in the page head (tools/site.py). The
+   * choice is stored as qv_consent and applied again there on the next page.
+   */
+  function setConsent(value) {
+    var ok = value === 'granted';
+    store('localStorage', 'qv_consent', value);
+    if (window.gtag) window.gtag('consent', 'update', ok ? { analytics_storage: 'granted' } : { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    if (!ok) {
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (!/^_g(a|id|cl)/.test(n)) return;
+        ['', '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+      });
+    }
+  }
+  function cookieBar(fromButton) {
+    if (document.querySelector('.cookie-bar')) return;
+    var bar = document.createElement('section');
+    bar.className = 'cookie-bar';
+    bar.setAttribute('aria-label', 'Cookie choice');
+    bar.innerHTML = '<p>We use Google Analytics cookies to see which pages help people. The site works either way. <a href="/privacy-policy">Privacy policy</a></p>' +
+      '<div class="cookie-bar__btns"><button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Reject</button><button type="button" class="btn btn--ghost btn--sm" data-consent="granted">Accept</button></div>';
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent]');
+      if (!b) return;
+      setConsent(b.getAttribute('data-consent'));
+      bar.remove();
+      if (fromButton) fromButton.focus();
+    });
+    document.body.appendChild(bar);
+    if (fromButton) bar.querySelector('button').focus();
+  }
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) { b.addEventListener('click', function () { cookieBar(b); }); });
+  if (!store('localStorage', 'qv_consent')) cookieBar();
+
   /* ---- Contact / lead forms ------------------------------------------------
    * Posts JSON to the standalone Express API (see /server). Set
    * window.QIVA_API_URL before this script loads to point at a deployed
@@ -384,11 +420,45 @@
     }
     var statusEl = form.querySelector('[data-form-status]') || (form.parentElement && form.parentElement.querySelector('[data-form-status]'));
     var submitBtn = form.querySelector('button[type="submit"]');
+    var openedAt = Date.now();
+
+    /* Our own messages next to each field; without JavaScript the browser's built-in checks still apply. */
+    form.noValidate = true;
+    var checked = [].slice.call(form.querySelectorAll('.field input, .field select, .field textarea'));
+    function problem(el) {
+      var v = el.value.trim();
+      if (!v) return el.required ? (el.type === 'email' ? 'Please add your email address.' : el.name === 'message' ? 'Please tell us a little about the work.' : /name/.test(el.name) ? 'Please add your name.' : 'Please fill this in.') : '';
+      if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'That email address looks wrong. It should look like you@company.com.';
+      if (el.type === 'tel') {
+        var digits = v.replace(/\D/g, '').length;
+        if (digits < 7 || digits > 15 || /[a-z]/i.test(v)) return 'That phone number looks wrong. Include your country code, or leave it empty.';
+      }
+      if (el.name === 'message' && v.length < 10) return 'Please add a few more words so we can help.';
+      return el.validity && !el.validity.valid ? el.validationMessage : '';
+    }
+    function show(el, msg) {
+      var id = (el.id || el.name) + '-error';
+      var note = document.getElementById(id);
+      if (!msg) { if (note) note.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return; }
+      if (!note) { note = document.createElement('p'); note.id = id; note.className = 'field__error'; el.closest('.field').appendChild(note); }
+      note.textContent = msg;
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', id);
+    }
+    checked.forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value.trim()) show(el, problem(el)); });
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) show(el, problem(el)); });
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var firstBad = null;
+      checked.forEach(function (el) { var msg = problem(el); show(el, msg); if (msg && !firstBad) firstBad = el; });
+      if (firstBad) { firstBad.focus(); return; }
       var data = {};
-      new FormData(form).forEach(function (value, key) { data[key] = value; });
+      new FormData(form).forEach(function (value, key) { data[key] = typeof value === 'string' ? value.trim() : value; });
+      /* Nobody types a full enquiry in under 2.5 seconds. The server drops anything with website_hp filled in. */
+      if (Date.now() - openedAt < 2500) data.website_hp = 'too-fast';
       data.page = location.href;
       try {
         var utm = JSON.parse(sessionStorage.getItem('qv_utm') || '{}');

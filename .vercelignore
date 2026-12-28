@@ -1,0 +1,8 @@
+# Working files that must not be downloadable from the website.
+/tools
+/content
+/server
+/.github
+/*.md
+/*.sql
+/.gitignore
