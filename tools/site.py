@@ -26,7 +26,7 @@ except ImportError:  # Pillow missing: posts fall back to the site-wide image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261229b'
+CSS_V = '20261229c'
 INDEXNOW_KEY = '686505a06568cea30483b368a37f8dbc'  # public by design: proves to Bing and others that we own the site
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
@@ -1247,7 +1247,7 @@ def build():
     for code in geo.PRICING:
         url, title, desc, main, lds = service_pages.pricing_page(code)
         (ROOT / (url.strip('/') + '.html')).write_text(page(url, title, desc, main, lds)); written.append(url)
-    (ROOT / 'assets' / 'js' / 'geo-data.js').write_text('/* Built by tools/site.py from tools/geo.py. Do not edit. */\nwindow.QIVA_GEO = ' + json.dumps(dict(geo.REGIONS, XX=geo.OTHER), ensure_ascii=False, separators=(',', ':')) + ';\n')
+    (ROOT / 'assets' / 'js' / 'geo-data.js').write_text('/* Built by tools/site.py from tools/geo.py. Do not edit. */\nwindow.QIVA_GEO = ' + json.dumps(dict(geo.REGIONS, XX=geo.OTHER), ensure_ascii=False, separators=(',', ':')) + ';\nwindow.QIVA_PRICES = ' + json.dumps(service_pages.price_data(), ensure_ascii=False, separators=(',', ':')) + ';\n')
     (ROOT / (INDEXNOW_KEY + '.txt')).write_text(INDEXNOW_KEY)
     # home
     ld_home = [ORG, {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "QivaLabs", "publisher": {"@id": SITE + "/#org"}},
