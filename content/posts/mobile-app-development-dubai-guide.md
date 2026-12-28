@@ -6,7 +6,7 @@ description: A practical guide to mobile app development in Dubai and the UAE: c
 excerpt: Building an app for the UAE market means Arabic and English, WhatsApp, local payments and a data law with its own quirks. Here is what to plan for and what it costs.
 category: Mobile apps
 date: 2026-11-23
-updated: 2026-12-28
+updated: 2026-12-29
 keywords: mobile app development Dubai, app development company Dubai, mobile app development UAE, website design Dubai, app development cost Dubai
 cover_text: DUBAI APP GUIDE
 service: /app-development-company-dubai
@@ -23,7 +23,7 @@ Apps for the UAE usually need Arabic and English screens, WhatsApp messaging, lo
 
 ### Two languages, two directions
 
-Most UAE apps need Arabic and English. Arabic runs right to left, so every screen needs a mirrored layout, Arabic typefaces that stay readable at small sizes, and content that's written, not just machine-translated. Adding Arabic at the end of a project usually means redoing half the screens. Plan it from the first design.
+Most UAE apps need Arabic and English. Arabic runs right to left, so every screen needs a mirrored layout, Arabic typefaces that stay readable at small sizes, and content written by someone who speaks it. Adding Arabic at the end of a project usually means redoing half the screens. Plan it from the first design.
 
 ### WhatsApp is part of the product
 

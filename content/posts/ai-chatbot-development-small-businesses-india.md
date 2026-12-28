@@ -6,7 +6,7 @@ description: A practical guide to AI chatbot development for small businesses: w
 excerpt: Most small-business chatbots are either overbuilt or too weak to help. Here is how to work out which kind you need, what it costs, and how to test a vendor before you pay.
 category: AI and automation
 date: 2026-06-25
-updated: 2026-12-28
+updated: 2026-12-29
 keywords: AI chatbot development, chatbot for small business, AI chatbot cost India, WhatsApp chatbot, chatbot development company
 cover_text: AI CHATBOTS
 service: /services/ai-integrated-automation
@@ -45,7 +45,7 @@ Messy data. If your catalogue, prices and FAQs aren't kept in one structured, up
 
 ### Rule-based chatbot on your website
 
-These run on platforms such as Intercom, Freshchat or Tidio, using a drag-and-drop flow builder and fixed answers. It's a tool you configure, not custom software, so setup takes days. You pay the platform's monthly fee (check its current pricing), and if you want someone to set it up for you, that typically costs ₹15,000 to ₹40,000 once.
+These run on platforms such as Intercom, Freshchat or Tidio, using a drag-and-drop flow builder and fixed answers. You configure an existing tool, so setup takes days. You pay the platform's monthly fee (check its current pricing), and if you want someone to set it up for you, that typically costs ₹15,000 to ₹40,000 once.
 
 ### AI chatbot on your website
 

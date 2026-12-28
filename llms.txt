@@ -6,6 +6,8 @@
 - Legal name: QivaLabs LLP. Also written: QivaLabs.
 - Founders: Rajamuddin (Founder and CTO) and Arman Hussain (Founder and CEO).
 - Partner status: Shopify Partner, Razorpay Reseller Partner, enrolled in Meta's Partner Program as an agency, DPIIT-recognised startup (Government of India).
+- Languages: English and Hindi. Works online with clients in any country.
+- Prices are set per country. The pages under Prices list all 31 services in local currency.
 - Quotes: written scope and fixed quote within 48 hours of a brief. NDA before the first detailed call. Code and IP assigned to the client.
 - Live client sites: https://weecaresolution.com (kitchen appliances, Texas), https://stashfinltd.com (kitchen appliances, USA), https://storaazi.com (beauty catalogue).
 
@@ -17,12 +19,21 @@
 - [About](https://www.qivalabs.com/about)
 - [Contact](https://www.qivalabs.com/contact)
 
+## Prices
+- [Prices in the US](https://www.qivalabs.com/pricing/usa): websites from $1,500, online stores from $2,500, mobile apps from $6,000, AI agents from $2,000
+- [Prices in the UK](https://www.qivalabs.com/pricing/uk): websites from £1,200, online stores from £2,000, mobile apps from £4,800, AI agents from £1,600
+- [Prices in Europe](https://www.qivalabs.com/pricing/europe): websites from €1,400, online stores from €2,300, mobile apps from €5,500, AI agents from €1,850
+- [Prices in Australia](https://www.qivalabs.com/pricing/australia): websites from A$2,250, online stores from A$3,750, mobile apps from A$9,000, AI agents from A$3,000
+- [Prices in the UAE](https://www.qivalabs.com/pricing/uae): websites from AED 5,500, online stores from AED 9,200, mobile apps from AED 29,000, AI agents from AED 7,350
+- [Prices in India](https://www.qivalabs.com/pricing/india): websites from ₹25,000, online stores from ₹75,000, mobile apps from ₹1,50,000, AI agents from ₹50,000
+
 ## Regions
 - [Software, app and AI development for US businesses](https://www.qivalabs.com/software-development-company-usa)
 - [Software and app development for UK businesses](https://www.qivalabs.com/software-development-company-uk)
 - [App and software development for Australian businesses](https://www.qivalabs.com/software-development-company-australia)
 - [Software development for European businesses](https://www.qivalabs.com/software-development-company-europe)
 - [Mobile app, website and AI development for Dubai and the UAE](https://www.qivalabs.com/app-development-company-dubai)
+- [Software development company in India for growing businesses](https://www.qivalabs.com/software-development-company-india)
 
 ## Products
 - [QivaPOS restaurant POS](https://www.qivalabs.com/qivapos)
@@ -31,39 +42,39 @@
 - [Qiva ERP](https://www.qivalabs.com/qiva-erp)
 - [Qiva HR](https://www.qivalabs.com/qiva-hr)
 
-## Services and starting prices
-- [Website Design and Development](https://www.qivalabs.com/services/website-design-development): From $1,500, From ₹25,000 in India
-- [E-commerce Development](https://www.qivalabs.com/services/ecommerce-solutions): From $2,500, From ₹75,000 in India
-- [UI/UX Design](https://www.qivalabs.com/services/ui-ux-design): From $1,200, From ₹40,000 in India
-- [Branding and Identity](https://www.qivalabs.com/services/branding-identity): From $800, From ₹25,000 in India
-- [SEO and Site Speed](https://www.qivalabs.com/services/seo-performance-optimization): From $400 a month, From ₹15,000 a month in India
-- [Digital Marketing](https://www.qivalabs.com/services/digital-marketing): From $600 a month, From ₹25,000 a month in India
-- [Mobile App Development](https://www.qivalabs.com/services/mobile-app-development): From $6,000, From ₹1,50,000 in India
-- [Custom Software Development](https://www.qivalabs.com/services/custom-software-development): From $5,000, From ₹2,50,000 in India
-- [CRM and ERP Software](https://www.qivalabs.com/services/crm-erp-solutions): From $2,500, From ₹1,00,000 in India
-- [SaaS Product Development](https://www.qivalabs.com/services/saas-product-development): From $12,000, From ₹10,00,000 in India
-- [Enterprise Web Applications](https://www.qivalabs.com/services/enterprise-web-applications): From $15,000, From ₹10,00,000 in India
-- [Loan Origination Software](https://www.qivalabs.com/services/loan-origination-software): From $12,000, From ₹6,00,000 in India
-- [API Development and Integration](https://www.qivalabs.com/services/api-development-integration): From $1,200, From ₹50,000 in India
-- [Third-Party Integration](https://www.qivalabs.com/services/third-party-system-integration): From $800, From ₹30,000 in India
-- [Payment Gateway Integration](https://www.qivalabs.com/services/payment-gateway-integration): From $500, From ₹15,000 in India
-- [QA and Testing](https://www.qivalabs.com/services/quality-assurance-testing): From $800, From ₹30,000 in India
-- [AI Agents and Chatbots](https://www.qivalabs.com/services/ai-integrated-automation): From $2,000, From ₹50,000 in India
-- [Business Automation and WhatsApp Bots](https://www.qivalabs.com/services/business-automation): From $900, From ₹30,000 in India
-- [Business Process Automation](https://www.qivalabs.com/services/business-process-automation): From $3,000, From ₹1,25,000 in India
-- [Cloud Migration](https://www.qivalabs.com/services/cloud-solutions-migration): From $1,500, From ₹60,000 in India
-- [DevOps and Infrastructure](https://www.qivalabs.com/services/devops-infrastructure): From $1,500, From ₹60,000 in India
-- [Cyber Security](https://www.qivalabs.com/services/cybersecurity-solutions): From $1,200, From ₹45,000 in India
-- [Data Analytics and BI](https://www.qivalabs.com/services/data-analytics-bi): From $1,800, From ₹75,000 in India
-- [Database Design and Management](https://www.qivalabs.com/services/database-design-management): From $900, From ₹35,000 in India
-- [Hosting and Domains](https://www.qivalabs.com/services/hosting-domain-management): From $49 a month, From ₹1,500 a month in India
-- [Maintenance and AMC](https://www.qivalabs.com/services/maintenance-amc): From $99 a month, From ₹4,000 a month in India
-- [24/7 Technical Support](https://www.qivalabs.com/services/24-7-technical-support): From $299 a month, From ₹15,000 a month in India
-- [Dedicated Account Manager](https://www.qivalabs.com/services/dedicated-account-management): From $400 a month, From ₹20,000 a month in India
-- [IT Consulting](https://www.qivalabs.com/services/it-consulting): From $500, From ₹20,000 in India
-- [Documentation and Training](https://www.qivalabs.com/services/technical-documentation-training): From $600, From ₹20,000 in India
-- [Customer Support Setup](https://www.qivalabs.com/services/customer-support-services): From $800, From ₹30,000 in India
-- [Shopify Development](https://www.qivalabs.com/services/shopify-development): From $2,500, From ₹75,000 in India
+## Services (US starting prices)
+- [Website Design and Development](https://www.qivalabs.com/services/website-design-development): We design and build business websites that load fast, read clearly on a phone and bring in enquiries. From $1,500.
+- [E-commerce Development](https://www.qivalabs.com/services/ecommerce-solutions): Online stores set up for the country you sell in, with the right payments, tax and shipping from day one. From $2,500.
+- [UI/UX Design](https://www.qivalabs.com/services/ui-ux-design): Research, wireframes and Figma designs for screens people understand the first time they see them. From $1,200.
+- [Branding and Identity](https://www.qivalabs.com/services/branding-identity): A logo, colours and tone of voice, written up in a guide your team and suppliers can follow. From $800.
+- [SEO and Site Speed](https://www.qivalabs.com/services/seo-performance-optimization): Technical SEO, faster pages and clearer content, so people can find you on Google and in AI answers. From $400 a month.
+- [Digital Marketing](https://www.qivalabs.com/services/digital-marketing): Google and Meta ads, content and email, judged by the leads and sales they bring in. From $600 a month.
+- [Mobile App Development](https://www.qivalabs.com/services/mobile-app-development): iOS and Android apps, designed, built and taken through store review by one team. From $6,000.
+- [Custom Software Development](https://www.qivalabs.com/services/custom-software-development): Software built around how your business already works, delivered in phases so you can use it early. From $5,000.
+- [CRM and ERP Software](https://www.qivalabs.com/services/crm-erp-solutions): Sales, stock, billing and reports in one system, whether that's Zoho or something built for you. From $2,500.
+- [SaaS Product Development](https://www.qivalabs.com/services/saas-product-development): We build your first version, with sign-up, billing and one feature people will pay for. From $12,000.
+- [Enterprise Web Applications](https://www.qivalabs.com/services/enterprise-web-applications): Web applications for many users, strict permissions and connections to older systems. From $15,000.
+- [Loan Origination Software](https://www.qivalabs.com/services/loan-origination-software): One system that takes a loan from application to disbursement, with every step on record. From $12,000.
+- [API Development and Integration](https://www.qivalabs.com/services/api-development-integration): We connect your systems so orders, customers and stock move between them without retyping. From $1,200.
+- [Third-Party Integration](https://www.qivalabs.com/services/third-party-system-integration): Your CRM, accounts, store and support tools sharing the same data. From $800.
+- [Payment Gateway Integration](https://www.qivalabs.com/services/payment-gateway-integration): Checkout that takes the cards, wallets and currencies your customers use. From $500.
+- [QA and Testing](https://www.qivalabs.com/services/quality-assurance-testing): We find the bugs first, starting with the parts of your app that cost the most when they break. From $800.
+- [AI Agents and Chatbots](https://www.qivalabs.com/services/ai-integrated-automation): AI agents and chatbots that work with your own data and tools, starting with one small pilot. From $2,000.
+- [Business Automation and WhatsApp Bots](https://www.qivalabs.com/services/business-automation): We hand data entry, reminders and reports to software that tells you when something goes wrong. From $900.
+- [Business Process Automation](https://www.qivalabs.com/services/business-process-automation): We automate a whole process, including the hand-offs between people where work usually waits. From $3,000.
+- [Cloud Migration](https://www.qivalabs.com/services/cloud-solutions-migration): We move your apps and databases to AWS, Azure or Google Cloud, one system at a time. From $1,500.
+- [DevOps and Infrastructure](https://www.qivalabs.com/services/devops-infrastructure): Automated releases, repeatable servers and monitoring that spots problems before your customers do. From $1,500.
+- [Cyber Security](https://www.qivalabs.com/services/cybersecurity-solutions): We find the weak spots in your apps and servers, then help you fix the ones that matter. From $1,200.
+- [Data Analytics and BI](https://www.qivalabs.com/services/data-analytics-bi): One dashboard everybody trusts, updated without anybody copying numbers into a spreadsheet. From $1,800.
+- [Database Design and Management](https://www.qivalabs.com/services/database-design-management): Databases that stay fast as they grow, with backups we've tested by restoring them. From $900.
+- [Hosting and Domains](https://www.qivalabs.com/services/hosting-domain-management): We look after hosting, domains, SSL and email records, and every account stays in your name. From $49 a month.
+- [Maintenance and AMC](https://www.qivalabs.com/services/maintenance-amc): A monthly plan that keeps your site or app updated, backed up and working. From $99 a month.
+- [24/7 Technical Support](https://www.qivalabs.com/services/24-7-technical-support): An engineer on call, day or night, for the systems your business can't run without. From $299 a month.
+- [Dedicated Account Manager](https://www.qivalabs.com/services/dedicated-account-management): One person who knows your systems, runs the work and tells you where things stand. From $400 a month.
+- [IT Consulting](https://www.qivalabs.com/services/it-consulting): A second opinion before you pay for a platform, a vendor or a rebuild. From $500.
+- [Documentation and Training](https://www.qivalabs.com/services/technical-documentation-training): Manuals, API docs and training, so your systems don't depend on one person's memory. From $600.
+- [Customer Support Setup](https://www.qivalabs.com/services/customer-support-services): Email, chat, phone and WhatsApp in one place, so no customer message gets lost. From $800.
+- [Shopify Development](https://www.qivalabs.com/services/shopify-development): We design, build and launch Shopify stores as a registered Shopify Partner, at a price fixed before work starts. From $2,500.
 
 ## Articles
 - [How much does a Shopify store cost in 2026? US and UK prices, with a first-year budget](https://www.qivalabs.com/blog/shopify-store-cost-2026): What a Shopify store costs in the US and UK in 2026: build prices, Shopify plans, themes, apps and card fees, plus a worked first-year budget.

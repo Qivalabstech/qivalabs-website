@@ -6,7 +6,7 @@ description: What it costs to build an AI agent or AI chatbot in 2026, from off-
 excerpt: AI agents can cost $500 or $500,000. Here is what you get at each level, what it costs to run every month, and how to test the idea before you commit.
 category: AI and automation
 date: 2026-11-23
-updated: 2026-12-28
+updated: 2026-12-29
 keywords: AI agent development, AI agent development cost, AI development company, AI chatbot development, AI automation for small business
 cover_text: AI AGENT COST
 service: /services/ai-integrated-automation
@@ -42,7 +42,7 @@ A chatbot on your website or WhatsApp that answers from your product catalogue, 
 
 ### Level 3: a workflow agent
 
-An agent that takes actions across your tools, such as qualifying inbound leads and writing them into HubSpot, processing purchase orders from email into your ERP, or triaging support tickets. Tekrevol puts workflow agents at $25,000 to $80,000. Most of that money goes on integrations, edge cases and testing, not on the AI itself.
+An agent that takes actions across your tools, such as qualifying inbound leads and writing them into HubSpot, processing purchase orders from email into your ERP, or triaging support tickets. Tekrevol puts workflow agents at $25,000 to $80,000. Most of that money goes on integrations, edge cases and testing. The AI itself is a small part.
 
 ### Level 4: multi-agent and regulated systems
 
@@ -82,7 +82,7 @@ At the end you'll know three things: whether it works, what it costs to run, and
 
 ## Our take
 
-Most small businesses should start at level 1 or 2, prove the value on one process, and only then build a workflow agent. That's the order we follow with clients in the US, UK, Australia, Europe and the UAE, and it's why our AI projects start with a pilot rather than a six-month contract.
+Most small businesses should start at level 1 or 2, prove the value on one process, and only then build a workflow agent. That's the order we follow with clients in the US, UK, Australia, Europe and the UAE, and it's why our AI projects start with a pilot.
 
 See our [AI development and automation](/services/ai-integrated-automation) service, or [tell us the process you want to automate](/contact). You'll get a pilot plan and a fixed quote within 48 hours.
 
