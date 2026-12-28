@@ -25,7 +25,7 @@ except ImportError:  # Pillow missing: posts fall back to the site-wide image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261228a'
+CSS_V = '20261229a'
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
 
@@ -295,9 +295,9 @@ SXO_META = {
   "Outsourcing Software Development to India (2026 Guide)",
   "An honest guide to outsourcing software development to India in 2026: real hourly rates, time zones, contracts, IP, data protection and how to vet a team."
  ],
- "/blog/whatsapp-business-api-automation-wholesale-mandi": [
-  "WhatsApp Business API Automation for Mandi Businesses | QivaLabs",
-  "How wholesale and mandi businesses in India can automate orders, supplier updates, payment reminders and reports with the WhatsApp Business API."
+ "/blog/whatsapp-business-api-automation-guide": [
+  "WhatsApp Business API Automation: Cost and Setup | QivaLabs",
+  "What the WhatsApp Business API can automate for your business, what it costs per message in India in 2026, how setup works and what to leave to people."
  ],
  "/portfolio": [
   "Portfolio: Websites, Apps and Software We Built | QivaLabs",
@@ -306,10 +306,6 @@ SXO_META = {
  "/portfolio/ai-crm-automation": [
   None,
   "AI triage layer for CRM systems like Zoho, HubSpot and Freshdesk that routes queries to auto-resolve, agent-assisted or human escalation paths."
- ],
- "/portfolio/qiva-bot-mandi-whatsapp-automation": [
-  "Mandi WhatsApp Automation Bots Case Study | QivaLabs",
-  "Multi-bot WhatsApp automation for wholesale mandi businesses: three AI bots handle customer orders, supplier management and owner analytics 24/7."
  ],
  "/portfolio/qiva-pos-demo": [
   "Qiva POS: Free Billing Software Demo for India | QivaLabs",
@@ -355,8 +351,8 @@ PROJECTS = [
          desc='Sixteen-page site for a Texas kitchen appliance brand: filterable catalogue, product pages, journal, FAQ and warranty.'),
     dict(slug='stashfin-kitchen-appliances', name='Stashfin', kind='Kitchen appliance brand, USA', cat='web', img='stashfin', url='stashfinltd.com', tags=['Product site', 'Copywriting'],
          desc='Product site for a nine-appliance line-up written for American homes, led by the warranty and replaceable parts.'),
-    dict(slug='qiva-bot-mandi-whatsapp-automation', name='QIVA Bot for mandi traders', kind='WhatsApp AI automation', cat='ai', mock='chat', tags=['WhatsApp API', 'AI bots'],
-         desc='Three WhatsApp bots on one backend: customer orders, supplier stock updates and daily numbers for the owner.'),
+    dict(slug='ai-crm-automation', name='AI CRM Automation', kind='AI layer for Zoho, HubSpot, Freshdesk', cat='ai', mock='kanban', tags=['LLM', 'CRM'],
+         desc='Reads every incoming query and routes it: answered automatically, drafted for an agent, or escalated to a person.'),
     dict(slug='qiva-pos-demo', name='Qiva POS', kind='Billing and POS software', cat='software', img='pos', url='pos.qivalabs.com', tags=['GST billing', 'Inventory'],
          desc='Point of sale for restaurants and shops: GST invoices, barcode billing, inventory, kitchen orders and sales reports.'),
     dict(slug='jharokha-haveli', name='Jharokha Haveli', kind='Heritage hotel website, Udaipur', cat='web', mock='hotel', tags=['Next.js', 'Hospitality', 'SEO'],
@@ -365,8 +361,6 @@ PROJECTS = [
          desc='Attendance, fee payments, notices, homework and results in one system, with parent updates sent on WhatsApp.'),
     dict(slug='surbhi-ed-tech-platform', name='Surbhi Ed-Tech', kind='E-learning platform', cat='software', mock='lms', tags=['Next.js 16', 'Payments'],
          desc='Thirteen-page learning platform with a course catalogue, student login and portal, and online payments.'),
-    dict(slug='ai-crm-automation', name='AI CRM Automation', kind='AI layer for Zoho, HubSpot, Freshdesk', cat='ai', mock='kanban', tags=['LLM', 'CRM'],
-         desc='Reads every incoming query and routes it: answered automatically, drafted for an agent, or escalated to a person.'),
     dict(slug='print-support-platform', name='Print Support Platform', kind='Real-time support web app', cat='software', mock='kanban2', tags=['React', 'Socket.io'],
          desc='Live chat between customers and agents, agent dashboards and job tracking for a printer help desk.'),
     dict(slug='waitji-ai', name='WaitJI AI', kind='AI ad marketplace (our product)', cat='ai', mock='term', tags=['SaaS', 'Dev tools'],
@@ -384,14 +378,6 @@ def preview(p, big=False):
                 f'<div class="pv__phone"><div class="pv__screen" style="background-image:url(/assets/img/portfolio/{i}-mobile.webp)"></div></div></div>')
     m = p['mock']
     bar = '<div class="pv__bar"><i></i><i></i><i></i><span>%s</span></div>'
-    if m == 'chat':
-        body = ('<div class="mock mock-chat"><div class="head">QIVA Bot · Mandi orders</div>'
-                '<div class="b in">Bhai, 40 kg pyaaz aur 25 kg aloo chahiye kal subah<small>06:12</small></div>'
-                '<div class="b out">Done ✅ Onion ₹22/kg, Potato ₹18/kg. Total ₹1,330. Confirm?<small>06:12</small></div>'
-                '<div class="b in">Haan confirm<small>06:13</small></div>'
-                '<div class="b out">Order #4821 booked. Delivery 7 AM. 🚚<small>06:13</small></div>'
-                '<div class="b out">Owner report: 38 orders today, top item Onion.<small>21:00</small></div></div>')
-        return f'<div class="{cls}">' + bar % 'WhatsApp Business API' + body + '</div>'
     if m == 'hotel':
         return f'<div class="{cls}">' + bar % 'jharokhahaveli.com' + '<div class="mock mock-hotel"><div class="sun"></div><div class="title">JHAROKHA HAVELI<small>HERITAGE STAY · UDAIPUR</small></div><div class="arches"></div><div class="book">Check availability</div></div></div>'
     if m == 'lms':
@@ -563,7 +549,7 @@ def home(posts):
         <div class="work-grid">
 {feat}
         </div>
-        <div class="cluster mt-4"><a href="/portfolio" class="btn btn--primary">See all 12 projects <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="cluster mt-4"><a href="/portfolio" class="btn btn--primary">See all {len(PROJECTS)} projects <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
       </div>
     </section>
 

@@ -53,7 +53,7 @@ This is an assistant connected to your own data: products, FAQs and service deta
 
 ### WhatsApp chatbot
 
-The same AI, delivered on WhatsApp instead of a website. For businesses whose customers live on WhatsApp, which covers most of India and the UAE, this usually works better than a widget nobody opens. It needs the WhatsApp Business API, which we cover in our [WhatsApp automation guide](/blog/whatsapp-business-api-automation-wholesale-mandi). Setup typically costs ₹60,000 to ₹2,00,000.
+The same AI, delivered on WhatsApp instead of a website. For businesses whose customers live on WhatsApp, which covers most of India and the UAE, this usually works better than a widget nobody opens. It needs the WhatsApp Business API, which we cover in our [WhatsApp automation guide](/blog/whatsapp-business-api-automation-guide). Setup typically costs ₹60,000 to ₹2,00,000.
 
 ### Voice bot
 

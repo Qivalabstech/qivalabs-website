@@ -494,7 +494,7 @@ We start by finding the tasks that take the most time for the least value. The u
 
 Then we pick the tool that will be easiest to keep running for that task. That might be n8n, Make or Zapier, a Python or Node.js script for complex logic, webhooks, or RPA for old software with no API. Where you have a mix of old and new systems, we build a small middleware layer between them.
 
-For businesses whose customers live on WhatsApp, we build bots on the WhatsApp Business API. One example is the [QIVA Bot for mandi traders](/blog/whatsapp-business-api-automation-wholesale-mandi): three bots on one backend that take customer orders, collect supplier stock updates and send the owner the day's numbers.
+For businesses whose customers live on WhatsApp, we build bots on the WhatsApp Business API. They can take orders, send payment reminders and report the day's numbers. Our [WhatsApp automation guide](/blog/whatsapp-business-api-automation-guide) covers what it costs and how setup works.
 
 Every automation we build reports its own failures. If a job stops, your team hears about it before it causes problems further down the line.
 ''',

@@ -86,18 +86,6 @@ VALUES
     TRUE
   ),
   (
-    'QIVA Bot (Mandi WhatsApp Automation)',
-    'AI Automation',
-    'A multi-bot WhatsApp automation system for wholesale mandi businesses in India. Three specialised AI bots handle customer orders, supplier management, and owner analytics — replacing manual WhatsApp staff and running 24/7.',
-    ARRAY['WhatsApp API', 'AI', 'Automation', 'Node.js'],
-    'Active clients · Udaipur, Rajasthan',
-    NULL,
-    FALSE,
-    '🤖',
-    2,
-    TRUE
-  ),
-  (
     'Jharokha Haveli',
     'Hospitality Website',
     'Heritage boutique hotel website for a property in Udaipur. Features an immersive full-screen design with rich photography, room booking inquiry forms, dining and amenities pages, and local area guides. Built on Next.js with Tailwind v4.',

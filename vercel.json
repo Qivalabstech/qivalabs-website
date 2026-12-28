@@ -85,7 +85,7 @@
     },
     {
       "source": "/services/mandi-whatsapp-automation",
-      "destination": "/portfolio/qiva-bot-mandi-whatsapp-automation",
+      "destination": "/services/business-automation",
       "permanent": true
     },
     {
@@ -136,6 +136,16 @@
     {
       "source": "/blog/website-design-development-company-udaipur",
       "destination": "/services/website-design-development",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/qiva-bot-mandi-whatsapp-automation",
+      "destination": "/services/business-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/whatsapp-business-api-automation-wholesale-mandi",
+      "destination": "/blog/whatsapp-business-api-automation-guide",
       "permanent": true
     }
   ]
