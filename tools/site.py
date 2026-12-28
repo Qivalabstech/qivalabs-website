@@ -26,7 +26,7 @@ except ImportError:  # Pillow missing: posts fall back to the site-wide image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.qivalabs.com'
 TODAY = datetime.date.today().isoformat()
-CSS_V = '20261229c'
+CSS_V = '20261229d'
 INDEXNOW_KEY = '686505a06568cea30483b368a37f8dbc'  # public by design: proves to Bing and others that we own the site
 EMAIL = 'sales@qivalabs.com'
 PHONE = '+91 72318 73730'
@@ -83,16 +83,16 @@ def header(active):
         {links}
       </nav>
       <div class="nav-cta">
-        <button class="hud-coins" data-coin-hud aria-label="Q-coins collected"><span class="coin"></span><span data-coin-count>0</span></button>
+        <button class="hud-coins" data-coin-hud><span class="sr-only">Q-coins collected: </span><span class="coin"></span><span data-coin-count>0</span></button>
         <button class="play-btn" data-open-game aria-label="Play Bug Squash"><i class="ph-bold ph-game-controller" aria-hidden="true"></i><span>PLAY</span></button>
-        <a href="/contact" class="btn btn--primary btn--sm" data-magnetic>Start a project</a>
+        <a href="/contact" class="btn btn--primary btn--sm" data-magnetic>Get a fixed quote</a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph-bold ph-list" aria-hidden="true"></i></button>
       </div>
     </div>
   </header>
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
     {mob}
-    <a href="/contact" class="btn btn--primary btn--block mt-3">Start a project</a>
+    <a href="/contact" class="btn btn--primary btn--block mt-3">Get a fixed quote</a>
   </nav>'''
 
 FOOT_SERVICES = [('website-design-development', 'Website design and development'), ('mobile-app-development', 'Mobile app development'), ('custom-software-development', 'Custom software development'),
@@ -111,7 +111,7 @@ def footer(cta=True):
     <div class="container">
       {'<div class="footer-cta">' if cta else '<div class="footer-cta" hidden>'}
         <div><span class="eyebrow">Player 2 wanted</span><h3 class="mt-2">Got a project in mind? Tell us about it.</h3><p class="mt-2">You get a written scope and a fixed quote within 48 hours.</p></div>
-        <div class="cluster"><a href="/contact" class="btn btn--primary">Start a project <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
+        <div class="cluster"><a href="/contact" class="btn btn--primary">Get a fixed quote <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
       </div>
       <div class="footer-grid">
         <div>
@@ -123,20 +123,20 @@ def footer(cta=True):
             <a href="https://twitter.com/qivalabs" aria-label="X" rel="noopener"><i class="ph-bold ph-x-logo" aria-hidden="true"></i></a>
           </div>
         </div>
-        <div><h4>Services</h4><ul class="footer-services">
+        <div><h3>Services</h3><ul class="footer-services">
           {sv}
         </ul></div>
-        <div><h4>Company</h4><ul class="footer-links">
+        <div><h3>Company</h3><ul class="footer-links">
           <li><a href="/qivapos">QivaPOS</a></li><li><a href="/qiva-erp">Qiva ERP</a></li><li><a href="/qiva-hr">Qiva HR</a></li><li><a href="/about">About us</a></li><li><a href="/portfolio">Portfolio</a></li><li><a href="/blog">Blog</a></li><li><a href="/career">Career</a></li><li><a href="/services">All 31 services</a></li><li><a href="/contact">Contact</a></li>
         </ul></div>
-        <div><h4>Contact</h4><ul class="footer-links">
+        <div><h3>Contact</h3><ul class="footer-links">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:+917231873730">{PHONE}</a></li><li><span style="color:var(--text-soft);font-size:.95rem;">We work with: <a href="/software-development-company-usa">USA</a> · <a href="/software-development-company-uk">UK</a> · <a href="/software-development-company-australia">Australia</a> · <a href="/software-development-company-europe">Europe</a> · <a href="/app-development-company-dubai">Dubai</a> · <a href="/software-development-company-india">India</a></span></li><li><span style="color:var(--text-soft);font-size:.95rem;">Udaipur, Rajasthan 313001, India</span></li>
         </ul></div>
       </div>
       <div class="footer-partners"><span><i class="ph-bold ph-storefront" aria-hidden="true"></i>Shopify Partner</span><span><i class="ph-bold ph-credit-card" aria-hidden="true"></i>Razorpay Reseller Partner</span><span><i class="ph-bold ph-megaphone" aria-hidden="true"></i>Enrolled in Meta's Partner Program (Agency)</span><span data-only="IN"><i class="ph-bold ph-seal-check" aria-hidden="true"></i>DPIIT-recognised startup</span></div>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> QivaLabs LLP. All rights reserved.</span>
-        <span><a href="/privacy-policy">Privacy policy</a> &nbsp;·&nbsp; <a href="/terms-of-service">Terms of service</a> &nbsp;·&nbsp; <span style="font-size:.8rem;opacity:.7;" title="Konami code">Try ↑ ↑ ↓ ↓ ← → ← → B A</span></span>
+        <span><a href="/privacy-policy">Privacy policy</a> &nbsp;·&nbsp; <a href="/terms-of-service">Terms of service</a> &nbsp;·&nbsp; <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button> &nbsp;·&nbsp; <span style="font-size:.8rem;" title="Konami code">Try ↑ ↑ ↓ ↓ ← → ← → B A</span></span>
       </div>
     </div>
   </footer>'''
@@ -182,7 +182,8 @@ def hreflang(url):
 
 def locale(url): return LOCALES.get(url, ('en', 'en_US'))
 
-# No analytics or ad cookies in the EEA, UK and Switzerland unless a visitor agrees (there is no banner yet, so none are set).
+# No analytics or ad cookies in the EEA, UK and Switzerland unless a visitor accepts in the cookie banner (assets/js/main.js).
+# Elsewhere analytics runs until a visitor rejects it. The choice is kept in localStorage as qv_consent.
 EEA_UK = json.dumps('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(), separators=(',', ':'))
 
 def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', og_type='website', extra_head=''):
@@ -216,6 +217,9 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
   <meta property="og:site_name" content="QivaLabs">
   <meta property="og:locale" content="{locale(url)[1]}">
   <meta property="og:image" content="{ogi}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
@@ -223,7 +227,7 @@ def _page(url, title, desc, main, ld=(), og_image=None, robots='index, follow', 
   {lds}
   {extra_head}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GGY1YX63Q"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:{EEA_UK}}});gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:{EEA_UK}}});try{{var qc=localStorage.getItem('qv_consent');if(qc)gtag('consent','update',qc==='granted'?{{analytics_storage:'granted'}}:{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});}}catch(e){{}}gtag('js',new Date());gtag('config','G-1GGY1YX63Q');</script>
 </head>
 <body>
 {header(url)}
@@ -392,6 +396,7 @@ SXO_META = {
 def page(url, title, desc, main, *a, **k):
     t, d = SXO_META.get(url, (None, None))
     out = _page(url, t or title, d or desc, main, *a, **k)
+    out = out.replace('<table>', '<table tabindex="0">')
     return re.sub(r'<img\b(?![^>]*(?:loading=|logo))', '<img loading="lazy" decoding="async"', out)
 
 def breadcrumbs(items):
@@ -608,7 +613,7 @@ def home(posts):
         <div class="work-grid">
 {feat}
         </div>
-        <div class="cluster mt-4"><a href="/portfolio" class="btn btn--primary">See all {len(PROJECTS)} projects <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="cluster mt-4"><a href="/portfolio" class="btn btn--ghost">See all {len(PROJECTS)} projects <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
       </div>
     </section>
 
@@ -669,7 +674,7 @@ def home(posts):
         <p class="pixel" style="font-size:.8rem;">INSERT COIN TO CONTINUE</p>
         <h2 class="mt-2">Ready, player two?</h2>
         <p class="lede mt-2">Tell us what you want to build and we'll send a fixed quote within 48 hours.</p>
-        <div class="cluster mt-4" style="justify-content:center;"><a href="/contact" class="btn btn--primary">Start a project</a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
+        <div class="cluster mt-4" style="justify-content:center;"><a href="/contact" class="btn btn--primary">Get a fixed quote</a><a href="https://wa.me/917231873730" class="btn btn--ghost" rel="noopener">WhatsApp us</a></div>
       </div>
     </section>
 '''
@@ -702,7 +707,7 @@ def portfolio_index():
       <div class="container text-center">
         <p class="pixel" style="font-size:.8rem;">NEXT LEVEL</p>
         <h2 class="mt-2">Your project could be level 13.</h2>
-        <div class="cluster mt-4" style="justify-content:center;"><a href="/contact" class="btn btn--primary">Start a project</a></div>
+        <div class="cluster mt-4" style="justify-content:center;"><a href="/contact" class="btn btn--primary">Get a fixed quote</a></div>
       </div>
     </section>
 '''
