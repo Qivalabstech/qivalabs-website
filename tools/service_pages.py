@@ -1,7 +1,7 @@
 """Builds the 31 service pages, the services index and the pricing page.
 
 Content comes from services.py, prices from pricing.py. Every price element
-carries all six regional values as data attributes; assets/js/main.js shows
+names its service in data-price; assets/js/main.js looks up the value and shows
 the visitor's own region (see `applyRegion` there). Without JavaScript, and
 for search engines, the US price is shown. Each country also has its own page,
 /pricing/<country>, built with that country's prices in the HTML.
@@ -41,16 +41,15 @@ def unit_txt(unit, short=False):
     return '/mo' if short else ' a month'
 
 
-def price_attrs(slug):
-    """data-p-us="$1,500" ... on any element that shows a regional price."""
-    row = TABLE[slug]
-    return ' '.join('data-p-%s="%s"' % (c.lower(), esc(pricing.fmt(row[c][0], c))) for c in REGION_CODES)
+def price_data():
+    """{slug: {region: "$1,500"}} for assets/js/geo-data.js. Kept out of the HTML so each page states one price."""
+    return {slug: {c: pricing.fmt(row[c][0], c) for c in REGION_CODES} for slug, row in TABLE.items()}
 
 
 def price_span(slug, prefix='From ', code='US'):
     amount, unit = TABLE[slug][code]
-    return '<span class="price-val" data-price %s data-unit="%s">%s%s%s</span>' % (
-        price_attrs(slug), unit, prefix, esc(pricing.fmt(amount, code)), unit_txt(unit, short=True))
+    return '<span class="price-val" data-price="%s" data-unit="%s">%s%s%s</span>' % (
+        slug, unit, prefix, esc(pricing.fmt(amount, code)), unit_txt(unit, short=True))
 
 
 def cost_answer(s):

@@ -328,6 +328,8 @@ When no ready product fits, or when your process is the reason customers pick yo
 
 We begin with discovery. We map how the work gets done today, find where it gets stuck and write down exactly what the software must do. That document is what the fixed quote covers.
 
+Our [cost guide for India](/blog/custom-software-development-cost-india-2026) shows typical ranges there.
+
 Then we build in phases, with the most important workflow first. Your team uses it while we build the next part, and what they tell us often changes the plan for the better.
 
 ## What will it be built with?
@@ -336,7 +338,6 @@ React and Next.js for the screens, Node.js or Python behind them, PostgreSQL or 
 ''',
  includes=['Requirements discovery and process mapping', 'System architecture and technical design', 'Phased development (front end and back end)', 'Database design', 'APIs and third-party integrations', 'User acceptance testing (UAT)', 'Deployment and go-live support', 'Documentation and handover'],
  faq=[
-  ('How much does custom software cost?', 'The price depends on the number of workflows, user roles and integrations, and how much old data has to move. Send a brief and you get a fixed quote within 48 hours. Our [cost guide for India](/blog/custom-software-development-cost-india-2026) shows typical ranges there.'),
   ('Can you work with our in-house developers?', 'Yes. We can join your repository and code reviews as an extra team, or take one product from start to finish.'),
   ('What if we want to change something halfway through?', 'Small changes fit inside the phase. For larger ones, we write down the effect on cost and time and you decide before we start.'),
  ],

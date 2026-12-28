@@ -276,6 +276,7 @@
   var COUNTRY_REGION = { GB: 'GB', GG: 'GB', JE: 'GB', IM: 'GB', AU: 'AU', NZ: 'AU*', IN: 'IN', US: 'US', AE: 'AE', SA: 'AE*', QA: 'AE*', KW: 'AE*', BH: 'AE*', OM: 'AE*' };
   'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH'.split(' ').forEach(function (c) { COUNTRY_REGION[c] = 'EU'; });
   var GEO = window.QIVA_GEO || {};
+  var PRICES = window.QIVA_PRICES || {};
   var fixedEl = document.querySelector('[data-region-fixed]');
   var fixed = fixedEl ? fixedEl.getAttribute('data-region-fixed') : null;
 
@@ -302,11 +303,10 @@
     var code = value.slice(0, 2);
     var other = value.charAt(2) === '*';
     var prices = fixed || code;
-    var key = 'p' + prices.charAt(0) + prices.slice(1).toLowerCase();
     var g = GEO[other ? 'XX' : code];
     document.documentElement.setAttribute('data-region', code);
     document.querySelectorAll('[data-price]').forEach(function (el) {
-      var v = el.dataset[key];
+      var v = (PRICES[el.getAttribute('data-price')] || {})[prices];
       if (!v) return;
       var unit = el.getAttribute('data-unit') === 'month' ? '/mo' : '';
       var txt = el.textContent;
